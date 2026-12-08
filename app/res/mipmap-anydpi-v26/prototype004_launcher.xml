@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/prototype004_icon_background" />
+    <background android:drawable="@android:color/transparent" />
     <foreground>
-        <inset android:drawable="@drawable/prototype004_artwork" android:inset="29dp" />
+        <inset android:drawable="@drawable/prototype004_artwork" android:inset="18dp" />
     </foreground>
 </adaptive-icon>
