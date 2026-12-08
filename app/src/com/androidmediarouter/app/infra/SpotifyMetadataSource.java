@@ -46,9 +46,13 @@ public final class SpotifyMetadataSource implements MetadataTracker.Source {
 
         @Override public TrackMetadata read() {
             MediaMetadata metadata = controller.getMetadata();
-            return metadata == null ? null : new TrackMetadata(
+            if (metadata == null) return null;
+            long durationMs = metadata.containsKey(MediaMetadata.METADATA_KEY_DURATION)
+                    ? metadata.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
+            return new TrackMetadata(
                     metadata.getString(MediaMetadata.METADATA_KEY_TITLE),
-                    metadata.getString(MediaMetadata.METADATA_KEY_ARTIST));
+                    metadata.getString(MediaMetadata.METADATA_KEY_ARTIST),
+                    durationMs);
         }
 
         @Override public Runnable subscribe(Runnable metadataChanged, Runnable destroyed) {

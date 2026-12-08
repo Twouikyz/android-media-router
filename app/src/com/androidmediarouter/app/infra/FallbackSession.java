@@ -47,10 +47,11 @@ public final class FallbackSession implements Ports.FallbackSessionPort {
 
     public void publishMetadata(TrackMetadata track) {
         if (session == null) return;
-        session.setMetadata(new MediaMetadata.Builder()
+        MediaMetadata.Builder metadata = new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, track.title)
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, track.artist)
-                .build());
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, track.artist);
+        track.durationMs.ifPresent(duration -> metadata.putLong(MediaMetadata.METADATA_KEY_DURATION, duration));
+        session.setMetadata(metadata.build());
     }
 
     private void notifyMetadata(boolean enabled) {

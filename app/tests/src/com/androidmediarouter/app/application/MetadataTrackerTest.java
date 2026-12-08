@@ -179,6 +179,77 @@ final class MetadataTrackerTest {
         assertFalse(String.join(" ", f.diagnostic).contains("payload-secret"));
     }
 
+    @Test void positiveDurationIsPublishedInMillisecondsWithoutConversion() {
+        Fixture f = new Fixture();
+        f.session = new Session("a", new TrackMetadata("Piste A", "Interprète A", 245_678));
+        f.enable();
+        assertEquals(245_678L, f.publications.get(0).durationMs.getAsLong());
+    }
+
+    @Test void missingZeroAndNegativeDurationsAreAbsentAndEquivalent() {
+        Fixture f = new Fixture();
+        f.session = new Session("a", FIRST);
+        f.enable();
+        f.session.update(new TrackMetadata(FIRST.title, FIRST.artist, 0));
+        f.session.update(new TrackMetadata(FIRST.title, FIRST.artist, -1));
+        assertEquals(Collections.singletonList(FIRST), f.publications);
+        assertFalse(f.publications.get(0).durationMs.isPresent());
+    }
+
+    @Test void changedTrackCarriesItsOwnDurationInTheSamePublication() {
+        Fixture f = new Fixture();
+        TrackMetadata first = new TrackMetadata(FIRST.title, FIRST.artist, 200_000);
+        TrackMetadata second = new TrackMetadata(SECOND.title, SECOND.artist, 180_000);
+        f.session = new Session("a", first);
+        f.enable();
+        f.session.update(second);
+        assertEquals(Arrays.asList(first, second), f.publications);
+        assertEquals(180_000L, f.publications.get(1).durationMs.getAsLong());
+    }
+
+    @Test void changedTrackWithoutDurationCannotInheritPreviousDuration() {
+        Fixture f = new Fixture();
+        TrackMetadata first = new TrackMetadata(FIRST.title, FIRST.artist, 200_000);
+        f.session = new Session("a", first);
+        f.enable();
+        f.session.update(SECOND);
+        assertEquals(Arrays.asList(first, SECOND), f.publications);
+        assertFalse(f.publications.get(1).durationMs.isPresent());
+    }
+
+    @Test void durationAloneTriggersPublicationButIdenticalTripletDoesNot() {
+        Fixture f = new Fixture();
+        TrackMetadata available = new TrackMetadata(FIRST.title, FIRST.artist, 200_000);
+        TrackMetadata corrected = new TrackMetadata(FIRST.title, FIRST.artist, 201_000);
+        f.session = new Session("a", FIRST);
+        f.enable();
+        f.session.update(available);
+        f.session.update(new TrackMetadata(FIRST.title, FIRST.artist, 200_000));
+        f.session.update(corrected);
+        f.session.update(FIRST);
+        assertEquals(Arrays.asList(FIRST, available, corrected, FIRST), f.publications);
+    }
+
+    @Test void durationUpdatesNeitherConfirmPlayNorReleaseTheConcurrencyGuard() {
+        Fixture f = new Fixture();
+        CommandPort commands = new CommandPort();
+        List<PlaybackState> playback = new ArrayList<>();
+        PlaybackRelay relay = new PlaybackRelay(commands, (delay, callback) -> () -> {},
+                30_000, 20_000, playback::add, ignored -> {}, ignored -> {});
+        f.session = new Session("metadata-token", FIRST);
+        f.enable();
+        assertTrue(commands.sent.isEmpty());
+        relay.request(MediaCommand.PLAY);
+        int statesBefore = playback.size();
+        f.session.update(new TrackMetadata(FIRST.title, FIRST.artist, 200_000));
+        relay.request(MediaCommand.NEXT);
+        assertEquals(Collections.singletonList(MediaCommand.PLAY), commands.sent);
+        assertEquals(statesBefore, playback.size());
+        commands.confirmPlay();
+        relay.request(MediaCommand.NEXT);
+        assertEquals(Arrays.asList(MediaCommand.PLAY, MediaCommand.NEXT), commands.sent);
+    }
+
     private static final class Fixture implements MetadataTracker.Source {
         final ArrayDeque<Runnable> events = new ArrayDeque<>();
         final List<TrackMetadata> publications = new ArrayList<>();
