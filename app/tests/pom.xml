@@ -28,6 +28,7 @@
                         <include>com/androidmediarouter/app/application/**/*.java</include>
                         <include>com/androidmediarouter/app/model/**/*.java</include>
                         <include>com/androidmediarouter/app/infra/MetadataCacheFile.java</include>
+                        <include>com/androidmediarouter/app/infra/OptionalDisplayIcon.java</include>
                     </includes>
                 </configuration>
             </plugin>
