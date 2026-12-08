@@ -23,6 +23,8 @@ final class AndroidPlayback {
         if (phase == Phase.PAUSED || phase == Phase.STOPPED || !Float.isFinite(speed)) speed = 0;
         return new com.androidmediarouter.app.model.PlaybackState(phase,
                 (actions & PlaybackState.ACTION_PLAY) != 0, (actions & PlaybackState.ACTION_PAUSE) != 0,
+                (actions & PlaybackState.ACTION_SKIP_TO_NEXT) != 0,
+                (actions & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0,
                 time == 0 ? PlaybackState.PLAYBACK_POSITION_UNKNOWN : state.getPosition(), speed, time);
     }
 
@@ -37,7 +39,9 @@ final class AndroidPlayback {
             default: phase = PlaybackState.STATE_NONE;
         }
         long actions = (state.play ? PlaybackState.ACTION_PLAY : 0)
-                | (state.pause ? PlaybackState.ACTION_PAUSE : 0);
+                | (state.pause ? PlaybackState.ACTION_PAUSE : 0)
+                | (state.isStable() && state.next ? PlaybackState.ACTION_SKIP_TO_NEXT : 0)
+                | (state.isStable() && state.previous ? PlaybackState.ACTION_SKIP_TO_PREVIOUS : 0);
         return new PlaybackState.Builder().setActions(actions)
                 .setState(phase, state.position, state.speed, state.updatedAt).build();
     }

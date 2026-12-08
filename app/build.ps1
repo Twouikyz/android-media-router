@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [string]$Jdk = "$env:USERPROFILE\.jdks\openjdk-21.0.2",
-    [string]$Sdk = "$env:LOCALAPPDATA\Android\Sdk"
+    [string]$Sdk = "$env:LOCALAPPDATA\Android\Sdk",
+    [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_.-]*\.apk$')]
+    [string]$ApkName = 'AndroidMediaRouter-debug.apk'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,7 +43,7 @@ $keystore = Join-Path $output 'debug.jks'
 $unsigned = Join-Path $work 'unsigned.apk'
 $aligned = Join-Path $work 'aligned.apk'
 $signed = Join-Path $work 'signed.apk'
-$apk = Join-Path $output 'AndroidMediaRouter-debug.apk'
+$apk = Join-Path $output $ApkName
 $classArchive = Join-Path $work 'classes.jar'
 $previousJavaHome = $env:JAVA_HOME
 

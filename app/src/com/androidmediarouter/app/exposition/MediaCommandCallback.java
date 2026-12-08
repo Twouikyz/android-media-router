@@ -23,6 +23,10 @@ public final class MediaCommandCallback extends MediaSession.Callback {
 
     @Override public void onPause() { forward(MediaCommand.PAUSE); }
 
+    @Override public void onSkipToNext() { forward(MediaCommand.NEXT); }
+
+    @Override public void onSkipToPrevious() { forward(MediaCommand.PREVIOUS); }
+
     private void forward(MediaCommand command) {
         if (!current.getAsBoolean()) return;
         String controller = "indisponible";

@@ -137,7 +137,12 @@ public final class SpotifyAdapter implements Ports.SpotifyPort {
 
     @Override public void send(String token, MediaCommand command) {
         MediaController.TransportControls controls = active.get(token).getTransportControls();
-        if (command == MediaCommand.PLAY) controls.play();
-        else controls.pause();
+        switch (command) {
+            case PLAY: controls.play(); break;
+            case PAUSE: controls.pause(); break;
+            case NEXT: controls.skipToNext(); break;
+            case PREVIOUS: controls.skipToPrevious(); break;
+            default: throw new AssertionError(command);
+        }
     }
 }

@@ -68,13 +68,15 @@ public final class PlaybackRelay {
                 unlink();
                 if (lostTarget) finish(FailureReason.LOST);
             } else if (state != null) {
-                publish.accept(state);
+                publish.accept(linked.equals(snapshot.token) ? state : state.withoutSkipActions());
             }
 
             Attempt current = attempt;
             if (current != null) {
                 if (current.sent) {
                     if (state != null && state.confirms(current.command)) finish(null);
+                } else if (current.command.isSkip()) {
+                    evaluateSkip(current, snapshot);
                 } else {
                     evaluate(current, snapshot, initial);
                 }
@@ -83,6 +85,51 @@ public final class PlaybackRelay {
         } catch (RuntimeException error) {
             failedAccess(error);
         }
+    }
+
+    private void evaluateSkip(Attempt current, SessionSnapshot snapshot) {
+        if (snapshot.result == SessionSnapshot.Result.AMBIGUOUS) {
+            finish(FailureReason.AMBIGUOUS);
+            return;
+        }
+        if (current.target != null && !current.target.equals(snapshot.token)) {
+            finish(FailureReason.LOST);
+            return;
+        }
+        if (snapshot.result == SessionSnapshot.Result.ABSENT) {
+            finishSkip("ignorée : aucune session Spotify");
+            return;
+        }
+        if (current.target == null) {
+            current.target = snapshot.token;
+            if (linked == null) spotify.observe(current.target);
+        }
+        PlaybackState ready = spotify.activeState(current.target);
+        if (ready == null) {
+            finish(FailureReason.LOST);
+            return;
+        }
+        if (!ready.isStable()) return;
+        if (!ready.accepts(current.command)) {
+            finishSkip("ignorée : action non disponible");
+            return;
+        }
+        try {
+            spotify.send(current.target, current.command);
+        } catch (RuntimeException error) {
+            log.accept("Commande Spotify : " + error);
+            finish(FailureReason.SEND);
+            return;
+        }
+        finishSkip("envoyée ; résultat laissé à Spotify");
+    }
+
+    private void finishSkip(String outcome) {
+        Attempt current = attempt;
+        attempt = null;
+        current.cancel.run();
+        log.accept("#" + current.id + " " + current.command + " " + outcome);
+        releaseIfIdle();
     }
 
     private void evaluate(Attempt current, SessionSnapshot snapshot, boolean initial) {
