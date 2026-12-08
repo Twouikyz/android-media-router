@@ -1,0 +1,32 @@
+diff --git a/app/AndroidManifest.xml b/app/AndroidManifest.xml
+--- a/app/AndroidManifest.xml
++++ b/app/AndroidManifest.xml
+@@ -2,5 +2,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="com.androidmediarouter.app"
+-    android:versionCode="4"
++    android:versionCode="3"
+     android:versionName="0">
+     <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="35" />
+diff --git a/app/res/mipmap-anydpi-v26/prototype004_launcher.xml b/app/res/mipmap-anydpi-v26/prototype004_launcher.xml
+--- a/app/res/mipmap-anydpi-v26/prototype004_launcher.xml
++++ b/app/res/mipmap-anydpi-v26/prototype004_launcher.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@android:color/transparent" />
++    <background android:drawable="@color/prototype004_icon_background" />
+     <foreground>
+-        <inset android:drawable="@drawable/prototype004_artwork" android:inset="18dp" />
++        <inset android:drawable="@drawable/prototype004_artwork" android:inset="25dp" />
+     </foreground>
+ </adaptive-icon>
+diff --git a/app/res/values/prototype004_identity.xml b/app/res/values/prototype004_identity.xml
+--- a/app/res/values/prototype004_identity.xml
++++ b/app/res/values/prototype004_identity.xml
+@@ -1,4 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+     <string name="app_name">Media Routeur</string>
++    <color name="prototype004_icon_background">#4946CF</color>
+ </resources>
