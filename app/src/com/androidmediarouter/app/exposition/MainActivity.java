@@ -45,7 +45,8 @@ public final class MainActivity extends Activity {
             view.setPadding(padding + safe.left, padding + safe.top, padding + safe.right, padding + safe.bottom);
             return insets;
         });
-        text(content, "Cible : Spotify").setTextSize(22);
+        text(content, getTitle().toString()).setTextSize(22);
+        text(content, "Cible : Spotify");
         enabled = new Switch(this);
         enabled.setText("Relais multimédia");
         enabled.setSaveEnabled(false);

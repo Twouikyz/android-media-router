@@ -30,7 +30,9 @@ public final class FallbackSession implements Ports.FallbackSessionPort {
             session.setCallback(callbacks.apply(session));
             try {
                 session.setMetadata(new MediaMetadata.Builder()
-                        .putString(MediaMetadata.METADATA_KEY_TITLE, "Android Media Router").build());
+                        .putString(MediaMetadata.METADATA_KEY_TITLE,
+                                context.getApplicationInfo().loadLabel(context.getPackageManager()).toString())
+                        .build());
             } catch (RuntimeException error) {
                 Log.w("MediaRouter", "Publication du libellé de secours indisponible");
             }

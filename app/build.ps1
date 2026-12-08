@@ -58,7 +58,10 @@ try {
         '-Xlint:-options', '-bootclasspath', "$androidJar;$lambdaStubs", '-d', $classes) + $sources)
     Invoke-BuildTool $jar @('--create', '--file', $classArchive, '-C', $classes, '.')
     Invoke-BuildTool $d8 @('--debug', '--lib', $androidJar, '--min-api', '35', '--output', $work, $classArchive)
-    Invoke-BuildTool $aapt2 @('link', '-I', $androidJar, '--manifest', $manifest, '-A', (Join-Path $PSScriptRoot 'assets'), '-o', $unsigned)
+    $compiledResources = Join-Path $work 'resources.zip'
+    Invoke-BuildTool $aapt2 @('compile', '--dir', (Join-Path $PSScriptRoot 'res'), '-o', $compiledResources)
+    Invoke-BuildTool $aapt2 @('link', '-I', $androidJar, '--manifest', $manifest,
+        '-A', (Join-Path $PSScriptRoot 'assets'), '-o', $unsigned, $compiledResources)
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::Open($unsigned, [System.IO.Compression.ZipArchiveMode]::Update)
     try {
