@@ -4,7 +4,7 @@ import com.androidmediarouter.app.model.TrackMetadata;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
-/** I/O and callbacks are serialized by the same executor, outside command processing. */
+/** Session callbacks run on the event executor. Persistent I/O is delegated to the cache. */
 public final class MetadataTracker {
     public interface Source {
         Runnable subscribe(Runnable sessionsChanged);
@@ -21,14 +21,17 @@ public final class MetadataTracker {
     private final Consumer<TrackMetadata> publish;
     private final Consumer<String> log;
     private final Executor events;
+    private final MetadataCache cache;
     private Watch active;
     private TrackMetadata latest;
 
-    public MetadataTracker(Source source, Consumer<TrackMetadata> publish, Consumer<String> log, Executor events) {
+    public MetadataTracker(Source source, Consumer<TrackMetadata> publish, Consumer<String> log,
+                           Executor events, MetadataCache cache) {
         this.source = source;
         this.publish = publish;
         this.log = log;
         this.events = events;
+        this.cache = cache;
     }
 
     public void setEnabled(boolean enabled) {
@@ -52,6 +55,13 @@ public final class MetadataTracker {
 
         void start() {
             if (active != this) return;
+            if (cache != null && latest == null) {
+                cache.restore(restored -> {
+                    if (active != this || latest != null || restored == null) return;
+                    latest = restored;
+                    publishLatest();
+                });
+            }
             try {
                 unsubscribe = source.subscribe(this::refresh);
             } catch (RuntimeException error) {
@@ -85,7 +95,10 @@ public final class MetadataTracker {
         private void read(Session current) {
             try {
                 TrackMetadata received = current.read();
-                if (received != null) latest = received;
+                if (received != null) {
+                    latest = received;
+                    if (cache != null) cache.remember(received);
+                }
             } catch (RuntimeException error) {
                 // Keep the subscription so a later valid update can recover.
                 log.accept("Lecture des métadonnées indisponible");
