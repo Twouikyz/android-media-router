@@ -3,7 +3,10 @@ package com.androidmediarouter.app;
 import android.app.Application;
 import android.content.Intent;
 import android.media.session.MediaSession;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
+import com.androidmediarouter.app.application.MetadataTracker;
 import com.androidmediarouter.app.application.RelayService;
 import com.androidmediarouter.app.exposition.MediaCommandCallback;
 import com.androidmediarouter.app.infra.ActivationStore;
@@ -12,6 +15,7 @@ import com.androidmediarouter.app.infra.AndroidScheduler;
 import com.androidmediarouter.app.infra.FallbackSession;
 import com.androidmediarouter.app.infra.SessionAccessService;
 import com.androidmediarouter.app.infra.SpotifyAdapter;
+import com.androidmediarouter.app.infra.SpotifyMetadataSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
@@ -19,6 +23,7 @@ import java.util.Properties;
 public final class RelayApplication extends Application {
     private RelayService relay;
     private FallbackSession fallback;
+    private MetadataTracker metadata;
     private AndroidEnvironment environment;
     private SessionAccessService connected;
 
@@ -32,7 +37,11 @@ public final class RelayApplication extends Application {
         }
 
         environment = new AndroidEnvironment(this);
-        fallback = new FallbackSession(this, this::callback);
+        fallback = new FallbackSession(this, this::callback, enabled -> metadata.setEnabled(enabled));
+        Handler metadataEvents = new Handler(Looper.getMainLooper());
+        metadata = new MetadataTracker(new SpotifyMetadataSource(this, metadataEvents),
+                fallback::publishMetadata, message -> Log.w("MediaRouter", message),
+                task -> metadataEvents.post(task));
         relay = new RelayService(environment, new ActivationStore(this), fallback,
                 new SpotifyAdapter(this), new AndroidScheduler(), timeout(settings, "spotify.session.timeout.ms"),
                 timeout(settings, "spotify.playback.confirmation.timeout.ms"),

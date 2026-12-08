@@ -3,36 +3,63 @@ package com.androidmediarouter.app.infra;
 import android.content.Context;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
+import android.util.Log;
 import com.androidmediarouter.app.application.Ports;
 import com.androidmediarouter.app.model.PlaybackState;
+import com.androidmediarouter.app.model.TrackMetadata;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 public final class FallbackSession implements Ports.FallbackSessionPort {
     private final Context context;
     private final Function<MediaSession, MediaSession.Callback> callbacks;
+    private final Consumer<Boolean> metadataLifecycle;
     private MediaSession session;
     private android.media.session.PlaybackState lastPublished;
 
-    public FallbackSession(Context context, Function<MediaSession, MediaSession.Callback> callbacks) {
+    public FallbackSession(Context context, Function<MediaSession, MediaSession.Callback> callbacks,
+                           Consumer<Boolean> metadataLifecycle) {
         this.context = context;
         this.callbacks = callbacks;
+        this.metadataLifecycle = metadataLifecycle;
     }
 
     @Override public void activate() {
         session = new MediaSession(context, "MediaRouter");
         try {
             session.setCallback(callbacks.apply(session));
-            session.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, "Android Media Router").build());
+            try {
+                session.setMetadata(new MediaMetadata.Builder()
+                        .putString(MediaMetadata.METADATA_KEY_TITLE, "Android Media Router").build());
+            } catch (RuntimeException error) {
+                Log.w("MediaRouter", "Publication du libellé de secours indisponible");
+            }
             publish(PlaybackState.FALLBACK);
             session.setActive(true);
         } catch (RuntimeException error) {
             release();
             throw error;
         }
+        notifyMetadata(true);
     }
 
     public boolean owns(MediaSession candidate) { return session == candidate; }
+
+    public void publishMetadata(TrackMetadata track) {
+        if (session == null) return;
+        session.setMetadata(new MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, track.title)
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, track.artist)
+                .build());
+    }
+
+    private void notifyMetadata(boolean enabled) {
+        try {
+            metadataLifecycle.accept(enabled);
+        } catch (RuntimeException error) {
+            Log.w("MediaRouter", "Transition du suivi des métadonnées indisponible");
+        }
+    }
 
     @Override public void publish(PlaybackState state) {
         if (session == null) return;
@@ -54,6 +81,7 @@ public final class FallbackSession implements Ports.FallbackSessionPort {
         session = null;
         lastPublished = null;
         if (previous != null) {
+            notifyMetadata(false);
             try {
                 previous.setCallback(null);
                 previous.setActive(false);
