@@ -3,7 +3,7 @@ param(
     [string]$Jdk = "$env:USERPROFILE\.jdks\openjdk-21.0.2",
     [string]$Sdk = "$env:LOCALAPPDATA\Android\Sdk",
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_.-]*\.apk$')]
-    [string]$ApkName = 'AndroidMediaRouter-debug.apk'
+    [string]$ApkName = 'MediaRouteur_V1.0.apk'
 )
 
 $ErrorActionPreference = 'Stop'
