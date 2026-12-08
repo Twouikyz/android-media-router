@@ -8,6 +8,7 @@ import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import com.androidmediarouter.app.application.Ports;
 import com.androidmediarouter.app.model.MediaCommand;
 import com.androidmediarouter.app.model.PlaybackState;
@@ -82,7 +83,13 @@ public final class SpotifyAdapter implements Ports.SpotifyPort {
         MediaController.Callback previousCallback = callback;
         observed = null;
         callback = null;
-        if (previous != null) previous.unregisterCallback(previousCallback);
+        if (previous != null) {
+            try {
+                previous.unregisterCallback(previousCallback);
+            } catch (RuntimeException error) {
+                Log.w("MediaRouter", "Retrait du callback Spotify", error);
+            }
+        }
         if (token == null) return;
         MediaController controller = active.get(token);
         observed = controller;
@@ -111,7 +118,13 @@ public final class SpotifyAdapter implements Ports.SpotifyPort {
             active.clear();
             ids.clear();
             destroyed.clear();
-            if (previous != null) manager.removeOnActiveSessionsChangedListener(previous);
+            if (previous != null) {
+                try {
+                    manager.removeOnActiveSessionsChangedListener(previous);
+                } catch (RuntimeException error) {
+                    Log.w("MediaRouter", "Retrait du listener de sessions", error);
+                }
+            }
         }
     }
 

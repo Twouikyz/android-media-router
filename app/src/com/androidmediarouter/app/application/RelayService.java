@@ -1,6 +1,7 @@
 package com.androidmediarouter.app.application;
 
 import com.androidmediarouter.app.model.MediaCommand;
+import com.androidmediarouter.app.model.FailureReason;
 import com.androidmediarouter.app.model.RelayState;
 import com.androidmediarouter.app.model.RelayState.Status;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public final class RelayService {
     private boolean loading;
     private boolean reloadRequested;
     private String storageError;
-    private String commandFailure;
+    private FailureReason commandFailure;
     private RelayState state;
 
     public RelayService(Ports.EnvironmentPort environment, Ports.ActivationStorePort store,
@@ -135,8 +136,8 @@ public final class RelayService {
                         active = true;
                         log.accept("Session de secours active");
                     }
-                    status = commandFailure == null ? Status.NORMAL : Status.UNAVAILABLE;
-                    reason = commandFailure == null ? "Relais opérationnel" : commandFailure;
+                    status = commandFailure == null ? Status.NORMAL : commandFailure.status;
+                    reason = commandFailure == null ? "Relais opérationnel" : commandFailure.message;
                 } catch (RuntimeException error) {
                     status = Status.ERROR;
                     reason = "Impossible d’activer la session de secours";

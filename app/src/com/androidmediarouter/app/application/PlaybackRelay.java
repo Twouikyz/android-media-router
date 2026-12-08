@@ -1,6 +1,7 @@
 package com.androidmediarouter.app.application;
 
 import com.androidmediarouter.app.model.MediaCommand;
+import com.androidmediarouter.app.model.FailureReason;
 import com.androidmediarouter.app.model.PlaybackState;
 import com.androidmediarouter.app.model.SessionSnapshot;
 import java.util.function.Consumer;
@@ -11,7 +12,7 @@ public final class PlaybackRelay {
     private final long sessionTimeout;
     private final long confirmationTimeout;
     private final Consumer<PlaybackState> publish;
-    private final Consumer<String> result;
+    private final Consumer<FailureReason> result;
     private final Consumer<String> log;
     private Attempt attempt;
     private String linked;
@@ -21,7 +22,7 @@ public final class PlaybackRelay {
 
     public PlaybackRelay(Ports.SpotifyPort spotify, Ports.SchedulerPort scheduler, long sessionTimeout,
                          long confirmationTimeout, Consumer<PlaybackState> publish,
-                         Consumer<String> result, Consumer<String> log) {
+                         Consumer<FailureReason> result, Consumer<String> log) {
         this.spotify = spotify;
         this.scheduler = scheduler;
         this.sessionTimeout = sessionTimeout;
@@ -47,7 +48,7 @@ public final class PlaybackRelay {
                     if (subscribed && generation == listenerGeneration) refresh(false);
                 });
             }
-            arm(current, sessionTimeout, "Session Spotify non disponible dans le délai");
+            arm(current, sessionTimeout, FailureReason.SESSION_TIMEOUT);
             refresh(true);
         } catch (RuntimeException error) {
             failedAccess(error);
@@ -65,7 +66,7 @@ public final class PlaybackRelay {
             if (linked != null && state == null) {
                 boolean lostTarget = attempt != null && linked.equals(attempt.target);
                 unlink();
-                if (lostTarget) finish("La session Spotify a disparu");
+                if (lostTarget) finish(FailureReason.LOST);
             } else if (state != null) {
                 publish.accept(state);
             }
@@ -87,7 +88,7 @@ public final class PlaybackRelay {
     private void evaluate(Attempt current, SessionSnapshot snapshot, boolean initial) {
         switch (snapshot.result) {
             case AMBIGUOUS:
-                finish("Plusieurs sessions Spotify actives");
+                finish(FailureReason.AMBIGUOUS);
                 return;
             case ABSENT:
                 if (initial) {
@@ -96,7 +97,13 @@ public final class PlaybackRelay {
                         log.accept("#" + current.id + " Pause → Play : absence de session confirmée");
                     }
                     log.accept("#" + current.id + " demande de lancement Spotify");
-                    if (!spotify.launch()) finish("Impossible de demander le lancement de Spotify");
+                    try {
+                        if (spotify.launch()) log.accept("#" + current.id + " startActivity retourné");
+                        else finish(FailureReason.LAUNCH);
+                    } catch (RuntimeException error) {
+                        log.accept("Lancement Spotify : " + error);
+                        finish(FailureReason.LAUNCH);
+                    }
                 }
                 return;
             case UNIQUE:
@@ -115,7 +122,7 @@ public final class PlaybackRelay {
         PlaybackState ready = spotify.activeState(current.target);
         if (ready == null) {
             unlink();
-            finish("La session Spotify a disparu");
+            finish(FailureReason.LOST);
             return;
         }
         publish.accept(ready);
@@ -123,17 +130,23 @@ public final class PlaybackRelay {
 
         current.sent = true;
         boolean preexisting = ready.confirms(current.command);
-        spotify.send(current.target, current.command);
+        try {
+            spotify.send(current.target, current.command);
+        } catch (RuntimeException error) {
+            log.accept("Commande Spotify : " + error);
+            finish(FailureReason.SEND);
+            return;
+        }
         log.accept("#" + current.id + " " + current.command + " envoyé ; exécution à observer"
                 + (preexisting ? ", état déjà conforme avant l’envoi" : ""));
         if (preexisting) {
             finish(null);
         } else {
-            arm(current, confirmationTimeout, "État demandé non observé dans le délai");
+            arm(current, confirmationTimeout, FailureReason.CONFIRMATION_TIMEOUT);
             PlaybackState after = spotify.activeState(current.target);
             if (after == null) {
                 unlink();
-                finish("La session Spotify a disparu");
+                finish(FailureReason.LOST);
             } else {
                 publish.accept(after);
                 if (after.confirms(current.command)) finish(null);
@@ -141,7 +154,7 @@ public final class PlaybackRelay {
         }
     }
 
-    private void arm(Attempt current, long delay, String error) {
+    private void arm(Attempt current, long delay, FailureReason error) {
         current.cancel.run();
         current.cancel = scheduler.after(delay, () -> {
             if (attempt == current) finish(error);
@@ -150,17 +163,15 @@ public final class PlaybackRelay {
 
     private void failedAccess(RuntimeException error) {
         log.accept("Accès ou commande Spotify impossible" + (error == null ? "" : " : " + error));
-        boolean pending = attempt != null;
         stop();
-        if (pending) result.accept("Accès ou commande Spotify impossible");
-        else result.accept("Suivi de la session Spotify indisponible");
+        result.accept(FailureReason.ACCESS);
     }
 
-    private void finish(String failure) {
+    private void finish(FailureReason failure) {
         Attempt current = attempt;
         attempt = null;
         current.cancel.run();
-        log.accept("#" + current.id + " fin : " + (failure == null ? "État demandé constaté" : failure));
+        log.accept("#" + current.id + " fin : " + (failure == null ? "État demandé constaté" : failure.message));
         releaseIfIdle();
         result.accept(failure);
     }
