@@ -1,0 +1,93 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+    id 'jacoco'
+}
+
+def product = providers.gradleProperty('productDir').orElse('../android-media-router')
+def productApp = new File(rootProject.file(product.get()), 'app')
+
+android {
+    namespace 'com.androidmediarouter.app'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.androidmediarouter.app'
+        minSdk 35
+        targetSdk 35
+    }
+    sourceSets {
+        main {
+            manifest.srcFile new File(productApp, 'AndroidManifest.xml')
+            java.setSrcDirs([new File(productApp, 'src')])
+            res.setSrcDirs([new File(productApp, 'res')])
+            assets.setSrcDirs([new File(productApp, 'assets')])
+        }
+    }
+    testOptions.unitTests.includeAndroidResources = true
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+}
+
+jacoco {
+    toolVersion = '0.8.13'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnit()
+    jacoco {
+        includeNoLocationClasses = true
+        includes = ['com.androidmediarouter.app.*']
+        excludes = ['*Robolectric053Test*']
+        classDumpDir = layout.buildDirectory.dir('jacoco/classdump').get().asFile
+    }
+    systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+    if (gradle.startParameter.offline) {
+        systemProperty 'robolectric.offline', 'true'
+        systemProperty 'robolectric.dependency.dir', layout.buildDirectory.dir('robolectric-sdk').get().asFile
+    }
+    if (providers.gradleProperty('reverseOrder').isPresent()) {
+        systemProperty 'media.router.reverseOrder', 'true'
+    }
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}
+
+configurations {
+    robolectricSdk {
+        transitive = false
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    robolectricSdk 'org.robolectric:android-all-instrumented:15-robolectric-14663667-2-i7'
+}
+
+tasks.register('cacheRobolectricSdk', Copy) {
+    from configurations.robolectricSdk
+    into layout.buildDirectory.dir('robolectric-sdk')
+}
+
+tasks.register('n2Coverage', JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+    executionData layout.buildDirectory.file('jacoco/testDebugUnitTest.exec')
+    sourceDirectories.from new File(productApp, 'src')
+    classDirectories.from fileTree(layout.buildDirectory.dir('intermediates/javac/debug/compileDebugJavaWithJavac/classes')) {
+        include 'com/androidmediarouter/app/**/*.class'
+        exclude '**/R.class', '**/R$*.class', '**/BuildConfig.class'
+    }
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
