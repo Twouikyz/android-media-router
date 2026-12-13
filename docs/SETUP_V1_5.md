@@ -1,6 +1,6 @@
 # V1.5 — Reproduire l’environnement
 
-Depuis la racine du dépôt sous PowerShell. Conserver OpenJDK 21.0.2, la plateforme Android 35 et les Build Tools 35.0.0. La chaîne APK reste javac → D8 → AAPT2 → signature debug. Utiliser Maven pour les dépendances JVM. Aucun changement de sécurité Windows ou de firmware n’est requis sur la machine auditée.
+Depuis la racine du dépôt sous PowerShell. Conserver OpenJDK 21.0.2, la plateforme Android 35 et les Build Tools 35.0.0. La chaîne APK reste javac → D8 → AAPT2 → signature debug. Les N1 utilisent Maven et le projet N2 utilise son wrapper Gradle. Aucun changement de sécurité Windows ou de firmware n’est requis sur la machine auditée.
 
 ```powershell
 $env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-21.0.2"
@@ -40,7 +40,7 @@ Le wrapper résout Gradle et ses dépendances au premier passage. La commande `c
 
 Le skill canonique est dans `.agents/skills/` à la racine Git. Codex charge les instructions communes et complète leur portée avec `tests/AGENTS.md` lorsqu’il démarre depuis `tests/`. La configuration ne nécessite pas de jonction Windows.
 
-**VEILLE-JUNIT-001 — ouverte.** À chaque mise à jour envisagée de Robolectric et avant une évolution importante de l’environnement de tests, vérifier les nouvelles versions stables et la prise en charge officielle de JUnit Jupiter ou d’une version supérieure. Évaluer le coût de migration, la compatibilité avec IntelliJ, Gradle et JaCoCo et la conservation des preuves existantes. Toute migration requiert une validation.
+Les vérifications de compatibilité Robolectric et JUnit sont consignées dans [la veille technique permanente](TECHNICAL_WATCH.md).
 
 ## AVD API 35
 

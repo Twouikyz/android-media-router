@@ -1,10 +1,10 @@
 # Media Routeur — Stratégie de tests V1.5
 
-Révision 1.0 — 13 décembre 2026
+Révision 1.1 — 13 décembre 2026
 
 ## 1. Périmètre et références
 
-Cette stratégie formalise les décisions validées pour la V1.5. Elle complète, sans les modifier, PROJECT_INSTRUCTIONS.md, SPECIFICATIONS.md et SPECIFICATIONS_V1.md. Les audits AUDIT_V1_5_ENVIRONMENT.md, AUDIT_V1_5_TESTS.md et SETUP_V1_5.md constituent le point de départ technique. La V1.0 reste la référence de non-régression ; sa recette manuelle reste ouverte. Play/Pause demeure un critère bloquant.
+Cette stratégie formalise les décisions de test de la V1.5. Les règles permanentes du dépôt et le workflow Git relèvent de [PROJECT_INSTRUCTIONS.md](../PROJECT_INSTRUCTIONS.md). Les spécifications V0 et V1 restent applicables. Les audits d’environnement et de tests et [la procédure de reproduction](SETUP_V1_5.md) constituent le point de départ technique. La V1.0 reste la référence de non-régression. Sa recette manuelle reste ouverte et Play/Pause demeure bloquant.
 
 ## 2. Pyramide de tests
 
@@ -12,8 +12,8 @@ Tester au niveau le moins coûteux offrant une preuve suffisante. Maximiser les 
 
 | Niveau | Désignation | Environnement | Déclencheur systématique | Déclencheur anticipé selon impact |
 |---|---|---|---|---|
-| N1 | Tests unitaires (TU) | JVM, JUnit | Chaque modification du code, avant le rapport Codex | Toujours |
-| N2 | Tests d'intégration émulés | JVM, framework tel que Robolectric | Après validation du rapport Codex | Interaction entre composants modifiée |
+| N1 | Tests unitaires (TU) | JVM, Maven et JUnit Jupiter | Chaque modification du code, avant le rapport Codex | Toujours |
+| N2 | Tests d'intégration émulés | JVM, Gradle et Robolectric avec JUnit 4 temporairement | Après validation du rapport Codex | Interaction entre composants modifiée |
 | N3 | Tests d'intégration sur émulateur | Android Emulator | Fin d'évolution fonctionnelle | Interaction avec Android modifiée |
 | N4 | Tests d'intégration réels | Téléphone, Garmin, périphériques physiques | Version finale | Impact matériel potentiel, notamment Play/Pause ou Garmin |
 
@@ -22,7 +22,7 @@ Le terme « réel » est réservé au matériel physique. N2 désigne ici les in
 ## 3. Cycle de travail et validation
 
 1. Codex reçoit les instructions, réalise les modifications autorisées et exécute tous les N1 après chaque modification du code. Après correction, rejouer les N1 sur l'état résultant.
-2. Codex effectue son commit et génère son rapport, qui contient les résultats N1 correspondant à l'état livré. Le commit ne déclenche pas les N2.
+2. Codex suit le workflow Git du projet et rend compte des résultats N1 correspondant à l’état livré. Le commit et le push ne déclenchent pas les N2.
 3. Le rapport est analysé et soumis à validation explicite. Un rapport refusé entraîne des corrections ; un échec N1 non résolu interdit sa validation.
 4. Après validation du rapport, exécuter les N2. La validation technique de l'étape exige leur réussite. Si une correction de code est nécessaire, reprendre le cycle N1 et rapport.
 5. En fin d'évolution fonctionnelle, exécuter N1 à N3 et vérifier leurs résultats avant validation de l'évolution.
@@ -32,7 +32,7 @@ Les déclencheurs anticipés complètent les jalons nominaux. Ils ne dispensent 
 
 ## 4. Rapport Codex
 
-Pour chaque instruction, indiquer les modifications, le commit, les décisions et les limites. La section N1 contient :
+Pour chaque instruction, indiquer les modifications, le commit, la branche, le résultat du push, les décisions et les limites. La section N1 contient :
 
 - commandes exécutées et périmètre testé ;
 - nombre total de tests, réussites, échecs, erreurs et ignorés ;
@@ -40,7 +40,7 @@ Pour chaque instruction, indiquer les modifications, le commit, les décisions e
 - couverture avant et après modification, avec périmètre et exclusions ;
 - anomalies, limitations et conclusion de non-régression.
 
-Ne jamais présenter un test non exécuté comme réussi. Si aucune modification de code n'a eu lieu, indiquer explicitement le statut N1 et la raison d'une éventuelle non-exécution. Si une mesure est indisponible, l'indiquer sans inventer de résultat. Les traces de tests générées et versionnées suivent testXXX_[variante_]type.txt (variante et underscore omis si non applicables).
+Ne jamais présenter un test non exécuté comme réussi. Si aucune modification de code n'a eu lieu, indiquer explicitement les niveaux exécutés ou non et leur justification. Si une mesure est indisponible, l’indiquer. Pour les traces versionnées, appliquer la convention d’`AGENTS.md`.
 
 ## 5. Conception et suivi
 
@@ -50,10 +50,22 @@ Suivre couverture lignes/branches/méthodes, couverture des exigences, scénario
 
 ## 6. État initial et limites
 
-Selon les audits du 13 décembre 2026 : 50 TU réussis ; JaCoCo mesure 459/500 lignes (91,8 %), 247/301 branches (82,1 %) et 78/81 méthodes (96,3 %) sur le seul périmètre JVM compilé. Ces chiffres ne représentent pas toute l'application. N2 non implémenté ; N3 dispose d'un AVD API 35 et d'un smoke test d'instrumentation réussi, sans preuve de routage. N4 reste partiellement couvert par la recette historique et l'usage quotidien. La coexistence téléphone/AVD n'a pas été vérifiée.
+La preuve de référence N1 comprend 50 TU réussis et la mesure JaCoCo du périmètre JVM. Pour N2, cinq expériences de faisabilité ont été rejouées après regroupement. La suite N2 définitive reste à définir et à autoriser. N3 dispose d’un AVD API 35 et d’un smoke test d’instrumentation réussi sans preuve de routage. N4 reste partiellement couvert par la recette historique et l’usage quotidien. La coexistence téléphone/AVD reste à vérifier. [Audit des tests](AUDIT_V1_5_TESTS.md) · [Regroupement et résultats](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md)
 
-Conserver Maven pour les dépendances et la chaîne APK existante tant qu'aucune évolution n'est approuvée. L'installation des outils nécessaires est autorisée ; éviter les dépendances inutiles dans l'APK de production. Les frameworks complémentaires et la fixture MediaSession restent à valider en faisabilité. L'AVD ne remplace ni OxygenOS ni la Garmin physique.
+L’installation des outils de développement et de test nécessaires est autorisée dans les limites fixées par l’utilisateur. Les dépendances de test restent hors de l’APK de production. Les choix relatifs à la fixture MediaSession, au simulateur N3 et aux frameworks complémentaires restent à valider. OxygenOS et la Garmin nécessitent des preuves matérielles pour les comportements qui en dépendent.
 
 ## 7. Gouvernance
 
-Le présent document est le référentiel de stratégie ; le skill agent en applique les règles. Les propositions ne deviennent des décisions qu'après approbation explicite de l'utilisateur. Ne pas modifier une décision validée sans justification et approbation. Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix techniques complémentaires restent à définir. Produire un livrable exploitable à chaque étape.
+Le skill applique ce référentiel et les règles permanentes du projet. Les décisions suivantes consolident les arbitrages intervenus depuis le début de la V1.5 :
+
+| Décision | Portée actuelle |
+|---|---|
+| DEC-V15-001 | Pour les scénarios fonctionnels hors matériel physique, considérer l’accès aux MediaSession comme acquis. Les essais spécifiques aux autorisations gardent leurs propres preuves. |
+| DEC-V15-002 | Le projet de tests consomme le produit de façon indépendante. L’organisation en dépôt voisin a servi au POC. Le regroupement demandé conserve cette indépendance de compilation et place les deux projets dans un dépôt Git unique. |
+| DEC-V15-003 | JUnit 4 est accepté temporairement pour Robolectric. Les N1 restent sous Maven et JUnit Jupiter. La [veille permanente](TECHNICAL_WATCH.md) suit les possibilités de migration. |
+| DEC-V15-004 | Gradle est autorisé dans le projet de tests. La chaîne APK et les N1 restent en place. Robolectric est retenu pour les N2 dans le cadre de la pyramide définie ci-dessus. |
+| DEC-V15-005 | Les instructions et les skills communs ont une source unique à la racine Git. Les compléments de test restent propres à `tests/`. |
+| DEC-V15-006 | L’exécution du POC Robolectric a été autorisée pour établir la faisabilité. Cette autorisation ne déclenche pas la mise en œuvre de la suite N2 définitive. |
+| Séquencement de la dette | Achever la faisabilité, mettre en place et valider la stratégie de tests, puis traiter ARCH-001 à ARCH-008 au sein de la V1.5. Soumettre les corrections au périmètre d’approbation propre à chacune, puis effectuer la recette finale exhaustive. [Registre des écarts](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) |
+
+Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix techniques complémentaires restent à arbitrer.

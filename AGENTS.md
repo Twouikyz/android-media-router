@@ -30,3 +30,19 @@ Pour chaque régression détectée :
 6. Exécuter l'ensemble des tests automatisés V0 et V1.
 7. Rejouer le test manuel ayant révélé la régression.
    Si le comportement n'est pas reproductible automatiquement, cette limitation devra être justifiée et le scénario conservé dans la recette manuelle.
+
+## Stratégie de tests obligatoire
+
+Utiliser obligatoirement le skill `$media-router-test-strategy` pour toute tâche de développement, de modification du code, de test, de validation, de recette ou de livraison.
+
+Le skill est disponible dans :
+
+`.agents/skills/media-router-test-strategy/SKILL.md`
+
+La stratégie de tests V1.5 et ses jalons N1 à N4 sont définis dans `docs/TEST_STRATEGY_V1_5.md`.
+
+## Workflow projet
+
+Appliquer le workflow Git, les règles de validation et la pérennisation des décisions définis dans `PROJECT_INSTRUCTIONS.md`. Exécuter les vérifications requises avant le commit, vérifier le push GitHub avant le rapport et attendre la validation explicite de l’utilisateur. Publier le tag d’une version finale uniquement après cette validation.
+
+Consigner les vérifications récurrentes dans `docs/TECHNICAL_WATCH.md`.

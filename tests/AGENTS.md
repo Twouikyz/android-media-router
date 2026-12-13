@@ -1,5 +1,5 @@
 # Media Routeur — Projet de tests
 
-Les instructions de la racine s’appliquent à ce répertoire. Lire `../PROJECT_INSTRUCTIONS.md`, `../docs/TEST_STRATEGY_V1_5.md` et les spécifications applicables. Appliquer le skill canonique `../.agents/skills/media-router-test-strategy/SKILL.md`. Depuis la racine ou `tests/`, Codex le découvre dans le même dépôt Git.
+Les instructions de la racine, le workflow Git et le skill commun s’appliquent à ce répertoire. Les décisions d’outillage et les jalons sont dans [la stratégie de tests](../docs/TEST_STRATEGY_V1_5.md).
 
-Dans `tests/`, Gradle est autorisé pour le POC N2 selon DEC-V15-004. Le projet Gradle autonome lit le produit dans `../app/`. Les preuves versionnées et la procédure de reproduction sont dans `../docs/`. La suite N2 définitive, le simulateur N3 et les opérations sur des appareils restent en dehors du POC.
+Ouvrir ou exécuter `tests/` comme projet Gradle autonome. Utiliser [la procédure commune](../docs/SETUP_V1_5.md#projet-autonome-n2) et conserver les résultats N2 distincts des N1. Respecter les autorisations propres à chaque étape avant d’étendre une suite ou de lancer une opération sur un appareil. Consigner les vérifications Robolectric et JUnit dans [la veille permanente](../docs/TECHNICAL_WATCH.md).
