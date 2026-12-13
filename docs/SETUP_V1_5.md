@@ -16,6 +16,32 @@ powershell.exe -NoProfile -File .\app\build.ps1 -ApkName test052_reference.apk
 
 Le rapport est sous `app/tests/target/site/jacoco/`, avec `index.html` et `jacoco.xml`. La reconstruction utilise la clé debug locale existante dans `app/build/debug.jks` pour préserver la signature. Le nom de sortie laisse l’APK V1.0 de référence intact.
 
+## Projet autonome N2
+
+Cloner le dépôt Git, puis ouvrir `tests/` comme projet Gradle autonome dans IntelliJ. Choisir le wrapper et le JDK 21 comme JVM Gradle. Déléguer les tests à Gradle pour que les ressources et le manifeste soient préparés par AGP. Depuis la racine du clone, sous PowerShell :
+
+```powershell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+git rev-parse HEAD
+git status --short -- app tests
+Push-Location tests
+try {
+    $env:GRADLE_USER_HOME = "$((Get-Location).Path)\.gradle"
+    .\gradlew.bat --console=plain :n2:cacheRobolectricSdk :n2:n2Coverage
+    .\gradlew.bat --console=plain --offline --rerun-tasks :n2:n2Coverage
+    .\gradlew.bat --console=plain --offline --rerun-tasks -PreverseOrder :n2:n2Coverage
+} finally {
+    Pop-Location
+}
+```
+
+Le wrapper résout Gradle et ses dépendances au premier passage. La commande `cacheRobolectricSdk` prépare la copie du SDK Robolectric utilisée par `--offline`. Refaire cette préparation après un nettoyage de `tests/n2/build`. Les résultats bruts sont sous `tests/n2/build/test-results/testDebugUnitTest/`, les rapports XML et HTML JaCoCo sous `tests/n2/build/reports/jacoco/n2Coverage/`. Les traces versionnées sont centralisées dans `docs/`. Les rapports N1 restent dans leur sortie Maven. L’option `-PproductDir=<chemin>` désigne la **racine** d’un autre checkout du produit, absolue ou relative à `tests/`. Relever son commit et vérifier l’état de son répertoire `app/`.
+
+Le skill canonique est dans `.agents/skills/` à la racine Git. Codex charge les instructions communes et complète leur portée avec `tests/AGENTS.md` lorsqu’il démarre depuis `tests/`. La configuration ne nécessite pas de jonction Windows.
+
+**VEILLE-JUNIT-001 — ouverte.** À chaque mise à jour envisagée de Robolectric et avant une évolution importante de l’environnement de tests, vérifier les nouvelles versions stables et la prise en charge officielle de JUnit Jupiter ou d’une version supérieure. Évaluer le coût de migration, la compatibilité avec IntelliJ, Gradle et JaCoCo et la conservation des preuves existantes. Toute migration requiert une validation.
+
 ## AVD API 35
 
 ```powershell

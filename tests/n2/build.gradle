@@ -3,7 +3,7 @@ plugins {
     id 'jacoco'
 }
 
-def product = providers.gradleProperty('productDir').orElse('../android-media-router')
+def product = providers.gradleProperty('productDir').orElse('..')
 def productApp = new File(rootProject.file(product.get()), 'app')
 
 android {

@@ -1,5 +1,7 @@
 # Media Routeur V1.5 — POC de faisabilité Robolectric N2
 
+Ce rapport décrit l’organisation historique du POC indépendant. Pour l’organisation actuelle et les commandes de reproduction, consulter le [rapport d’intégration](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md) et la [procédure](SETUP_V1_5.md#projet-autonome-n2).
+
 ## Conclusion
 
 Robolectric exécute des composants Android de Media Routeur dans une JVM JDK 21 avec Android 15/API 35. Cinq expériences passent, dont une exécution hors connexion dans l’ordre inverse. Les assertions portent sur le code produit et ses ressources. Les Shadows suffisent pour la découverte des sessions, les callbacks contrôlés et le temps logique. La propagation d’une commande jusqu’au callback d’une MediaSession, le nombre exact d’appels au transport et l’ordre réel des appels restent sans preuve avec les Shadows standards utilisés.

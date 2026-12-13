@@ -2,5 +2,4 @@
 .idea/
 *.iml
 **/build/
-.agents/skills/media-router-test-strategy
-local.properties
+/local.properties

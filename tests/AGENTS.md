@@ -1,5 +1,5 @@
-# Media Routeur — Dépôt de tests
+# Media Routeur — Projet de tests
 
-Les règles communes et les références sont maintenues dans le dépôt voisin `../android-media-router`. Lire son `AGENTS.md`, `PROJECT_INSTRUCTIONS.md` et `docs/TEST_STRATEGY_V1_5.md` ainsi que les spécifications applicables avant chaque tâche. Ils fixent la nomenclature des traces, la non-régression et les jalons de validation. Appliquer le skill partagé découvert sous `.agents/skills/media-router-test-strategy`. La procédure d’amorçage dans le README rend cette entrée disponible depuis la racine du dépôt.
+Les instructions de la racine s’appliquent à ce répertoire. Lire `../PROJECT_INSTRUCTIONS.md`, `../docs/TEST_STRATEGY_V1_5.md` et les spécifications applicables. Appliquer le skill canonique `../.agents/skills/media-router-test-strategy/SKILL.md`. Depuis la racine ou `tests/`, Codex le découvre dans le même dépôt Git.
 
-Dans ce dépôt, Gradle est autorisé pour le POC N2 selon DEC-V15-004. Le produit reste la source de vérité. Les sources sont consommées en lecture seule. La suite N2 définitive, le simulateur N3 et les opérations sur des appareils sont hors du périmètre du POC.
+Dans `tests/`, Gradle est autorisé pour le POC N2 selon DEC-V15-004. Le projet Gradle autonome lit le produit dans `../app/`. Les preuves versionnées et la procédure de reproduction sont dans `../docs/`. La suite N2 définitive, le simulateur N3 et les opérations sur des appareils restent en dehors du POC.
