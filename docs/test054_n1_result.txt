@@ -1,0 +1,63 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------------< com.androidmediarouter:v0-unit-tests >----------------
+[INFO] Building v0-unit-tests 0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ v0-unit-tests ---
+[INFO] Deleting C:\Users\twink\IdeaProjects\android-media-router\app\tests\target
+[INFO]
+[INFO] --- jacoco:0.8.13:prepare-agent (default-cli) @ v0-unit-tests ---
+[INFO] argLine set to -javaagent:C:\\Users\\twink\\IdeaProjects\\android-media-router\\app\\build\\maven-repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\twink\\IdeaProjects\\android-media-router\\app\\tests\\target\\jacoco.exec
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ v0-unit-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\twink\IdeaProjects\android-media-router\app\tests\src\main\resources
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ v0-unit-tests ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug release 8] to target\classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ v0-unit-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\twink\IdeaProjects\android-media-router\app\tests\src\test\resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ v0-unit-tests ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 8] to target\test-classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO]
+[INFO] --- surefire:3.5.2:test (default-test) @ v0-unit-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Running com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Running com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jacoco:0.8.13:report (default-cli) @ v0-unit-tests ---
+[INFO] Loading execution data file C:\Users\twink\IdeaProjects\android-media-router\app\tests\target\jacoco.exec
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.400 s
+[INFO] Finished at: 2026-12-13T11:09:47+01:00
+[INFO] ------------------------------------------------------------------------
+BRANCH 247/301
+LINE 459/500
+METHOD 78/81

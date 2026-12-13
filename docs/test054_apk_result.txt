@@ -1,0 +1,38 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+Signer #1 certificate SHA-1 digest: d3563a1ab0e287cba9114e07eadee9def8745f12
+Signer #1 certificate MD5 digest: 566248969609e35bba426539f21e7a82
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 0324c16e8a8e7c28165a066e290dfe3ebbd31ef872be50cd29c8c70c1659542d
+Signer #1 public key SHA-1 digest: 921e4deeecd78e878388b62102a72833bda3d6e0
+Signer #1 public key MD5 digest: a31ea7e1dd25947dd17df9ab67245047
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          061647C66F7E2D8110F5EA15B630A3A2ADF3B5752572580996067E97B979EBAC       C:\Users\twink\IdeaProjects\a...
+
+
+
+Entry                                            Hash
+-----                                            ----
+AndroidManifest.xml                              7B0AC06DFB8CBCA262DD6BA57CD93FB233F6F93B7266104946BC5C73B0D9016D
+assets/application.properties                    ADA913903C76D265183AB8321BB0571D7F37B0DA2AC316819204E9EC397DB443
+classes.dex                                      0FC1D3042BED52EADC20C8F9B9D9481DE0BAE95CE04AAAE3A232CFC360EDFE96
+res/drawable-nodpi-v4/media_routeur_artwork.png  EC0D2D3DBFB06271ABDF675E5AD9426C0516F74CDEB2E231492877BF7CCCECCB
+res/mipmap-anydpi-v26/media_routeur_launcher.xml DBA28574C142BCC402F50EBBE2030DA331E14F9BA781AA1E0CEA7CEC28DF1C57
+resources.arsc                                   4A27B09D34EA06CD5E4F5A873B582ADD0AEB21A3A242469F7A5BEE8C74DEBA2F
+
+
+
+APK app-entry comparison: identical
+Signer matches: Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+DEX class descriptors checked: 93, no N1/N2 or test framework classes

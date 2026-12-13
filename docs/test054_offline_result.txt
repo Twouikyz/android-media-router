@@ -1,0 +1,99 @@
+> Task :n2:preBuild UP-TO-DATE
+> Task :n2:preDebugBuild UP-TO-DATE
+> Task :n2:javaPreCompileDebug
+> Task :n2:checkDebugAarMetadata
+> Task :n2:processDebugNavigationResources
+> Task :n2:compileDebugNavigationResources
+> Task :n2:generateDebugResValues
+> Task :n2:mapDebugSourceSetPaths
+> Task :n2:generateDebugResources
+> Task :n2:mergeDebugResources
+> Task :n2:packageDebugResources
+> Task :n2:createDebugCompatibleScreenManifests
+> Task :n2:extractDeepLinksDebug
+> Task :n2:parseDebugLocalResources
+
+> Task :n2:processDebugMainManifest
+package="com.androidmediarouter.app" found in source AndroidManifest.xml: C:\Users\twink\IdeaProjects\android-media-router\app\build\test054-clone\app\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.androidmediarouter.app" from the source AndroidManifest.xml: C:\Users\twink\IdeaProjects\android-media-router\app\build\test054-clone\app\AndroidManifest.xml.
+
+> Task :n2:processDebugManifest
+> Task :n2:preDebugUnitTestBuild UP-TO-DATE
+> Task :n2:javaPreCompileDebugUnitTest
+> Task :n2:mergeDebugShaders
+> Task :n2:compileDebugShaders NO-SOURCE
+> Task :n2:generateDebugAssets UP-TO-DATE
+> Task :n2:mergeDebugAssets
+> Task :n2:processDebugUnitTestManifest
+> Task :n2:processDebugJavaRes NO-SOURCE
+> Task :n2:processDebugUnitTestJavaRes NO-SOURCE
+> Task :n2:processDebugManifestForPackage
+> Task :n2:processDebugResources
+
+> Task :n2:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :n2:packageDebugUnitTestForUnitTest
+> Task :n2:generateDebugUnitTestConfig
+> Task :n2:bundleDebugClassesToRuntimeJar
+> Task :n2:bundleDebugClassesToCompileJar
+
+> Task :n2:compileDebugUnitTestJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :n2:testDebugUnitTest
+
+Robolectric053Test > commandsAndControlledCallbacks STANDARD_OUT
+    MediaSession.Callback deliveries after TransportControls: []
+
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+
+Robolectric053Test > frameworkAndProductResources STANDARD_OUT
+    API=35 JVM=21.0.2+13-58
+
+Robolectric053Test > frameworkAndProductResources PASSED
+
+Robolectric053Test > productionStateConversion PASSED
+
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+
+> Task :n2:n2Coverage
+
+[Incubating] Problems report is available at: file:///C:/Users/twink/IdeaProjects/android-media-router/app/build/test054-clone/tests/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7s
+28 actionable tasks: 28 executed
+wall seconds: 7.715231
+offline test totals: 5 tests, 0 failures, 0 errors, 0 skipped
+BRANCH 93/468
+LINE 279/908
+METHOD 70/184
