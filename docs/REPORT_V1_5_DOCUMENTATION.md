@@ -32,7 +32,7 @@ P = [PROJECT_INSTRUCTIONS.md](../PROJECT_INSTRUCTIONS.md), A = [AGENTS.md](../AG
 
 ## Écarts, limites et suite
 
-Le relevé initial ne montre aucune exclusivité Maven encore en vigueur dans ces fichiers. La correction porte sur la portée de Gradle et le statut du POC. Les traces historiques restent à leur emplacement. Le gabarit de nommage a été aligné sur les exemples. Le gain de temps ne justifie ni partage d’état ni raccourcissement d’une observation nécessaire.
+Le relevé initial ne montre aucune exclusivité Maven encore en vigueur dans ces fichiers. La correction porte sur la portée de Gradle et le statut du POC. Lors de cette revue, les traces historiques sont restées à leur emplacement. Elles sont désormais regroupées dans [test-results/](../test-results/). Le gabarit de nommage a été aligné sur les exemples. Le gain de temps ne justifie ni partage d’état ni raccourcissement d’une observation nécessaire.
 
 La [première veille Android](TECHNICAL_WATCH.md#journal-android) recommande de conserver API 35. L’évaluation éventuelle d’une image 37.2 avec le binaire actuel et une migration de compilation sont deux décisions distinctes à soumettre. Aucun arbitrage technique nécessaire pour cette correction. Aucune montée de version ouverte.
 

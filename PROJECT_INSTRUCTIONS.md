@@ -54,7 +54,7 @@ Pour chaque version finale, après validation explicite de l’utilisateur, cré
 
 ## Résultats de tests
 
-Déposer les résultats versionnés exclusivement dans `test-results/` à la racine, jamais dans `docs/`. Conserver les anciennes traces à leur emplacement historique. Utiliser `testXXX_[variante_]type.txt` avec trois chiffres et un numéro disponible. Sans variante, omettre aussi son underscore (`test001_result.txt`, `test002_spotify_log.txt`).
+Déposer les résultats versionnés exclusivement dans `test-results/` à la racine, jamais dans `docs/`. Conserver également dans ce dossier les traces historiques, avec leur nom et leur contenu d'origine. Utiliser `testXXX_[variante_]type.txt` avec trois chiffres et un numéro disponible. Sans variante, omettre aussi son underscore (`test001_result.txt`, `test002_spotify_log.txt`).
 
 ## Compatibilité et qualité des preuves
 

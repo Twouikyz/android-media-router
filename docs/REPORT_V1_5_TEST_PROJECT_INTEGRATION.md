@@ -26,7 +26,7 @@ L’index préexistant a été conservé pendant l’import. Le skill, dont l’
 | `tests/n2/src/test/` | Les cinq expériences d’origine, fichier identique d’après le blob Git `88ffaf3d91ff021dc621bbe835bdbc58f6dde3a0`. Aucun test ajouté, modifié ou retiré. |
 | `tests/AGENTS.md` et `tests/README.md` | Instructions complémentaires et lien vers la procédure commune. La jonction Windows de l’ancien dépôt n’est plus requise. |
 | `tests/.gitignore` | Caches Gradle, métadonnées IntelliJ locales, `local.properties` et répertoires de build ignorés. `git check-ignore` a confirmé ces quatre catégories dans la nouvelle arborescence. |
-| `docs/` | Les trois traces `test053_*_result.txt` ont été déplacées à l’identique. Les nouvelles traces `test054_*_result.txt` et les rapports documentaires sont centralisés ici. La procédure commune conserve `VEILLE-JUNIT-001`, ouverte. Les rapports XML/HTML générés restent dans les sorties indépendantes de Maven et Gradle. |
+| `docs/` | Les trois traces `test053_*_result.txt` ont été déplacées à l’identique. Lors du regroupement, les traces `test054_*_result.txt` et les rapports documentaires ont été centralisés ici. Les traces T-053 et T-054 sont désormais dans [test-results/](../test-results/). La procédure commune conserve `VEILLE-JUNIT-001`, ouverte. Les rapports XML/HTML générés restent dans les sorties indépendantes de Maven et Gradle. |
 
 [Procédure de reproduction](SETUP_V1_5.md#projet-autonome-n2) · [Rapport historique du POC](FEASIBILITY_V1_5_ROBOLECTRIC.md) · [Stratégie de tests](TEST_STRATEGY_V1_5.md)
 
@@ -38,19 +38,19 @@ Depuis `tests/` dans le clone neuf, le Tooling API Gradle a produit le modèle `
 
 ## Vérifications N1, N2 et APK
 
-Les N1 ont été **rejoués** pour vérifier la non-régression du regroupement, bien qu’aucun code ni test du produit n’ait changé. La commande Maven de la [procédure](SETUP_V1_5.md) a exécuté **50 tests, 50 réussites, 0 échec, 0 erreur, 0 ignoré**. Les trois classes et le POM sont inchangés. La couverture JVM avant et après est identique : **459/500 lignes**, **247/301 branches**, **78/81 méthodes**. Le périmètre JaCoCo N1 est celui du POM, sans les adaptateurs Android. [Trace Maven](test054_n1_result.txt)
+Les N1 ont été **rejoués** pour vérifier la non-régression du regroupement, bien qu’aucun code ni test du produit n’ait changé. La commande Maven de la [procédure](SETUP_V1_5.md) a exécuté **50 tests, 50 réussites, 0 échec, 0 erreur, 0 ignoré**. Les trois classes et le POM sont inchangés. La couverture JVM avant et après est identique : **459/500 lignes**, **247/301 branches**, **78/81 méthodes**. Le périmètre JaCoCo N1 est celui du POM, sans les adaptateurs Android. [Trace Maven](../test-results/test054_n1_result.txt)
 
 Le clone local de `1e7189c` a utilisé le wrapper et un cache Gradle initialement vide. Les trois commandes du mode normal, hors connexion et ordre inverse figurent dans la [procédure N2](SETUP_V1_5.md#projet-autonome-n2). Un quatrième lancement hors connexion avec `-PproductDir=<racine-absolue-du-checkout-initial> :n2:testDebugUnitTest` a vérifié la dérogation de chemin. Le Git du clone est resté propre après ces exécutions.
 
 | Exécution N2 | Total / réussites / échecs / erreurs / ignorés | Temps mural | Preuve |
 |---|---|---:|---|
-| Normale, cache Gradle neuf, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 55,60 s | [Trace](test054_normal_result.txt) |
-| Hors connexion, tâches rejouées, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 7,72 s | [Trace](test054_offline_result.txt) |
-| Hors connexion, ordre inverse, tâches rejouées, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 7,52 s | [Trace](test054_reverse_result.txt) |
-| Checkout produit explicitement désigné, hors connexion | 5 / 5 / 0 / 0 / 0 | 6,38 s | [Trace](test054_override_result.txt) |
+| Normale, cache Gradle neuf, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 55,60 s | [Trace](../test-results/test054_normal_result.txt) |
+| Hors connexion, tâches rejouées, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 7,72 s | [Trace](../test-results/test054_offline_result.txt) |
+| Hors connexion, ordre inverse, tâches rejouées, avec JaCoCo | 5 / 5 / 0 / 0 / 0 | 7,52 s | [Trace](../test-results/test054_reverse_result.txt) |
+| Checkout produit explicitement désigné, hors connexion | 5 / 5 / 0 / 0 / 0 | 6,38 s | [Trace](../test-results/test054_override_result.txt) |
 
 Les trois rapports JaCoCo N2 donnent **279/908 lignes**, **93/468 branches** et **70/184 méthodes**, comme le POC initial. Le périmètre couvre les classes compilées du produit et exclut le framework, les Shadows et les classes de test. L’ordre inverse est observable dans la trace. Les limites du POC restent les mêmes, dont zéro livraison au `MediaSession.Callback` dans le scénario de transport. Les suites N1 et N2 conservent leurs couvertures indépendantes.
 
-Le diff de `app/` par rapport à `f1aa06a` est vide. Le diff de `app/` et `tools/` depuis `abd9e4e` est aussi vide. La chaîne de production existante a reconstruit `app/build/test054_reference.apk`, signé en v3 avec le même certificat que l’APK V1.0. Les entrées applicatives, dont le DEX, sont identiques octet pour octet. L’inspection des 93 descripteurs de classes DEX n’a relevé aucune classe de test ni de framework de test. La dépendance reste unidirectionnelle, de `tests/` vers `app/`. [Trace APK](test054_apk_result.txt)
+Le diff de `app/` par rapport à `f1aa06a` est vide. Le diff de `app/` et `tools/` depuis `abd9e4e` est aussi vide. La chaîne de production existante a reconstruit `app/build/test054_reference.apk`, signé en v3 avec le même certificat que l’APK V1.0. Les entrées applicatives, dont le DEX, sont identiques octet pour octet. L’inspection des 93 descripteurs de classes DEX n’a relevé aucune classe de test ni de framework de test. La dépendance reste unidirectionnelle, de `tests/` vers `app/`. [Trace APK](../test-results/test054_apk_result.txt)
 
 Les avertissements existants sur le niveau Java 8, AGP et D8 subsistent. Les niveaux N3 et N4 restent hors périmètre. Aucun déploiement sur appareil. Le résultat est soumis à validation explicite avant la poursuite de la V1.5.
