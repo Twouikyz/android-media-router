@@ -1,27 +1,27 @@
 # Media Routeur V1.5 — Matrice de couverture des exigences
 
-**Révision après revue utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
+**Matrice validée par l’utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. ARB-MAT-008 valide définitivement MAT-F (§8). Les autres affectations et assertions proposées restent soumises à validation. Aucune implémentation autorisée.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Aucune implémentation autorisée.
 
-[Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-proposé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-mise-en-œuvre-proposée-et-arbitrages)
+[Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-validé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-ordre-validé-et-arbitrages)
 
 ## 1. Lecture et périmètre
 
 - **Depuis une exigence** — chercher son identifiant au §6. La ligne donne le texte source, le statut et les clés SC. Pour une règle V0 modifiée, appliquer d’abord les substitutions du §6 et les matrices du §7. Suivre chaque clé au §3 pour les niveaux, conditions, assertions requises et limites, puis au §4 pour l’assertion réellement vérifiée et sa preuve. Exemple, CA-V1-014 → SC-10 et SC-11 → R17, R18, R21 et H14. Les seize paires vérifiées en disponibilité ne démontrent pas toutes les phases.
 - **Depuis un test** — chercher le nom exact au §4. Le renvoi donne une disposition témoin pour chaque méthode JVM puis ses familles. Chaque famille énumère en retour les dispositions auxquelles elle contribue. Un appui partiel ne crédite pas les autres propriétés de la famille. Les codes SC, R sans tiret, M, F, Q, P, H et V sont locaux à cette matrice. R1 désigne une méthode JVM, H1 l’essai R-001. Les préfixes des méthodes R, M, F et Q désignent respectivement RelayTest, MetadataTrackerTest, MetadataCacheFileTest et Robolectric053Test. Ne pas les utiliser comme numéros de traces.
 - **Dénominateur** — une ligne par ID fonctionnel historique, y compris les intervalles RG-033 à RG-038 et FAI-016 à FAI-018 développés. Les lignes sans ID et les compléments de prose sont rattachés au §7, sans addition aux identifiants. Les objectifs, règles et critères se recouvrent. Leur somme décrit l’inventaire et ne mesure pas un pourcentage fonctionnel. Les décisions de stratégie DEC-V15, F01 à F10 et ARCH restent des références distinctes.
-- **Portée** — A applicable, V héritée et précisée ou modifiée par V1, R retirée, H hors périmètre, O observation, L limite ou risque accepté, D validation historiquement différée. Le suffixe ·D isole un sous-cas différé et ·? un arbitrage de recette. Une portée D conserve la classe source. La colonne classe reprend la priorité ou la classe initiale si elle existe. Le tiret n’attribue aucune criticité. Pour les CA, B bloque, A impose examen, I est indicatif, R est retiré.
+- **Portée** — A applicable, V héritée et précisée ou modifiée par V1, R retirée, H hors périmètre, O observation, L limite ou risque accepté, D validation historiquement différée. Les reports historiques résolus restent visibles dans les constats et classes sources. La colonne classe reprend la priorité ou la classe initiale si elle existe. Le tiret n’attribue aucune criticité. Pour les CA, B bloque, A impose examen, I est indicatif, R est retiré.
 - **État historique de preuve**, distinct de la classe — E démontré uniquement dans le périmètre indiqué, P partiel (y compris tranche historique, inspection limitée ou prototype), S test identifié sans preuve exploitable, Ø pas de preuve du comportement distinctif, I inconclusif, NC écart constaté sur la version citée, D validation différée acceptée, X sans test applicable. Un écart historique accepté garde sa qualification. Les deux NC documentent le même événement T-023, sans diagnostic de régression actuelle. Une exigence composée reste partielle si un seul volet manque. S peut qualifier une expérience alors que sa disposition bénéficie d’une autre preuve.
 - **Limite temporelle** — les succès d’exécution, l’observation sur prototype et l’inspection de code ont chacun leur périmètre. Même E n’exonère jamais de la recette sur la candidate. Aucune extrapolation entre version de sonde, V0, V1 et V1.5. Le diff Git sur `app/` entre `f1aa06a` et la base est vide. Cela ne garantit ni un même environnement ni une identité des APK signés.
 
 ### Responsabilités documentaires validées
 
-La stratégie porte les règles et la gouvernance. Cette matrice relie exigences, familles, tests et preuves. Le plan de tests recevra les procédures, l’orchestration et les parcours opérationnels lors de son étape dédiée. Le registre conserve la dette et son historique. Les preuves versionnées résident dans [test-results/](../test-results/).
+La stratégie porte les règles et la gouvernance. Cette matrice relie exigences, familles, tests et preuves. Le plan de tests décrit les procédures, l’orchestration et les parcours opérationnels. Le registre conserve la dette et son historique. Les preuves versionnées résident dans [test-results/](../test-results/).
 
 ### Corpus contrôlé
 
-Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vide). Aucune procédure n’en est déduite. R-001 à R-018 proviennent du bilan. Les sorties historiques absentes du dépôt sont citées à travers leurs rapports, jamais comme des traces directement relues. Les liens de lignes désignent la base auditée, à ouvrir en affichage source pour les Markdown.
+Les 19 chemins demandés sont présents. TEST_PLAN.md était vide lors de l’audit initial. Sa rédaction ultérieure ne fournit aucune preuve historique. R-001 à R-018 proviennent du bilan. Les sorties historiques absentes du dépôt sont citées à travers leurs rapports, jamais comme des traces directement relues. Les liens de lignes désignent la base auditée, à ouvrir en affichage source pour les Markdown.
 
 - **Instructions** — [PROJECT_INSTRUCTIONS.md](../PROJECT_INSTRUCTIONS.md) · [AGENTS.md](../AGENTS.md) · [tests/AGENTS.md](../tests/AGENTS.md) · [SKILL.md](../.agents/skills/media-router-test-strategy/SKILL.md)
 - **Fonctionnel** — [SPECIFICATIONS.md](SPECIFICATIONS.md) · [SPECIFICATIONS_V1.md](SPECIFICATIONS_V1.md) · [TEST_PLAN.md](TEST_PLAN.md) · [recette000_bilan.md](recette000_bilan.md)
@@ -33,7 +33,7 @@ Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vi
 
 ### Deux axes indépendants
 
-**Décision validée.** Chaque disposition du §6 a deux états indépendants. La colonne « Hist. » conserve le constat du premier audit, la version, les sources et les réserves du §4. Elle ne sert pas à calculer les deux axes. La répartition initiale suivante est une proposition documentaire ciblée, sans réexécution ni nouvelle qualification générale.
+**Décision validée.** Chaque disposition du §6 a deux états indépendants. La colonne « Hist. » conserve le constat du premier audit, la version, les sources et les réserves du §4. Elle ne sert pas à calculer les deux axes. La répartition initiale suivante est un état documentaire initial, sans réexécution ni nouvelle qualification générale.
 
 **Axe F · Couverture fonctionnelle.** Un contrôle est suffisant si les tests ou inspections reproductibles existent et vérifient toutes les propriétés de la disposition au niveau requis, y compris les interdictions et préconditions. Une proposition de scénario seule ne suffit pas. Une famille peut être suffisante pour une règle précise et incomplète pour une autre. Compter une fois chaque ligne, quelle que soit la quantité de tests.
 
@@ -49,7 +49,7 @@ Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vi
 | CA-003, RG-021, CL-014, ENF-005, CA-028, CA-V1-005 | Contrôles à construire, dont le volet casque au sein de MAT-F | NE | 6 |
 | Toutes les autres dispositions applicables | À compléter ou à qualifier, sans présumer la suffisance de l’existant | NE | 314 |
 
-**Bilan proposé.** Sur 332 dispositions applicables, 330 relèvent des contrôles de candidate. F compte 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. Les deux contrôles documentaires sont suivis séparément. C compte 330 NE, zéro OK, KO, INC ou MP et 34 NA sur l’inventaire complet. Pour les 33 CA bloquants ou mixtes, F compte 32 à compléter ou qualifier et CA-003 à construire. C compte 33 NE. Le report V0 et la priorité basse ne dispensent pas de preuve.
+**Bilan initial.** Sur 332 dispositions applicables, 330 relèvent des contrôles de candidate. F compte 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. Les deux contrôles documentaires sont suivis séparément. C compte 330 NE, zéro OK, KO, INC ou MP et 34 NA sur l’inventaire complet. Pour les 33 CA bloquants ou mixtes, F compte 32 à compléter ou qualifier et CA-003 à construire. C compte 33 NE. Le report V0 et la priorité basse ne dispensent pas de preuve.
 
 Exemples de mise à jour indépendante — SC-41 peut couvrir son contrat JVM sans solder CA-V1-006 sur Android. Quand les assertions manquantes de SC-10 et SC-11 seront qualifiées pour toutes les phases de CA-V1-014, réexaminer F même en l’absence de candidate. Seule l’exécution applicable renseignera C. Suivre la progression par les effectifs F à périmètre constant, sans seuil implicite.
 
@@ -67,11 +67,11 @@ Exemples de mise à jour indépendante — SC-41 peut couvrir son contrat JVM sa
 | CA V1 bloquants ou mixtes | 14 | 0 | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
 | CA bloquants ou mixtes | 33 | 0 | 31 | 0 | 0 | 1 | 0 | 1 | 0 |
 
-Applicabilité par code exclusif — A **262**, V **52**, H **11**, L **14**, R **14**, D **1**, V·D **1**, A·? **1**, A·D **1**, O **7**. La ligne portant D seul reste applicable. CA-003 est applicable en V1.5 et conserve le report V0 dans la colonne historique. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
+Applicabilité par code exclusif — A **265**, V **53**, H **11**, L **14**, R **14**, O **7**. Les reports V0 de CA-003 et T-015 et la réserve sur l’icône restent historiques. ARB-MAT-007, 008 et 010 fixent les contrôles V1.5. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
 
 **CA bloquants ou mixtes** — CA-001 (P), CA-002 (P), CA-003 (D), CA-004 (P), CA-005 (P), CA-006 (P), CA-007 (P), CA-008 (P), CA-010 (P), CA-011 (P), CA-012 (P), CA-020 (P), CA-022 (P), CA-026 (P), CA-030 (P), CA-031 (P), CA-032 (P), CA-033 (P), CA-035 (P), CA-V1-001 (P), CA-V1-002 (I), CA-V1-006 (P), CA-V1-007 (P), CA-V1-009 (P), CA-V1-010 (P), CA-V1-011 (P), CA-V1-012 (P), CA-V1-014 (P), CA-V1-015 (P), CA-V1-016 (P), CA-V1-017 (P), CA-V1-018 (P), CA-V1-020 (P).
 
-Le catalogue propose 42 familles mutualisées. Le niveau pilote sert au décompte exclusif, les compléments sont cumulables. Une famille peut nécessiter plusieurs jeux de données ou méthodes.
+Le catalogue validé comprend 42 familles mutualisées. Le niveau pilote sert au décompte exclusif, les compléments sont cumulables. Une famille peut nécessiter plusieurs jeux de données ou méthodes.
 
 | Pilote | Conserver | Compléter | Créer | Total |
 |---|---:|---:|---:|---:|
@@ -82,9 +82,9 @@ Le catalogue propose 42 familles mutualisées. Le niveau pilote sert au décompt
 | Inspection | 0 | 2 | 0 | 2 |
 | Total | 2 | 36 | 4 | 42 |
 
-Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 répartit ces 22 familles entre MAT-F validé et cinq parcours proposés. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
+Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 répartit ces 22 familles entre les six parcours validés MAT-A à MAT-F. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
 
-## 3. Catalogue proposé
+## 3. Catalogue validé
 
 Le premier niveau porte l’observable principal. Une propriété purement statique (libellé de ressource, paquet, empreinte, absence de bouton) peut être soldée par inspection seule, même quand sa famille couvre aussi une interface dynamique. Les autres complètent les propriétés qui franchissent une frontière. Le signe + indique ce complément, sans inverser l’ordre obligatoire N1 → N4. Pour une simple inspection, aucune exécution autonome n’est requise. Conserver signifie réutiliser le test existant, compléter signifie étendre un appui concret, créer signifie qu’une vérification dédiée au niveau cible manque, même si un essai analogue existe ailleurs.
 
@@ -105,7 +105,7 @@ Le premier niveau porte l’observable principal. Une propriété purement stati
 |---|---|---|
 | V0 R-003, R-009, R-011, R-012, T-016 et T-023 | SC-18, 21, 22, 24, 25. Ouverture, restauration, activation et reconnexion sans demande utilisateur | Ni démarrage de la cible ni commande spontanée. Distinguer une Activity du relais ouverte par Garmin et un ordre de transport. Les causes Bluetooth et OEM restent physiques. |
 | V0 R-005, R-006, R-010, R-015 et V1 T-048, T-051 | SC-01 à 03, 09, 11. Unicité à froid et à chaud, sauts sans relance | Une seule réception du bon ordre sur le bon token. Distinguer doublon immédiat et doublon tardif, y compris si le titre ne change pas. Verrouillage réel, réseau et audio restent en N4. |
-| V0 T-015, R-013-A/B et R-014 | SC-02, 04, 07, 10, 20. Conversion exclue quand absence non confirmée, accès révoqué ou session ambiguë, commande concurrente interdite | Aucun Play de substitution indu. Zéro réception sur chaque cible interdite et aucune mise en file. Pour la branche positive T-015, conserver l’arbitrage matériel distinct. |
+| V0 T-015, R-013-A/B et R-014 | SC-02, 04, 07, 10, 20. Conversion exclue quand absence non confirmée, accès révoqué ou session ambiguë, commande concurrente interdite | Aucun Play de substitution indu. Zéro réception sur chaque cible interdite et aucune mise en file. Pour la branche positive T-015, appliquer ARB-MAT-007. |
 | V0 R-013-C/D, R-014 et V1 FAI-V1-006 | SC-05, 06, 10, 11. Expiration, rétablissement et confirmation tardive | Aucun rejeu automatique après libération. Seule une nouvelle demande explicite peut produire un nouvel envoi. Le blocage Android de R-013 ne prouve pas une expiration de confirmation. |
 | V0 R-006, R-011, R-013-A/B et V1 T-040 à T-046, T-049 | SC-08, 12, 16 à 18, 21, 22. OFF, perte, remplacement, rappel obsolète, retour du cache | Après annulation, aucune transmission à l’ancien token ni report sur son successeur. Ni lancement ni commande dus à la restauration ou au trio. |
 | V1 T-025 à T-035, T-038, T-039 et T-051, CA-V1-012 à 015 | SC-07 à 11. Action indisponible, ambiguïté, disparition ou saut concurrent | Aucun saut interdit, démarrage ou second envoi. Varier les capacités et observer les deux sessions. Ces extensions ne sont pas réputées exécutées pendant les essais historiques. |
@@ -141,7 +141,7 @@ Un lancement utile puis un Play sur la première session admissible. Aucun secon
 
 **Exception Pause** · **N1 + N3, N4 · Compléter** — Liste accessible vide → Pause, puis session transitoire et disponible.
 
-Un lancement, Play seul, attendre PLAYING. Aucune Pause envoyée. Lancements, états et journal. T-015 différé sur matériel, répétition automatique insuffisante pour lever la décision.
+Un lancement, Play seul, attendre PLAYING. Aucune Pause envoyée. Lancements, états et journal. T-015 à automatiser en N1 et N3. N4 opportuniste uniquement dans MAT-A (ARB-MAT-007).
 
 - Appuis — R1 P08 V15.
 - Dispositions — DEC-003, DEC-007, DEC-015, DEC-033, DEC-035, EF-010, UC-003, RG-011, CL-003, CA-004, EF-V1-008, CA-V1-016.
@@ -357,7 +357,7 @@ Restaurer intention et disponibilité native si possible. OFF sans session, jama
 
 **Identité et mise à jour** · **N2 + N3, N4 · Compléter** — Ancienne version signée et configurée → mise à jour puis ouvrir lanceur, paramètres et menu.
 
-Nom exact, même package et signature compatible, droits et réglages préservés. Icône issue de l’original, lisible. Comparer manifeste, ressources, écran, hash original et rendu après masque. T-049 ne couvre pas toute migration.
+Nom exact, même package et signature compatible, droits et réglages préservés. Icône issue de l’original, lisible. Comparer manifeste, ressources et empreinte de l’original. En N4, simple contrôle visuel de non-régression sur le lanceur (ARB-MAT-010). T-049 ne couvre pas toute migration.
 
 - Appuis — Q1 P52 V49 V50 V59 Vbuild PNG.
 - Dispositions — EVO-V1-001, EVO-V1-002, EF-V1-001, EF-V1-002, RG-V1-001, RG-V1-002, RG-V1-003, RG-V1-004, RG-V1-005, RG-V1-008, RG-V1-009, RG-V1-010, RG-V1-011, RG-V1-012, RG-V1-032, UC-V1-001, ENF-V1-006, CA-V1-001, CA-V1-002, FAI-V1-001.
@@ -773,7 +773,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [DEC-032](SPECIFICATIONS.md#L81) | Play et Pause Garmin constituent le périmètre obligatoire. | V | — | P | [SC-03](#sc-03) [SC-29](#sc-29) [SC-35](#sc-35) | H6 · 1+234 / 4 / 4 |
 | [DEC-033](SPECIFICATIONS.md#L82) | Exception Pause vers Play uniquement si absence de session Spotify confirmée par consultation réussie. | V | — | P | [SC-02](#sc-02) [SC-04](#sc-04) [SC-07](#sc-07) | R1 · 1+34 / 1+23 / 1+23 |
 | [DEC-034](SPECIFICATIONS.md#L83) | Spotify source de vérité de l'état de lecture. | V | — | P | [SC-03](#sc-03) | P05 · 1+234 |
-| [DEC-035](SPECIFICATIONS.md#L84) | Validation de l'exception Pause sans session différée, non bloquante. | D | — | D | [SC-02](#sc-02) | V15 · T-015 sans callback Pause, branche reprise dans CA-V1-016. |
+| [DEC-035](SPECIFICATIONS.md#L84) | Validation de l'exception Pause sans session différée, non bloquante. | A | — | D | [SC-02](#sc-02) | V15 · T-015 sans callback Pause, branche reprise dans CA-V1-016. |
 | [DEC-036](SPECIFICATIONS.md#L85) | Aucun correctif du balayage volontaire des récents exigé. | L | — | P | [SC-24](#sc-24) | V16 · 3+4 |
 | [DEC-037](SPECIFICATIONS.md#L86) | Privilégier la récupération native et accepter les risques résiduels ; réévaluation après usage en production. | L | — | P | [SC-24](#sc-24) [SC-31](#sc-31) | V21 · 3+4 / 4 |
 | [DEC-038](SPECIFICATIONS.md#L87) | Écart force-stop T-023 accepté non bloquant. | L | — | NC | [SC-24](#sc-24) | V23 · NC du prototype acceptée, pas de défaut établi de la candidate. |
@@ -958,7 +958,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [CA-001](SPECIFICATIONS.md#L285) | Fonctionnement du scénario principal sur OxygenOS 15 de référence. | A | B | P | [SC-29](#sc-29) [SC-31](#sc-31) | H5 · V0 · Validé fonctionnel · R-001–015, environnement de référence ; identité APK à vérifier. |
 | [CA-002](SPECIFICATIONS.md#L286) | Garmin sans autre source détectée sélectionne le relais opérationnel ; Play déclenche Spotify ; Pause/Play fonctionnent ensuite directement ou via relais. | A | B | P | [SC-29](#sc-29) [SC-01](#sc-01) [SC-03](#sc-03) | H5 · V0 · Validé · R-005/006, secours Garmin. |
 | [CA-003](SPECIFICATIONS.md#L287) | Casque et autres matériels de référence : aucune régression Play/Pause/volume par rapport à OFF. Pas d'obligation de relais spécifique. | A | B | D | [SC-32](#sc-32) | H8 · R-008 différé à la demande utilisateur en V0, preuve N4 obligatoire dans MAT-F en V1.5 (ARB-MAT-008). |
-| [CA-004](SPECIFICATIONS.md#L288) | Play reçu sans session Spotify : démarrage si nécessaire puis Play unique ; exception Pause sans session conservée (validation différée). | V·D | B / D | P | [SC-01](#sc-01) [SC-02](#sc-02) | V15 · V0 · Play validé / Pause différée · R-005/010/015, exception Pause couverte par code et test unitaire déclaré ; T-015 maintenu. Report T-015 maintenu pour Pause seulement. |
+| [CA-004](SPECIFICATIONS.md#L288) | Play reçu sans session Spotify : démarrage si nécessaire puis Play unique ; exception Pause sans session conservée (validation différée). | V | B / D | P | [SC-01](#sc-01) [SC-02](#sc-02) | V15 · V0 · Play validé / Pause différée · R-005/010/015, exception Pause couverte par code et test unitaire déclaré ; T-015 maintenu. En V1.5, appliquer ARB-MAT-007. |
 | [CA-005](SPECIFICATIONS.md#L289) | Garmin pilotant directement un lecteur réel : aucun détournement ; changements de source ultérieurs acceptés. | A | B | P | [SC-30](#sc-30) | V08 · V0 · Partiel · R-002 natif avant produit, R-011 natif OFF ; R-007 limitation Canal+ ON acceptée, sélection directe d'un lecteur réel en ON non démontrée ; pas d'interception globale au code. |
 | [CA-006](SPECIFICATIONS.md#L290) | Play/Pause explicites traités fidèlement hors exception RG-011 ; toggle distinct hors V0. | V | B | P | [SC-03](#sc-03) [SC-04](#sc-04) [SC-29](#sc-29) | H6 · V0 · Validé · R-006, Play/Pause explicites. |
 | [CA-007](SPECIFICATIONS.md#L291) | Volume et commandes natives des lecteurs réels préservés ; perte des commandes secondaires sur relais acceptée. | V | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-35](#sc-35) | H6 · V0 · Partiel · Volume Garmin validé ; commandes des lecteurs réels en ON à compléter, casque différé. |
@@ -1164,7 +1164,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [CA-V1-013](SPECIFICATIONS_V1.md#L237) | Action indisponible, session transitoire, ambiguïté ou perte de session : aucun choix arbitraire, lancement ou rejeu ; attente bornée si applicable. | A | A | P | [SC-04](#sc-04) [SC-07](#sc-07) [SC-08](#sc-08) [SC-09](#sc-09) | R16 · 1+23 / 1+23 / 1+23 / 1+23 |
 | [CA-V1-014](SPECIFICATIONS_V1.md#L238) | Toutes les commandes concurrentes ignorées ; aucune file ni préemption ; commande admissible suivante traitée après fin. | A | B | P | [SC-10](#sc-10) [SC-11](#sc-11) | R17 · R17 limité à la disponibilité, R18 et R21 partiels. |
 | [CA-V1-015](SPECIFICATIONS_V1.md#L239) | Suivant/Précédent ne restent pas bloqués en attente de changement de métadonnées ; aucune commande générée par métadonnées. | A | B | P | [SC-09](#sc-09) [SC-12](#sc-12) [SC-16](#sc-16) | R13 · 1+23 / 1+23 / 1+3 |
-| [CA-V1-016](SPECIFICATIONS_V1.md#L240) | Non-régression Play/Pause V0 : démarrage à froid, session présente, téléphone verrouillé, état associé, délais bornés, OFF/ON ; exception Pause conservée (validation différée V0). | A·D | B / D selon V0 | P | [SC-01](#sc-01) [SC-02](#sc-02) [SC-03](#sc-03) [SC-06](#sc-06) [SC-18](#sc-18) [SC-31](#sc-31) | V51 · D uniquement pour la validation historique T-015. |
+| [CA-V1-016](SPECIFICATIONS_V1.md#L240) | Non-régression Play/Pause V0 : démarrage à froid, session présente, téléphone verrouillé, état associé, délais bornés, OFF/ON ; exception Pause conservée (validation différée V0). | A | B / D selon V0 | P | [SC-01](#sc-01) [SC-02](#sc-02) [SC-03](#sc-03) [SC-06](#sc-06) [SC-18](#sc-18) [SC-31](#sc-31) | V51 · D uniquement pour la validation historique T-015. |
 | [CA-V1-017](SPECIFICATIONS_V1.md#L241) | Pilotage natif Spotify/Canal+, casque, volume et connexions inchangés par rapport à OFF ; aucun forçage de sélection. Essais spécifiques Canal+ dispensés uniquement en V1. | A | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-33](#sc-33) | H7 · Canal+ à conserver en V1.5. |
 | [CA-V1-018](SPECIFICATIONS_V1.md#L242) | Aucun polling, nouvelle permission, historique, contenu journalisé ou synchronisation distante ; vérifier cohérence et écriture sur changement seulement. | A | B | P | [SC-14](#sc-14) [SC-27](#sc-27) | M21 · 1+3 / I+23 |
 | [CA-V1-019](SPECIFICATIONS_V1.md#L243) | Observation indicative CPU/mémoire/batterie et latence, comparaison V0 si possible ; aucun seuil imposé. | A | I | P | [SC-37](#sc-37) | V47 · 4 |
@@ -1174,7 +1174,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 | Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
-| [FAI-V1-001](SPECIFICATIONS_V1.md#L254) | Libellé et icône → Nom et identité de mise à jour éprouvés sur T-049/T-050ter ; original retrouvé et préservé. Icône V1.0 acceptée provisoirement pour usage, rognage excessif à réexaminer ; CA-V1-002 à confirmer en recette. | A·? | — | P | [SC-26](#sc-26) | V59 · 2+34 |
+| [FAI-V1-001](SPECIFICATIONS_V1.md#L254) | Libellé et icône → Nom et identité de mise à jour éprouvés sur T-049/T-050ter ; original retrouvé et préservé. Icône V1.0 acceptée provisoirement pour usage, rognage excessif à réexaminer ; CA-V1-002 à confirmer en recette. | A | — | P | [SC-26](#sc-26) | V59 · 2+34 |
 | [FAI-V1-002](SPECIFICATIONS_V1.md#L255) | Métadonnées Android → API publiques disponibles : lecture, callback et publication. Facultative ; affichage et progression natifs observés sur T-039 avec V1-02bis ; recette complète restante. | A | Facultative | P | [SC-12](#sc-12) [SC-36](#sc-36) | V39 · 1+23 / 4 |
 | [FAI-V1-003](SPECIFICATIONS_V1.md#L256) | Suivi dès session unique ON → Facultative ; suivi indépendant démontré sur T-046, cycle de vie observé sur T-041 à T-045 ; recette complète restante. | A | Facultative | P | [SC-12](#sc-12) | V46 · 1+23 |
 | [FAI-V1-004](SPECIFICATIONS_V1.md#L257) | Cache minimal → Faisabilité démontrée sur T-040 à T-046 : création, actualisation et restauration après perte de session, OFF/ON, arrêt du processus, réinstallation identique et reboot. Cas limites couverts par tests JVM selon le rapport V1-03 ; véritable montée de version V1-03 vers V1-04 démontrée sur T-049 (SHA-256 du cache identique) ; mise à jour vers V1.0 à documenter en recette. | A | — | P | [SC-14](#sc-14) [SC-17](#sc-17) | V40 · 1+3 / 3+14 |
@@ -1252,7 +1252,18 @@ Les quatre tables et leurs 26 lignes suivantes détaillent les mêmes dispositio
 | [V1 L160](SPECIFICATIONS_V1.md#L160) | Suivant | Ignorer / Ignorer / Ignorer / Ignorer | SC-10 |
 | [V1 L161](SPECIFICATIONS_V1.md#L161) | Précédent | Ignorer / Ignorer / Ignorer / Ignorer | SC-10 |
 
-## 8. Mise en œuvre proposée et arbitrages
+## 8. Ordre validé et arbitrages
+
+**Décisions utilisateur applicables au [plan de tests](TEST_PLAN.md).**
+
+| Arbitrage | Décision validée |
+|---|---|
+| ARB-MAT-001 | Inventaire des 364 dispositions (§6) et compléments du §7. |
+| ARB-MAT-002 | Catalogue des 42 familles SC (§3). |
+| ARB-MAT-003 | Répartition N1 à N4 et inspections validée. Justifier tout ajustement par la propriété et le niveau de preuve requis. |
+| ARB-MAT-007 | T-015 automatisé à prévoir en N1 et N3. Observation physique opportuniste dans MAT-A, sans campagne dédiée. |
+| ARB-MAT-010 | Simple contrôle visuel de non-régression de l’icône dans MAT-C. CA-V1-002 demeure bloquant. |
+| ARB-MAT-012 | Suivre la couverture du code sans imposer de seuil numérique. |
 
 ### Ordre de construction validé dans son principe
 
@@ -1262,7 +1273,7 @@ Les quatre tables et leurs 26 lignes suivantes détaillent les mêmes dispositio
 | 2 · Moyen | Avec les doubles déterministes, compléter SC-12 à 16, 18 à 21, 26 et 39 en N1/N2 selon la propriété. | Garantir le trio, l’état ON/OFF et le rendu. Séparer assertions d’interface, intentions de réglage et transitions système. Limiter les Shadows à leurs observations réelles. |
 | 3 · Élevé | Avant toute preuve métier N3, qualifier SC-38 et le journal SC-11 sur banc isolé. Puis SC-01 à 10. | Vérifier indépendance par ordre et démarrages distincts, reprise après incident, comptage avant/après, expirations et silence tardif. Conserver la séparation des processus et la vérification d’identité. |
 | 4 · Moyen à élevé | Étendre aux frontières restantes SC-12 à 26 et 39 selon le niveau requis, en particulier persistance, révocations et reprise. | Diagnostiquer les écarts entre modèle, service, stockage et état publié. Prioriser les B, sans supprimer A ou I. Une injection fiable des erreurs de stockage ou d’envoi peut exiger une étude de testabilité. |
-| 5 · Élevé en temps humain | Préparer les parcours N4 et les compléments des autres familles. Faire valider les regroupements MAT-A à MAT-E. Autorisation matérielle distincte avant exécution. | Préserver le témoin OFF, la sélection native et l’effet perceptible. Établir la non-régression physique Play/Pause et FAI-V1-006. L’intégration technique ne dispense pas de la recette finale. |
+| 5 · Élevé en temps humain | Préparer les parcours N4 et les compléments des autres familles. Appliquer les regroupements MAT-A à MAT-F. Autorisation matérielle distincte avant exécution. | Préserver le témoin OFF, la sélection native et l’effet perceptible. Établir la non-régression physique Play/Pause et FAI-V1-006. L’intégration technique ne dispense pas de la recette finale. |
 
 Le détail des lots reste proposé et leur exécution demande une instruction distincte. Suivre les jalons cumulatifs de la stratégie, corriger dans le périmètre approuvé et arrêter la progression au premier échec obligatoire. Aucune dépendance ou modification produit n’est justifiée à ce stade. Si l’observation publique est insuffisante, documenter d’abord le cas inaccessible et le coût d’une alternative. Soumettre toute modification du produit, tout nouvel outil ou dépendance et toute adaptation de compatibilité à étude et validation.
 
@@ -1270,7 +1281,7 @@ Le détail des lots reste proposé et leur exécution demande une instruction di
 
 **ARB-MAT-008 définitivement validé.** MAT-F réunit SC-32 et SC-33 dans un seul parcours manuel N4 court et représentatif. La priorité d’exécution basse et l’effort limité laissent intactes les exigences de non-régression Bluetooth. CA-003 reste bloquant. Une preuve absente ou non concluante empêche la validation finale. Chaque famille conserve son verdict et ses preuves.
 
-**MAT-A à MAT-E restent proposés.** La mutualisation et le maintien des obligations N4 sont validés. ARB-MAT-009 conserve Canal+ comme contrôle d’effet de bord.
+**MAT-A à MAT-F sont validés.** La mutualisation et le maintien des obligations N4 sont validés. ARB-MAT-009 conserve Canal+ comme contrôle d’effet de bord.
 
 | Parcours | Familles N4 | Propriétés à corroborer ensemble |
 |---|---|---|
@@ -1302,10 +1313,10 @@ Les transitions physiques complémentaires de MAT-C restent nécessaires pour le
 | ARCH-007 | SC-03, 04, 08, 09. Caractériser les deux lectures, variations entre lectures, coût et chemins d’erreur avant toute suppression. |
 | ARCH-008 | SC-01 à 40 selon la frontière. Croiser preuves de composition, Binder, rendu, isolation et matériel avec les lacunes restantes. Aucun POC ne clôt cette observation. |
 
-**Arbitrages restant ouverts.** Valider les regroupements MAT-A à MAT-E et les affectations de couverture encore proposées, statuer sur la reprise matérielle de T-015 et les conditions du contrôle visuel de l’icône. Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
+**Modalités techniques à préciser dans le plan.** Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
 
 **Traçabilité des campagnes.** Conserver chaque identifiant avec sa campagne, sa version, son environnement et son commit lorsqu’il est connu. Avant toute attribution, rechercher le numéro dans les traces, rapports, scripts et historiques de campagnes, y compris les variantes. En cas de doute, réserver la décision et ne créer aucun fichier. Appliquer [la convention commune](../PROJECT_INSTRUCTIONS.md#résultats-de-tests) `testXXX_[variante_]type.txt`, soit `testXXX_type.txt` sans variante. Ne jamais renommer ni écraser les preuves historiques. Aucun numéro attribué ici.
 
 **Maintenance.** Conserver les clés SC même si une famille est scindée. Ajouter les nouveaux tests et leurs assertions dans l’index, reporter les clés dans chaque sens, dater les preuves et recalculer les effectifs par ID unique. En cas de régression, conserver la preuve d’échec avant correction et appliquer la procédure AGENTS. Les huit éléments ARCH demeurent ouverts. Après construction et validation des suites définitives seulement, traiter la dette sur approbation, puis rejouer exhaustivement N1 à N4 sur la candidate. La validation utilisateur précède tout tag final.
 
-**Contrôle de cette révision.** Révision documentaire ciblée. Aucun changement de code pour N1, aucune interaction modifiée ni passage de jalon N2, aucune évolution fonctionnelle ou Android pour N3, aucune candidate ni intervention autorisée sur matériel pour N4. Zéro test ajouté, modifié ou exécuté. Couverture de code non remesurée. La présente proposition attend la validation explicite de l’utilisateur avant toute mise en œuvre.
+**Contrôle de cette révision.** Révision documentaire ciblée. Aucun changement de code pour N1, aucune interaction modifiée ni passage de jalon N2, aucune évolution fonctionnelle ou Android pour N3, aucune candidate ni intervention autorisée sur matériel pour N4. Zéro test ajouté, modifié ou exécuté. Couverture de code non remesurée. La matrice est validée. La mise en œuvre attend la validation du plan et une instruction distincte.
