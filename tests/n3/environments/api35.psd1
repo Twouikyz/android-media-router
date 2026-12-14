@@ -1,0 +1,16 @@
+@{
+    Name = 'T052'
+    Avd = 'MediaRouteur_API35'
+    Home = 'app/build/test052_avd'
+    Serial = 'emulator-5556'
+    Api = '35'
+    Release = '15'
+    Image = 'system-images\android-35\google_apis_playstore\x86_64'
+    Revision = '9'
+    Profile = 'pixel_6'
+    Options = '-no-window -no-audio -no-snapshot -read-only -accel on -gpu swiftshader -memory 3072'
+    Reset = 'force-stop'
+    Product = 'app/build/test055_reference.apk'
+    Simulator = 'tests/n3/simulator/build/outputs/apk/debug/simulator-debug.apk'
+    Driver = 'tests/n3/driver/build/outputs/apk/debug/driver-debug.apk'
+}

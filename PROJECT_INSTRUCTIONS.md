@@ -37,7 +37,7 @@ Règles de travail communes :
 
 - `app/` contient le produit, sa chaîne de compilation APK et les N1 actuels sous Maven et JUnit Jupiter.
 - `tests/` est un projet Gradle autonome autorisé pour les intégrations N2 et l’accueil futur des N3. Il consomme le produit en lecture seule. La chaîne APK et les N1 restent indépendants de Gradle et des dépendances de test de ce projet. L’autorisation d’outillage ne déclenche aucun nouveau chantier.
-- Les instructions communes sont à la racine, les compléments de test dans `tests/AGENTS.md` et les skills communs dans `.agents/skills/`. Les références et les preuves versionnées sont regroupées dans `docs/`, avec des fichiers de traces distincts des rapports. Les résultats bruts générés restent dans leurs sorties de build respectives, séparés par niveau.
+- Les instructions communes sont à la racine, les compléments de test dans `tests/AGENTS.md` et les skills communs dans `.agents/skills/`. Les références et rapports sont regroupés dans `docs/`. Les résultats bruts générés restent dans leurs sorties de build respectives, séparés par niveau.
 
 ## Workflow Git et validation
 
@@ -51,3 +51,5 @@ Pour chaque instruction qui entraîne des modifications versionnées, suivre cet
 6. Attendre la validation explicite de l’utilisateur avant de franchir le jalon suivant.
 
 Pour chaque version finale, après validation explicite de l’utilisateur, créer le tag Git correspondant sur le commit validé, pousser ce tag vers GitHub et vérifier la référence distante. Un commit, un push ou un tag ne vaut pas validation utilisateur.
+
+Les nouvelles preuves versionnées vont exclusivement dans `test-results/` à la racine. Conserver les traces historiques dans leur emplacement initial.

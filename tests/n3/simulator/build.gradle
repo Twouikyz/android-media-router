@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+android {
+    namespace 'com.spotify.music'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.spotify.music'
+        minSdk 35
+        targetSdk 35
+    }
+}

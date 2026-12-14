@@ -1,0 +1,142 @@
+﻿Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+build ms=7061
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Production DEX OK
+verification ms=1083
+T052 emulator-5556 MediaRouteur_API35 google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys
+boot ms=64717
+verified com.spotify.music 4580DDA1359973B00F6688D7DA6E49B6D5263824F5EBB1F1068DC98BD0FDC7EF
+verified com.androidmediarouter.app 179AC8854A906FE4D5B684BF1A31031E9871E42B87ADE52F649E0431F72532E3
+verified com.androidmediarouter.testdriver C4649FE1E4D54D5059FD54E4B16570E3757EF664D11CBF3D156BE90E1DC0D3DF
+com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService:com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener:com.androidmediarouter.app/com.androidmediarouter.app.infra.SessionAccessService (user: 0 isPrimary: true)       userId=0 value={com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService, com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener, com.androidmediarouter.app/com.androidmediarouter.app.infra.SessionAccessService}       ComponentInfo{com.androidmediarouter.app/com.androidmediarouter.app.infra.SessionAccessService}       ComponentInfo{com.androidmediarouter.app/com.androidmediarouter.app.infra.SessionAccessService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@ec1ee2f       userId=0 value={com.google.android.apps.diagnosticstool, com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService, com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService, com.google.android.apps.safetyhub, com.google.intelligence.sense, com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener, com.google.android.apps.wellbeing, com.google.android.dialer, com.google.android.gms, com.google.android.settings.intelligence, com.androidmediarouter.app/com.androidmediarouter.app.infra.SessionAccessService, com.google.android.GoogleCamera} SYSTEM_ALERT_WINDOW: allow
+preparation ms=10064
+topResumedActivity=ActivityRecord{274542d u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reset 1 no simulator process ms=3833
+INSTRUMENTATION_RESULT: stream=01 shell access, unique relay, no simulator
+[1:play:N3-1:71210699300]
+stable 1s
+08 pause -> play
+04 Orbit72684 N3 42000 callback + getter
+[1:pause:N3-1:72854867700]
+stable 1s
+[1:pause:N3-1:72854867700, 2:play:N3-1:74416878400]
+[1:pause:N3-1:72854867700, 2:play:N3-1:74416878400, 3:next:N3-1:75004432900]
+[1:pause:N3-1:72854867700, 2:play:N3-1:74416878400, 3:next:N3-1:75004432900, 4:previous:N3-1:75302067800]
+stable 1s
+02 03 05 manual confirmed
+stable 1s
+06 two tokens, no extra callback
+07 destroyed + new token
+N3_PASS
+INSTRUMENTATION_CODE: -1
+scenarios ms=10020
+12-14 07:50:09.897  2903  2903 I MediaRouter: Callback PAUSE contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:09.930  2903  2903 I MediaRouter: #1 début PAUSE
+12-14 07:50:09.935  2903  2903 I MediaRouter: #1 Pause → Play : absence de session confirmée
+12-14 07:50:09.936  2903  2903 I MediaRouter: #1 demande de lancement Spotify
+12-14 07:50:10.022  2903  2903 I MediaRouter: #1 startActivity retourné
+12-14 07:50:11.080  1403  1403 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+12-14 07:50:11.123  2903  2903 I MediaRouter: #1 session liée spotify-1
+12-14 07:50:11.124  2903  2903 I MediaRouter: État publié=2 actions=54
+12-14 07:50:11.131  2903  2903 I MediaRouter: #1 PLAY envoyé ; exécution à observer
+12-14 07:50:11.318  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:11.318  2903  2903 I MediaRouter: #1 fin : État demandé constaté
+12-14 07:50:12.804  2903  2903 I MediaRouter: Callback PAUSE contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:12.815  2903  2903 I MediaRouter: #2 début PAUSE
+12-14 07:50:12.836  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:12.839  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:12.852  2903  2903 I MediaRouter: #2 PAUSE envoyé ; exécution à observer
+12-14 07:50:12.856  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:14.097  2903  2903 I MediaRouter: État publié=2 actions=54
+12-14 07:50:14.098  2903  2903 I MediaRouter: #2 fin : État demandé constaté
+12-14 07:50:14.358  2903  2903 I MediaRouter: Callback PLAY contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:14.377  2903  2903 I MediaRouter: #3 début PLAY
+12-14 07:50:14.416  2903  2903 I MediaRouter: #3 PLAY envoyé ; exécution à observer
+12-14 07:50:14.608  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:14.608  2903  2903 I MediaRouter: #3 fin : État demandé constaté
+12-14 07:50:14.795  2903  2903 I MediaRouter: Callback NEXT contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:14.844  2903  2903 I MediaRouter: #4 début NEXT
+12-14 07:50:14.855  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:15.002  2903  2903 I MediaRouter: #4 NEXT envoyée ; résultat laissé à Spotify
+12-14 07:50:15.103  2903  2903 I MediaRouter: Callback PREVIOUS contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:15.127  2903  2903 I MediaRouter: #5 début PREVIOUS
+12-14 07:50:15.160  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:15.309  2903  2903 I MediaRouter: #5 PREVIOUS envoyée ; résultat laissé à Spotify
+12-14 07:50:16.703  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:16.758  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:16.772  2903  2903 I MediaRouter: Callback NEXT contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:16.778  2903  2903 I MediaRouter: #6 début NEXT
+12-14 07:50:16.794  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:16.794  2903  2903 I MediaRouter: #6 fin : Plusieurs sessions Spotify actives
+12-14 07:50:17.860  2903  2903 I MediaRouter: Session déliée spotify-1
+12-14 07:50:17.863  2903  2903 I MediaRouter: État publié=2 actions=4
+evidence ms=2334
+topResumedActivity=ActivityRecord{274542d u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reset 2 no simulator process ms=2667
+INSTRUMENTATION_RESULT: stream=01 shell access, unique relay, no simulator
+[1:play:N3-1:87870876200]
+stable 1s
+08 pause -> play
+04 Orbit89674 N3 42000 callback + getter
+[1:pause:N3-1:89873207900]
+stable 1s
+[1:pause:N3-1:89873207900, 2:play:N3-1:91452788200]
+[1:pause:N3-1:89873207900, 2:play:N3-1:91452788200, 3:next:N3-1:91654835400]
+[1:pause:N3-1:89873207900, 2:play:N3-1:91452788200, 3:next:N3-1:91654835400, 4:previous:N3-1:91896522200]
+stable 1s
+02 03 05 manual confirmed
+stable 1s
+06 two tokens, no extra callback
+07 destroyed + new token
+N3_PASS
+INSTRUMENTATION_CODE: -1
+scenarios ms=11391
+12-14 07:50:26.010  2903  2903 I MediaRouter: Callback PAUSE contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:26.099  2903  2903 I MediaRouter: #7 début PAUSE
+12-14 07:50:26.156  2903  2903 I MediaRouter: #7 Pause → Play : absence de session confirmée
+12-14 07:50:26.156  2903  2903 I MediaRouter: #7 demande de lancement Spotify
+12-14 07:50:26.450  2903  2903 I MediaRouter: #7 startActivity retourné
+12-14 07:50:27.828  2903  2903 I MediaRouter: #7 session liée spotify-4
+12-14 07:50:27.828  2903  2903 I MediaRouter: État publié=2 actions=54
+12-14 07:50:27.834  2903  2903 I MediaRouter: #7 PLAY envoyé ; exécution à observer
+12-14 07:50:27.874  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:27.874  2903  2903 I MediaRouter: #7 fin : État demandé constaté
+12-14 07:50:29.787  2903  2903 I MediaRouter: Callback PAUSE contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:29.797  2903  2903 I MediaRouter: #8 début PAUSE
+12-14 07:50:29.827  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:29.835  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:29.872  2903  2903 I MediaRouter: #8 PAUSE envoyé ; exécution à observer
+12-14 07:50:29.921  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:31.207  1236  1253 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+12-14 07:50:31.227  2903  2903 I MediaRouter: État publié=2 actions=54
+12-14 07:50:31.237  2903  2903 I MediaRouter: #8 fin : État demandé constaté
+12-14 07:50:31.323  2903  2903 I MediaRouter: Callback PLAY contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:31.326  2903  2903 I MediaRouter: #9 début PLAY
+12-14 07:50:31.457  2903  2903 I MediaRouter: #9 PLAY envoyé ; exécution à observer
+12-14 07:50:31.600  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:31.600  2903  2903 I MediaRouter: #9 fin : État demandé constaté
+12-14 07:50:31.623  2903  2903 I MediaRouter: Callback NEXT contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:31.625  2903  2903 I MediaRouter: #10 début NEXT
+12-14 07:50:31.644  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:31.655  2903  2903 I MediaRouter: #10 NEXT envoyée ; résultat laissé à Spotify
+12-14 07:50:31.822  2903  2903 I MediaRouter: Callback PREVIOUS contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:31.843  2903  2903 I MediaRouter: #11 début PREVIOUS
+12-14 07:50:31.880  2903  2903 I MediaRouter: État publié=3 actions=54
+12-14 07:50:31.894  2903  2903 I MediaRouter: #11 PREVIOUS envoyée ; résultat laissé à Spotify
+12-14 07:50:33.278  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:33.296  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:33.308  2903  2903 I MediaRouter: Callback NEXT contrôleur=com.androidmediarouter.testdriver
+12-14 07:50:33.313  2903  2903 I MediaRouter: #12 début NEXT
+12-14 07:50:33.354  2903  2903 I MediaRouter: État publié=3 actions=6
+12-14 07:50:33.355  2903  2903 I MediaRouter: #12 fin : Plusieurs sessions Spotify actives
+12-14 07:50:34.461  2903  2903 I MediaRouter: Session déliée spotify-4
+12-14 07:50:34.481  2903  2903 I MediaRouter: État publié=2 actions=4
+evidence ms=206

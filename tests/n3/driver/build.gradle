@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+android {
+    namespace 'com.androidmediarouter.testdriver'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.androidmediarouter.testdriver'
+        minSdk 35
+        targetSdk 35
+    }
+}
+
+dependencies { implementation 'junit:junit:4.13.2' }

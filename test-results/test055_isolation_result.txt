@@ -1,0 +1,6 @@
+﻿REFUSED  Assert-Target phone 1 $c.Avd $c.Api 1
+REFUSED  Assert-Target $Serial 0 $c.Avd $c.Api 1
+REFUSED  Assert-Target $Serial 1 other $c.Api 1
+REFUSED  Assert-Target $Serial 1 $c.Avd 34 1
+REFUSED  Assert-Target $Serial 1 $c.Avd $c.Api 0
+REFUSED  Assert-Identity ('A'*64) ('B'*64)

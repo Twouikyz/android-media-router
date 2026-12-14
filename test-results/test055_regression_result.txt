@@ -1,0 +1,20 @@
+﻿[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.584 s
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+BUILD SUCCESSFUL in 1m 2s
+app/tests/target/site/jacoco/jacoco.xml
+<counter type="INSTRUCTION" missed="192" covered="2135"/><counter type="BRANCH" missed="54" covered="247"/><counter type="LINE" missed="41" covered="459"/><counter type="COMPLEXITY" missed="55" covered="179"/><counter type="METHOD" missed="3" covered="78"/><counter type="CLASS" missed="0" covered="17"/></report>
+tests/n2/build/reports/jacoco/n2Coverage/n2Coverage.xml
+<counter type="INSTRUCTION" missed="2943" covered="1409"/><counter type="BRANCH" missed="375" covered="93"/><counter type="LINE" missed="629" covered="279"/><counter type="COMPLEXITY" missed="326" covered="101"/><counter type="METHOD" missed="114" covered="70"/><counter type="CLASS" missed="8" covered="25"/></report>
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+BUILD SUCCESSFUL in 8s

@@ -50,7 +50,7 @@ Suivre couverture lignes/branches/méthodes, couverture des exigences, scénario
 
 ## 6. État initial et limites
 
-La preuve de référence N1 comprend 50 TU réussis et la mesure JaCoCo du périmètre JVM. Pour N2, cinq expériences de faisabilité ont été rejouées après regroupement. La suite N2 définitive reste à définir et à autoriser. N3 dispose d’un AVD API 35 et d’un smoke test d’instrumentation réussi sans preuve de routage. N4 reste partiellement couvert par la recette historique et l’usage quotidien. La coexistence téléphone/AVD reste à vérifier. [Audit des tests](AUDIT_V1_5_TESTS.md) · [Regroupement et résultats](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md)
+La preuve de référence N1 comprend 50 TU réussis et la mesure JaCoCo du périmètre JVM. Pour N2, cinq expériences de faisabilité ont été rejouées après regroupement. La suite N2 définitive reste à définir et à autoriser. Avant T-055, N3 disposait d’un AVD API 35 et d’un smoke test d’instrumentation réussi sans preuve de routage. N4 reste partiellement couvert par la recette historique et l’usage quotidien. La coexistence téléphone/AVD reste à vérifier. [Audit des tests](AUDIT_V1_5_TESTS.md) · [Regroupement et résultats](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md)
 
 L’installation des outils de développement et de test nécessaires est autorisée dans les limites fixées par l’utilisateur. Les dépendances de test restent hors de l’APK de production. Les choix relatifs à la fixture MediaSession, au simulateur N3 et aux frameworks complémentaires restent à valider. OxygenOS et la Garmin nécessitent des preuves matérielles pour les comportements qui en dépendent.
 
@@ -69,3 +69,18 @@ Le skill applique ce référentiel et les règles permanentes du projet. Les dé
 | Séquencement de la dette | Achever la faisabilité, mettre en place et valider la stratégie de tests, puis traiter ARCH-001 à ARCH-008 au sein de la V1.5. Soumettre les corrections au périmètre d’approbation propre à chacune, puis effectuer la recette finale exhaustive. [Registre des écarts](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) |
 
 Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix techniques complémentaires restent à arbitrer.
+
+## Référence matérielle et portabilité N3
+
+Le OnePlus sous OxygenOS 15 et les périphériques de l’utilisateur constituent la référence actuelle, révisable en cas de changement de matériel. Sa compatibilité bloque la livraison finale. L’émulation exacte reste facultative. L’automatisation réduit la recette manuelle et N4 conserve tout comportement critique insuffisamment reproduit. Aucun scénario supprimé.
+
+Découpler les scénarios N3 du profil Android pour faire apparaître les incompatibilités. Hors référence, documenter chaque écart sans affaiblir les assertions. Compatibilité et correction facultatives, étude et arbitrage utilisateur avant tout refactoring de compatibilité.
+
+| Preuve à maintenir ou compléter | Niveau privilégié | Limite |
+|---|---|---|
+| Règles V0/V1, conversion Pause, états dégradés, délais, cache | N1 | Ports simulés |
+| Menu, détection et signalement des prérequis manquants, état opérationnel, Intent de réglages, actualisation onResume et reprise | N1 logique, N2 interface et cycle | Compléter par N3 pour connexion effective du listener et reprise système |
+| Découverte, Binder, commandes, trio, lancement en arrière-plan, changement de token | N3, [T-055](FEASIBILITY_V1_5_N3.md) | POC distinct de la suite définitive |
+| Sélection native Garmin Connect, Fenix E, casque Bluetooth, Spotify réel, Play/Pause, affichage, veille, restrictions OEM et survie du relais | N4 sur référence en vigueur | Bloquant même si AVD vert |
+
+Accès sessions, notifications du relais et SYSTEM_ALERT_WINDOW sont des prérequis du routage. Tester les réactions du produit, sans requalifier le mécanisme des permissions Android. L’autorisation ponctuelle T-055 ne change aucun jalon.
