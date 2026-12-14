@@ -1,8 +1,8 @@
 # Media Routeur V1.5 — Matrice de couverture des exigences
 
-**Proposition du 14 décembre 2026 à valider** · Base Git `822fd32ae90b0039d21b07ee48dfaa7988954714` · Dernière version produit examinée V1.0, code 6.
+**Révision après revue utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décision à prendre.** Valider le périmètre et l’ordre de construction du §8. La priorité est de protéger Play/Pause et de fiabiliser le comptage des commandes avant d’étendre le POC. La preuve la plus fragile porte sur les absences d’événements. Un journal stable après la commande peut déjà contenir une commande indésirable. Aucun résultat de recette V1.5 n’est acquis.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les affectations initiales, les assertions détaillées et les six regroupements du §8 sont proposés à validation. Aucune implémentation autorisée.
 
 [Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-proposé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-mise-en-œuvre-proposée-et-arbitrages)
 
@@ -12,8 +12,12 @@
 - **Depuis un test** — chercher le nom exact au §4. Le renvoi donne une disposition témoin pour chaque méthode JVM puis ses familles. Chaque famille énumère en retour les dispositions auxquelles elle contribue. Un appui partiel ne crédite pas les autres propriétés de la famille. Les codes SC, R sans tiret, M, F, Q, P, H et V sont locaux à cette matrice. R1 désigne une méthode JVM, H1 l’essai R-001. Les préfixes des méthodes R, M, F et Q désignent respectivement RelayTest, MetadataTrackerTest, MetadataCacheFileTest et Robolectric053Test. Ne pas les utiliser comme numéros de traces.
 - **Dénominateur** — une ligne par ID fonctionnel historique, y compris les intervalles RG-033 à RG-038 et FAI-016 à FAI-018 développés. Les lignes sans ID et les compléments de prose sont rattachés au §7, sans addition aux identifiants. Les objectifs, règles et critères se recouvrent. Leur somme décrit l’inventaire et ne mesure pas un pourcentage fonctionnel. Les décisions de stratégie DEC-V15, F01 à F10 et ARCH restent des références distinctes.
 - **Portée** — A applicable, V héritée et précisée ou modifiée par V1, R retirée, H hors périmètre, O observation, L limite ou risque accepté, D validation historiquement différée. Le suffixe ·D isole un sous-cas différé et ·? un arbitrage de recette. Une portée D conserve la classe source. La colonne classe reprend la priorité ou la classe initiale si elle existe. Le tiret n’attribue aucune criticité. Pour les CA, B bloque, A impose examen, I est indicatif, R est retiré.
-- **État de preuve**, distinct de la classe — E démontré uniquement dans le périmètre indiqué, P partiel (y compris tranche historique, inspection limitée ou prototype), S test identifié sans preuve exploitable, Ø pas de preuve du comportement distinctif, I inconclusif, NC écart constaté sur la version citée, D validation différée acceptée, X sans test applicable. Un écart historique accepté garde sa qualification. Les deux NC documentent le même événement T-023, sans diagnostic de régression actuelle. Une exigence composée reste partielle si un seul volet manque. S peut qualifier une expérience alors que sa disposition bénéficie d’une autre preuve.
+- **État historique de preuve**, distinct de la classe — E démontré uniquement dans le périmètre indiqué, P partiel (y compris tranche historique, inspection limitée ou prototype), S test identifié sans preuve exploitable, Ø pas de preuve du comportement distinctif, I inconclusif, NC écart constaté sur la version citée, D validation différée acceptée, X sans test applicable. Un écart historique accepté garde sa qualification. Les deux NC documentent le même événement T-023, sans diagnostic de régression actuelle. Une exigence composée reste partielle si un seul volet manque. S peut qualifier une expérience alors que sa disposition bénéficie d’une autre preuve.
 - **Limite temporelle** — les succès d’exécution, l’observation sur prototype et l’inspection de code ont chacun leur périmètre. Même E n’exonère jamais de la recette sur la candidate. Aucune extrapolation entre version de sonde, V0, V1 et V1.5. Le diff Git sur `app/` entre `f1aa06a` et la base est vide. Cela ne garantit ni un même environnement ni une identité des APK signés.
+
+### Responsabilités documentaires validées
+
+La stratégie porte les règles et la gouvernance. Cette matrice relie exigences, familles, tests et preuves. Le plan de tests recevra les procédures, l’orchestration et les parcours opérationnels lors de son étape dédiée. Le registre conserve la dette et son historique. Les preuves versionnées résident dans [test-results/](../test-results/).
 
 ### Corpus contrôlé
 
@@ -27,6 +31,30 @@ Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vi
 
 ## 2. Bilan quantitatif
 
+### Deux axes indépendants
+
+**Décision validée.** Chaque disposition du §6 a deux états indépendants. La colonne « Hist. » conserve le constat du premier audit, la version, les sources et les réserves du §4. Elle ne sert pas à calculer les deux axes. La répartition initiale suivante est une proposition documentaire ciblée, sans réexécution ni nouvelle qualification générale.
+
+**Axe F · Couverture fonctionnelle.** Un contrôle est suffisant si les tests ou inspections reproductibles existent et vérifient toutes les propriétés de la disposition au niveau requis, y compris les interdictions et préconditions. Une proposition de scénario seule ne suffit pas. Une famille peut être suffisante pour une règle précise et incomplète pour une autre. Compter une fois chaque ligne, quelle que soit la quantité de tests.
+
+**Axe C · Validation de la candidate.** Aucune candidate V1.5 désignée. NE signifie non évalué, OK réussite avec preuve, KO échec, INC résultat inconclusif, MP test obligatoire manquant ou preuve manquante, NA hors périmètre. Pour chaque future candidate, enregistrer version, SHA, environnement, date, résultats par famille et liens vers les traces. Réinitialiser C à NE au changement de candidate et conserver les résultats précédents. Une réussite ne vaut que pour la candidate identifiée et toutes les propriétés requises. Un échec obligatoire ou un manque de preuve obligatoire bloque la validation finale. Un écart hors référence suit la stratégie applicable.
+
+**Affectation par identifiant.** Pour éviter de dupliquer 364 lignes, appliquer les groupes exclusifs ci-dessous dans l’ordre. Les changements ultérieurs seront consignés par identifiant dans ce tableau, avec justification et renvoi au contrôle. Une exécution en échec peut révéler un défaut avec un test suffisant. À l’inverse, un succès de POC ne suffit pas à rendre F suffisant.
+
+| Périmètre du §6 | F initial | C initial | Nombre |
+|---|---|---|---:|
+| Portées R, H ou O | Hors périmètre | NA | 32 |
+| DEC-027, DEC-043 | Contrôle documentaire seul, sans test de candidate | NA | 2 |
+| DEC-001, DEC-021, CFG-002, RG-V1-001, RG-V1-002, RG-V1-004, RG-V1-010, RG-V1-012, RG-V1-014, RG-V1-036 | Suffisant sur la propriété statique ou de ressource, voir les inspections et Q1 | NE | 10 |
+| CA-003, RG-021, CL-014, ENF-005, CA-028, CA-V1-005 | Contrôle dédié à construire, dont le casque historiquement différé | NE | 6 |
+| Toutes les autres dispositions applicables | À compléter ou à qualifier, sans présumer la suffisance de l’existant | NE | 314 |
+
+**Bilan proposé.** Sur 332 dispositions applicables, 330 relèvent des contrôles de candidate. F compte 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. Les deux contrôles documentaires sont suivis séparément. C compte 330 NE, zéro OK, KO, INC ou MP et 34 NA sur l’inventaire complet. Pour les 33 CA bloquants ou mixtes, F compte 32 à compléter ou qualifier et CA-003 à construire. C compte 33 NE. Le report V0 et la priorité basse ne dispensent pas de preuve.
+
+Exemples de mise à jour indépendante — SC-41 peut couvrir son contrat JVM sans solder CA-V1-006 sur Android. Quand les assertions manquantes de SC-10 et SC-11 seront qualifiées pour toutes les phases de CA-V1-014, réexaminer F même en l’absence de candidate. Seule l’exécution applicable renseignera C. Suivre la progression par les effectifs F à périmètre constant, sans seuil implicite.
+
+### Historique des preuves au premier audit
+
 | Population | Total | E | P | S | Ø | I | NC | D | X |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | V0 | 231 | 5 | 191 | 0 | 4 | 3 | 2 | 2 | 24 |
@@ -39,7 +67,7 @@ Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vi
 | CA V1 bloquants ou mixtes | 14 | 0 | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
 | CA bloquants ou mixtes | 33 | 0 | 31 | 0 | 0 | 1 | 0 | 1 | 0 |
 
-Applicabilité par code exclusif — A **256**, V **51**, H **11**, L **14**, R **14**, D **2**, V·D **1**, A·? **6**, V·? **1**, A·D **1**, O **7**. Les lignes portant D seul sont comptées dans les applicables à suivre. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
+Applicabilité par code exclusif — A **261**, V **52**, H **11**, L **14**, R **14**, D **2**, V·D **1**, A·? **1**, A·D **1**, O **7**. Les lignes portant D seul sont comptées dans les applicables à suivre. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
 
 **CA bloquants ou mixtes** — CA-001 (P), CA-002 (P), CA-003 (D), CA-004 (P), CA-005 (P), CA-006 (P), CA-007 (P), CA-008 (P), CA-010 (P), CA-011 (P), CA-012 (P), CA-020 (P), CA-022 (P), CA-026 (P), CA-030 (P), CA-031 (P), CA-032 (P), CA-033 (P), CA-035 (P), CA-V1-001 (P), CA-V1-002 (I), CA-V1-006 (P), CA-V1-007 (P), CA-V1-009 (P), CA-V1-010 (P), CA-V1-011 (P), CA-V1-012 (P), CA-V1-014 (P), CA-V1-015 (P), CA-V1-016 (P), CA-V1-017 (P), CA-V1-018 (P), CA-V1-020 (P).
 
@@ -54,7 +82,7 @@ Le catalogue propose 42 familles mutualisées. Le niveau pilote sert au décompt
 | Inspection | 0 | 2 | 0 | 2 |
 | Total | 2 | 36 | 4 | 42 |
 
-Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Les trois réductions possibles du §8 ne sont pas déduites. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
+Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 propose six parcours pour ces 22 familles. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
 
 ## 3. Catalogue proposé
 
@@ -68,6 +96,37 @@ Le premier niveau porte l’observable principal. Une propriété purement stati
 - **N4** — autorisation matérielle distincte, référence actuelle OnePlus Nord CE 3 Lite 5G sous OxygenOS 15, Garmin Connect et Fenix E, client Spotify réel, casque et autres équipements convenus. Relever versions, source native, écran, alimentation et état initial. Refaire le témoin OFF puis ON lorsque pertinent, revenir aux réglages convenus, sans effacement. Distinguer geste, callback, état, audio et affichage. Un autre profil Android ne remplace jamais la référence bloquante.
 - **Fiabilité** — observer l’événement positif et conserver ses horodatages. Pour une absence, couvrir la totalité de la période où l’effet est possible, y compris traitement en attente et IPC. Justifier séparément la marge de charge et le plafond technique. Les [valeurs actuelles](../app/assets/application.properties) de recherche (30 s) et confirmation Play/Pause (20 s après envoi) sont deux horloges distinctes. Les 3 s d’IPC, 32 s de sondage maximal et 1 s de stabilité de T-055 ne définissent pas des seuils produit. Ne pas imposer arbitrairement 50 s à chaque cas. Une observation interrompue est inconclusive. Pour les scénarios sans borne métier, définir et faire valider l’horizon avant exécution puis limiter la conclusion à cet horizon.
 - **Preuves** — conserver par cas version, SHA, profil, préconditions, action, événements attendus et interdits, résultat, fenêtre, incidents et référence de trace. Diagnostiquer séparément banc, droits et produit. Les clés des appuis renvoient à des contrôles existants, sans supposer que toutes les assertions proposées ont déjà été exécutées.
+
+### Qualification des assertions négatives N3
+
+**Décision validée.** Transférer à N3 chaque vérification négative manuelle V0/V1 observable par le pilote et le simulateur. La qualification de SC-38 et des assertions de SC-11 conditionne celle des suites N3. Les rapprochements ci-dessous sont proposés pour réaliser ce transfert. Une preuve matérielle distincte reste requise si l’effet dépend du lecteur réel, du constructeur, du son ou du périphérique.
+
+| Origine dans l’index du §4 | Familles et propriété transférée | Comparaison attendue sur AVD |
+|---|---|---|
+| V0 R-003, R-009, R-011, R-012, T-016 et T-023 | SC-18, 21, 22, 24, 25. Ouverture, restauration, activation et reconnexion sans demande utilisateur | Ni démarrage de la cible ni commande spontanée. Distinguer une Activity du relais ouverte par Garmin et un ordre de transport. Les causes Bluetooth et OEM restent physiques. |
+| V0 R-005, R-006, R-010, R-015 et V1 T-048, T-051 | SC-01 à 03, 09, 11. Unicité à froid et à chaud, sauts sans relance | Une seule réception du bon ordre sur le bon token. Distinguer doublon immédiat et doublon tardif, y compris si le titre ne change pas. Verrouillage réel, réseau et audio restent en N4. |
+| V0 T-015, R-013-A/B et R-014 | SC-02, 04, 07, 10, 20. Conversion exclue quand absence non confirmée, accès révoqué ou session ambiguë, commande concurrente interdite | Aucun Play de substitution indu. Zéro réception sur chaque cible interdite et aucune mise en file. Pour la branche positive T-015, conserver l’arbitrage matériel distinct. |
+| V0 R-013-C/D, R-014 et V1 FAI-V1-006 | SC-05, 06, 10, 11. Expiration, rétablissement et confirmation tardive | Aucun rejeu automatique après libération. Seule une nouvelle demande explicite peut produire un nouvel envoi. Le blocage Android de R-013 ne prouve pas une expiration de confirmation. |
+| V0 R-006, R-011, R-013-A/B et V1 T-040 à T-046, T-049 | SC-08, 12, 16 à 18, 21, 22. OFF, perte, remplacement, rappel obsolète, retour du cache | Après annulation, aucune transmission à l’ancien token ni report sur son successeur. Ni lancement ni commande dus à la restauration ou au trio. |
+| V1 T-025 à T-035, T-038, T-039 et T-051, CA-V1-012 à 015 | SC-07 à 11. Action indisponible, ambiguïté, disparition ou saut concurrent | Aucun saut interdit, démarrage ou second envoi. Varier les capacités et observer les deux sessions. Ces extensions ne sont pas réputées exécutées pendant les essais historiques. |
+| V0 R-002, R-007, R-011, R-015 et V1 UC-V1-010 | SC-12, 21, 22 et 30. Distinguer action native et intervention du relais | En N3, un changement d’état natif injecté ne doit pas engendrer de commande en retour. En OFF, aucune session du relais ne doit rester active. La sélection Garmin, le comportement de Canal+, le réseau coupé et l’audio restent à observer en N4. |
+
+**Critère de qualification proposé.** Juste avant chaque stimulus, enregistrer le journal cumulatif J0, les générations et tokens, la commande attendue, les états cible et relais et les processus présents. Pour une interdiction, chaque lecture doit conserver J0. Pour un envoi unique, exiger exactement J0 suivi de l’unique entrée attendue, puis garder ce même témoin jusqu’à la fin de la fenêtre. Un ajout identique pendant la tentative est un doublon, un renvoi après échec ou annulation sans nouvelle demande est un rejeu. Dater l’ajout pour distinguer doublon immédiat et tardif. Ne jamais reprendre comme référence le premier état lu après l’action. Contrôler aussi les commandes d’une autre nature et les générations non ciblées.
+
+Sans session initiale, aucun journal distant n’est lisible. Capturer avant le stimulus l’absence de processus et de session, observer en continu les indices de démarrage et le premier journal accessible. Un processus peut démarrer puis disparaître entre deux sondages. Une perte de suivi, une remise à zéro inexpliquée ou la disparition du seul canal d’observation rend l’absence inconclusive. Si une propriété n’est pas observable avec les moyens actuels, consigner le manque et maintenir le contrôle manuel jusqu’à validation d’une solution. Ne pas supposer que le simulateur expose un journal durable entre processus.
+
+Pour SC-05, encadrer la fin de recherche de 30 s. Pour SC-06, partir de l’envoi et couvrir les 20 s de confirmation, la libération, puis la notification tardive et ses effets possibles. Pour SC-08 et SC-11, couvrir la fin de l’ancienne tentative, les callbacks en transit et la reprise sur la nouvelle génération. Justifier séparément la marge IPC et la charge, sans raccourcir la fenêtre au premier succès. La stabilité exploratoire d’une seconde de T-055 ne suffit pas.
+
+### Confirmation en mode MANUAL
+
+**Décision validée pour SC-03, SC-06, SC-10 et SC-11.** Utiliser le mode MANUAL de la cible synthétique, sans moteur audio ni dépendance envers Spotify réel. Conserver en N4 la vérification de la lecture audible. Les variantes ci-dessous sont des assertions à qualifier, sans changement du produit.
+
+| Phase | Déjà observé dans T-055 | Complément proposé |
+|---|---|---|
+| Réception | P02/P03 comptent la séquence après remise à zéro. P05 maintient la cible en lecture avant confirmation de Pause. | Partir d’un état initial opposé au résultat attendu, instrumenter l’observation du relais avant le stimulus. Pour Pause et Play séparément, vérifier le delta exact sur J0. L’acquittement IPC ne confirme pas la lecture. |
+| Attente | Le pilote lit l’état de la cible avant confirmation. | Observer callbacks et état courant du relais pendant toute l’attente. Aucune transition prématurée, même transitoire. Injecter les quatre concurrentes séparément, sans émission supplémentaire, déplacement d’échéance ni commande différée. |
+| Confirmation à temps | P05 observe le relais PAUSED puis PLAYING après publication explicite. | Corréler réception, publication cible et état du relais dans cet ordre. Après libération, vérifier qu’une nouvelle demande admissible passe exactement une fois. |
+| Expiration et retard | T-055 n’a pas exercé l’expiration de confirmation. | Retenir la publication jusqu’au-delà de l’échéance. Vérifier l’échec observable et la libération, puis confirmer tardivement. Une mise à jour native légitime ne doit pas transformer l’échec passé en succès, rejouer l’ordre ou acquitter une autre tentative. Vérifier séparément la reprise sans confirmation tardive et avec celle-ci, en distinguant les demandes par chronologie et journal. |
 
 ### SC-01
 
@@ -89,7 +148,7 @@ Un lancement, Play seul, attendre PLAYING. Aucune Pause envoyée. Lancements, é
 
 ### SC-03
 
-**Sens et association** · **N1 + N2, N3, N4 · Compléter** — Session unique prête → alterner Play et Pause, confirmer manuellement puis changer nativement.
+**Sens et association** · **N1 + N2, N3, N4 · Compléter** — Session unique prête → alterner Play et Pause, utiliser MANUAL en N3, confirmer puis changer nativement.
 
 Une commande du bon sens par demande. Publier état constaté, jamais anticipé, aucun écho. Comparer port, cible et publication avant/après. Compter aussi les appels tardifs. Audio et verrouillage en 31.
 
@@ -116,7 +175,7 @@ Attente bornée sans lancement ni conversion abusive. Conserver sens et token, p
 
 ### SC-06
 
-**Confirmation absente** · **N1 + N3 · Compléter** — Envoi accepté sans transition → laisser expirer puis confirmer tardivement.
+**Confirmation absente en mode MANUAL** · **N1 + N3 · Compléter** — Envoi accepté sans transition → laisser expirer puis confirmer tardivement.
 
 Échec à échéance, libération, aucun renvoi ni faux succès. Nouvelle demande possible. Distinguer échéance 20 s et réponse IPC. Contrôler résultat, commandes puis ancienne notification.
 
@@ -161,7 +220,7 @@ Conserver tentative et échéance, aucune préemption, file ou répétition. Acc
 
 ### SC-11
 
-**Doublons tardifs** · **N3 + N1 · Compléter** — Journal initial connu → succès, refus ou échec puis callbacks tardifs et reprise.
+**Doublons immédiats, tardifs et rejeu** · **N3 + N1 · Compléter** — Référence antérieure au stimulus → succès, refus ou échec puis callbacks tardifs et reprise.
 
 Séquence exacte à chaque génération, silence jusqu’au terme justifié, pas de rejeu sur autre token. Conserver historique cumulatif même après erreur. Couvrir tout l’intervalle avant purge, pas seulement 1 s.
 
@@ -334,7 +393,7 @@ Secours disponible, lecture audible et commandes fidèles sans sélection impos�
 
 **Chemin natif** · **N4 · Compléter** — Lecteur réel sélectionné directement, Spotify puis Canal+ → comparer commandes et volume OFF/ON.
 
-Aucun détournement ni gestion Bluetooth. Accepter changement ultérieur de source. Si relais sélectionné, essai direct inconclusif. Noter source avant chaque geste, son et effet. Dispense Canal+ V1 échue.
+Aucun détournement ni gestion Bluetooth. Accepter changement ultérieur de source. Si relais sélectionné, essai direct inconclusif. Noter source avant chaque geste, son et effet. ARB-MAT-009 maintient le contrôle d’effet de bord. La sélection de Canal+ par Garmin ne constitue pas un résultat exigé du relais.
 
 - Appuis — H2 H6 H7 H11 V08 V01.
 - Dispositions — OBJ-003, OBJ-005, DEC-002, DEC-020, DEC-030, DEC-031, DEC-039, EF-011, EF-013, UC-017, RG-002, RG-009, RG-040, ENF-014, CA-005, CA-007, CA-008, CA-030, FAI-004, RG-V1-024, RG-V1-048, UC-V1-010, CA-V1-017.
@@ -352,7 +411,7 @@ Fonctionnement en fond, sans ouverture récurrente ni perte native. Noter interr
 
 **Casque et coexistence** · **N4 · Créer** — Shokz et autres équipements de référence seuls puis avec montre → commandes, volume et reconnexions automatiques OFF/ON.
 
-Préserver Play/Pause, volume et connexion native sans exiger de relais casque. Observer audio et appareils réellement associés. R-008 différé, Garmin seule ne suffit pas. Requiert arbitrage matériel.
+Préserver Play/Pause, volume et connexion native sans exiger de relais casque. Observer audio et appareils réellement associés. R-008 différé, Garmin seule ne suffit pas. ARB-MAT-008 maintient cette vérification en priorité basse, avec sa criticité d’origine.
 
 - Appuis — H8 H9 V18.
 - Dispositions — OBJ-003, DEC-018, DEC-020, EF-005, EF-014, UC-011, RG-008, ENF-014, CA-003, CA-007, CA-011, CA-030, FAI-004, CA-V1-017.
@@ -658,17 +717,17 @@ Ces points de faisabilité qualifient les moyens d’observation. Ils ne créent
 
 ## 6. Matrice des dispositions identifiées
 
-La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvrent les fiches du §3. Après la clé de preuve, les niveaux suivent l’ordre des fiches, sauf réserve rédigée. Ainsi 1+23 signifie N1 au minimum, complété par N2 et N3. Le symbole I dans une combinaison de niveaux désigne une inspection. Le dernier niveau matériel applicable reste nécessaire pour la propriété physique. Un appui peut documenter une limite. Le statut de la ligne prime. Les CA V0 reprennent aussi la conclusion datée de R-018. Les textes de la première version restent lisibles pour audit. Les corrections suivantes s’appliquent à toutes les lignes V conformément à [V1 §8](SPECIFICATIONS_V1.md#L204).
+La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvrent les fiches du §3. Après la clé de preuve, les niveaux suivent l’ordre des fiches, sauf réserve rédigée. Ainsi 1+23 signifie N1 au minimum, complété par N2 et N3. Le symbole I dans une combinaison de niveaux désigne une inspection. Le dernier niveau matériel applicable reste nécessaire pour la propriété physique. Un appui peut documenter une limite. Le constat historique reste attaché à la ligne. Pour lire les deux états actuels par identifiant, appliquer les groupes du [bilan](#deux-axes-indépendants). Les CA V0 reprennent aussi la conclusion datée de R-018. Les textes de la première version restent lisibles pour audit. Les corrections suivantes s’appliquent à toutes les lignes V conformément à [V1 §8](SPECIFICATIONS_V1.md#L204).
 
 - Étendre Play/Pause aux deux sauts Garmin. Les formulations historiques de perte de commandes secondaires ne s’appliquent plus à Suivant/Précédent. Conserver volume natif, exclusion du toggle, cible Spotify fixe, non-interception et comparaison OFF/ON. La priorité de protection de Play/Pause ne crée aucune préemption.
 - Préserver l’exception Pause uniquement après consultation réussie et absence confirmée. L’accès impossible, plusieurs sessions et un état transitoire sont distincts. Aucune priorité entre commandes, même pendant la confirmation. RG-V1-051 est supprimée.
 - DEC-040 et EVO-002 sont repris par le trio V1. Le suivi indépendant ne modifie pas l’association de lecture. L’exception à ENF-008 se limite au trio local, à sa publication standard et au cache minimal. Les diagnostics ne doivent en exposer aucun champ. Le menu garde ses fonctions, seuls nom et icône évoluent.
-- CA-003 reste B malgré le report matériel V0. T-015 concerne seulement la branche Pause. La dispense Canal+ était limitée à V1. Conserver le volet direct Canal+ dans SC-30 pour V1.5 et soumettre toute nouvelle dispense. Les observations OBS ne deviennent ni obligations ni réussites.
+- CA-003 reste B malgré le report matériel V0. T-015 concerne seulement la branche Pause. La dispense Canal+ était limitée à V1. Appliquer ARB-MAT-009 dans SC-30 et ARB-MAT-008 dans SC-32 et SC-33. Les observations OBS ne deviennent ni obligations ni réussites.
 
 
 ### OBJ · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [OBJ-001](SPECIFICATIONS.md#L21) | Quand aucune autre source n'est détectée par Garmin, fournir une source de secours qui prend systématiquement le relais si l'application est ON et opérationnelle ; traiter Play/Pause reçus par cette source. | A | — | P | [SC-29](#sc-29) [SC-03](#sc-03) | H5 · 4 / 1+234 |
 | [OBJ-002](SPECIFICATIONS.md#L22) | Démarrer Spotify si nécessaire à la reprise de lecture sur commande reçue. | A | — | P | [SC-01](#sc-01) | H5 · 3+14 |
@@ -678,7 +737,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### DEC · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [DEC-001](SPECIFICATIONS.md#L45) | Spotify unique cible V0. | A | — | E | [SC-19](#sc-19) [SC-07](#sc-07) | FIL · Inspection UI et filtre. |
 | [DEC-002](SPECIFICATIONS.md#L46) | Révisée : ne pas détourner les commandes adressées directement à un autre lecteur. | A | — | P | [SC-30](#sc-30) | V08 · 4 |
@@ -726,7 +785,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### EF · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [EF-001](SPECIFICATIONS.md#L98) | Restaurer automatiquement le relais après redémarrage, au plus tôt lorsque les prérequis sont disponibles après le premier déverrouillage, si l'intention est ON. Pas d'exigence Direct Boot ; risque de récupération native accepté. | A | — | P | [SC-25](#sc-25) | H12 · 3+4 |
 | [EF-002](SPECIFICATIONS.md#L99) | Fonctionner en arrière-plan. | A | — | P | [SC-31](#sc-31) | H10 · 4 |
@@ -749,7 +808,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### UC · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [UC-001](SPECIFICATIONS.md#L123) | Première configuration → Expliquer les autorisations et le verrouillage des récents ; vérifier les prérequis observables ; ON par défaut après succès. Aucun déclenchement de lecture. | A | — | P | [SC-19](#sc-19) [SC-22](#sc-22) | H3 · 2+34 / 3+14 |
 | [UC-002](SPECIFICATIONS.md#L124) | ON ; commande Play/Pause reçue ; session Spotify exploitable → Transmettre une fois à Spotify, conserver le sens explicite et suivre l'état réel. | A | — | P | [SC-03](#sc-03) | P02 · 1+234 |
@@ -772,7 +831,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### RG · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [RG-001](SPECIFICATIONS.md#L146) | ON par défaut après configuration initiale réussie. | A | — | P | [SC-19](#sc-19) | R9 · 2+34 |
 | [RG-002](SPECIFICATIONS.md#L147) | OFF : comportement natif, aucune session de relais opérationnelle. | A | — | P | [SC-18](#sc-18) [SC-21](#sc-21) [SC-30](#sc-30) | R11 · 1+23 / 3+12 / 4 |
@@ -822,7 +881,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### CFG · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [CFG-001](SPECIFICATIONS.md#L205) | Activation → ON après première configuration réussie ; intention persistante → Oui | V | — | P | [SC-18](#sc-18) [SC-19](#sc-19) | R9 · 1+23 / 2+34 |
 | [CFG-002](SPECIFICATIONS.md#L206) | Cible → Spotify → Non | V | — | E | [SC-19](#sc-19) | UI · Inspection UI et filtre. |
@@ -830,7 +889,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### ETAT · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [ETAT-001](SPECIFICATIONS.md#L215) | Normal → ON → Vert → Relais disponible selon dernier constat | A | — | P | [SC-19](#sc-19) [SC-39](#sc-39) | H4 · 2+34 / 2+3 |
 | [ETAT-002](SPECIFICATIONS.md#L216) | Désactivé → OFF → Gris → Relais désactivé | A | — | P | [SC-19](#sc-19) [SC-18](#sc-18) | H4 · 2+34 / 1+23 |
@@ -839,7 +898,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### EVO · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [EVO-001](SPECIFICATIONS.md#L226) | Cible configurable parmi applications multimédias, à défaut applications installées → FAI-016 à 018 ; aucune implémentation anticipée. | H | — | X | — | Aucun test autonome. |
 | [EVO-002](SPECIFICATIONS.md#L227) | Titre/artiste sur le lecteur natif Garmin et cache persistant minimal du dernier couple connu → Spotify source de vérité ; distinguer dernier connu et lecture actuelle ; pas d'historique, télémétrie, polling ni duplication des traitements Garmin. Préserver la possibilité d'intégrer, sans créer de structure dédiée prématurée. | V | — | P | [SC-12](#sc-12) [SC-14](#sc-14) [SC-36](#sc-36) | P04 · 1+23 / 1+3 / 4 |
@@ -849,7 +908,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### CL · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [CL-001](SPECIFICATIONS.md#L236) | Spotify absent → Erreur constatée ; relais non opérationnel, ON conservé si déjà demandé. | A | — | P | [SC-23](#sc-23) | UI · 3+24 |
 | [CL-002](SPECIFICATIONS.md#L237) | Spotify désinstallé → Erreur lors d'un constat applicable ; pas de surveillance périodique. | A | — | P | [SC-23](#sc-23) | UI · 3+24 |
@@ -874,7 +933,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### ENF · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [ENF-001](SPECIFICATIONS.md#L261) | Autonomie durable en usage normal, risques exceptionnels acceptés. | A | Haute | P | [SC-31](#sc-31) | H12 · 4 |
 | [ENF-002](SPECIFICATIONS.md#L262) | Récupération native lorsque possible, sans persistance maximale. | A | Haute | P | [SC-24](#sc-24) [SC-25](#sc-25) | V21 · 3+4 / 3+4 |
@@ -894,19 +953,19 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### CA · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [CA-001](SPECIFICATIONS.md#L285) | Fonctionnement du scénario principal sur OxygenOS 15 de référence. | A | B | P | [SC-29](#sc-29) [SC-31](#sc-31) | H5 · V0 · Validé fonctionnel · R-001–015, environnement de référence ; identité APK à vérifier. |
 | [CA-002](SPECIFICATIONS.md#L286) | Garmin sans autre source détectée sélectionne le relais opérationnel ; Play déclenche Spotify ; Pause/Play fonctionnent ensuite directement ou via relais. | A | B | P | [SC-29](#sc-29) [SC-01](#sc-01) [SC-03](#sc-03) | H5 · V0 · Validé · R-005/006, secours Garmin. |
 | [CA-003](SPECIFICATIONS.md#L287) | Casque et autres matériels de référence : aucune régression Play/Pause/volume par rapport à OFF. Pas d'obligation de relais spécifique. | D | B | D | [SC-32](#sc-32) | H8 · R-008 différé à la demande utilisateur en V0, classe B conservée, aucun report automatique en V1.5. |
 | [CA-004](SPECIFICATIONS.md#L288) | Play reçu sans session Spotify : démarrage si nécessaire puis Play unique ; exception Pause sans session conservée (validation différée). | V·D | B / D | P | [SC-01](#sc-01) [SC-02](#sc-02) | V15 · V0 · Play validé / Pause différée · R-005/010/015, exception Pause couverte par code et test unitaire déclaré ; T-015 maintenu. Report T-015 maintenu pour Pause seulement. |
-| [CA-005](SPECIFICATIONS.md#L289) | Garmin pilotant directement un lecteur réel : aucun détournement ; changements de source ultérieurs acceptés. | A·? | B | P | [SC-30](#sc-30) | V08 · V0 · Partiel · R-002 natif avant produit, R-011 natif OFF ; R-007 limitation Canal+ ON acceptée, sélection directe d'un lecteur réel en ON non démontrée ; pas d'interception globale au code. |
+| [CA-005](SPECIFICATIONS.md#L289) | Garmin pilotant directement un lecteur réel : aucun détournement ; changements de source ultérieurs acceptés. | A | B | P | [SC-30](#sc-30) | V08 · V0 · Partiel · R-002 natif avant produit, R-011 natif OFF ; R-007 limitation Canal+ ON acceptée, sélection directe d'un lecteur réel en ON non démontrée ; pas d'interception globale au code. |
 | [CA-006](SPECIFICATIONS.md#L290) | Play/Pause explicites traités fidèlement hors exception RG-011 ; toggle distinct hors V0. | V | B | P | [SC-03](#sc-03) [SC-04](#sc-04) [SC-29](#sc-29) | H6 · V0 · Validé · R-006, Play/Pause explicites. |
-| [CA-007](SPECIFICATIONS.md#L291) | Volume et commandes natives des lecteurs réels préservés ; perte des commandes secondaires sur relais acceptée. | V·? | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-35](#sc-35) | H6 · V0 · Partiel · Volume Garmin validé ; commandes des lecteurs réels en ON à compléter, casque différé. |
+| [CA-007](SPECIFICATIONS.md#L291) | Volume et commandes natives des lecteurs réels préservés ; perte des commandes secondaires sur relais acceptée. | V | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-35](#sc-35) | H6 · V0 · Partiel · Volume Garmin validé ; commandes des lecteurs réels en ON à compléter, casque différé. |
 | [CA-008](SPECIFICATIONS.md#L292) | OFF persistant, disparition du relais et retour natif ; ON sans redémarrage ni doublon. | A | B | P | [SC-18](#sc-18) [SC-21](#sc-21) [SC-30](#sc-30) | H11 · V0 · Validé · R-011/012. |
 | [CA-009](SPECIFICATIONS.md#L293) | Redémarrage ON/OFF : intention conservée, restauration native attendue après premier déverrouillage si possible ; aucune lecture spontanée. | A | A | P | [SC-25](#sc-25) [SC-22](#sc-22) | H12 · V0 · Validé · R-012 après premier déverrouillage. |
 | [CA-010](SPECIFICATIONS.md#L294) | Commandes depuis Garmin avec téléphone verrouillé. | A | B | P | [SC-31](#sc-31) | H10 · V0 · Validé · R-010. |
-| [CA-011](SPECIFICATIONS.md#L295) | Connexion, déconnexion, reconnexion et connexion automatique des équipements, seuls puis ensemble ; aucune régression imputable au relais. | A·? | B | P | [SC-32](#sc-32) [SC-33](#sc-33) | H9 · V0 · Partiel · R-009 Garmin seule, multi-équipement différé. |
+| [CA-011](SPECIFICATIONS.md#L295) | Connexion, déconnexion, reconnexion et connexion automatique des équipements, seuls puis ensemble ; aucune régression imputable au relais. | A | B | P | [SC-32](#sc-32) [SC-33](#sc-33) | H9 · V0 · Partiel · R-009 Garmin seule, multi-équipement différé. |
 | [CA-012](SPECIFICATIONS.md#L296) | Interface fermée, application protégée dans les récents : continuité en usage normal, intention persistante, pas de réouverture récurrente. | A | B | P | [SC-31](#sc-31) | H10 · V0 · Partiel · Arrière-plan/verrouillage/récents et démarrage sans ouverture démontrés à court terme ; continuité naturelle prolongée à observer. |
 | [CA-013](SPECIFICATIONS.md#L297) | Crash isolé : vérifier récupération native et absence de doublon/rejeu. | A | A | P | [SC-24](#sc-24) | V21 · V0 · Non exécuté produit · Crash isolé et récupération native ; risques résiduels antérieurs acceptés. |
 | [CA-014](SPECIFICATIONS.md#L298) | Interruption involontaire : observer récupération native si possible ; absence d'alerte acceptée. | A | I | I | [SC-24](#sc-24) | V22 · V0 · Non observé produit · Pas de nouvelle simulation imposée. T-022 non concluant. |
@@ -925,7 +984,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [CA-027](SPECIFICATIONS.md#L311) | Refus/révocation d'autorisation : état dégradé, action utilisateur indiquée, ON non modifié silencieusement. | A | A | P | [SC-20](#sc-20) | H13a · V0 · Validé révocation/restauration · R-013-A/B ; refus initial non exercé séparément, branche visible au code. |
 | [CA-028](SPECIFICATIONS.md#L312) | Mise à jour Spotify : aucune intervention spécifique ; échec constaté visible, sans rejeu. | A | A | Ø | [SC-23](#sc-23) | Revue V0 seule. Suspension ≠ mise à jour. |
 | [CA-029](SPECIFICATIONS.md#L313) | Erreur interne Spotify : aucun traitement correctif par le relais. | A | A | P | [SC-40](#sc-40) | H17 · V0 · Revue favorable, non testé · Pas de correctif interne Spotify. |
-| [CA-030](SPECIFICATIONS.md#L314) | Autres sources : pas de relais spécifique exigé ; non-régression selon CA-003/011. | A·? | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-33](#sc-33) | H9 · V0 · Partiel · R-007 limitation acceptée ; casque et coexistence multi-équipements non validés. |
+| [CA-030](SPECIFICATIONS.md#L314) | Autres sources : pas de relais spécifique exigé ; non-régression selon CA-003/011. | A | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-33](#sc-33) | H9 · V0 · Partiel · R-007 limitation acceptée ; casque et coexistence multi-équipements non validés. |
 | [CA-031](SPECIFICATIONS.md#L315) | Contrôler autorisations, absence de collecte/transmission de données personnelles et dépendances utiles seulement. | V | B | P | [SC-27](#sc-27) [SC-28](#sc-28) | APK · V0 · Revue favorable · Manifeste, code, chaîne de build ; identité du binaire à confirmer. |
 | [CA-032](SPECIFICATIONS.md#L316) | Aucun polling permanent ; suivi événementiel Spotify associé sans commande générée. | V | B | P | [SC-12](#sc-12) [SC-22](#sc-22) [SC-27](#sc-27) | M1 · V0 · Revue favorable · Callbacks et délais ponctuels, pas de polling permanent. |
 | [CA-033](SPECIFICATIONS.md#L317) | Session associée : état Spotify constaté reflété ; disparition de session : retour secours sans commande spontanée. | V | B | P | [SC-03](#sc-03) [SC-08](#sc-08) [SC-22](#sc-22) | R7 · V0 · Validé scénarios testés · R-006/015, états et perte de session, disparition naturelle prolongée à observer. |
@@ -935,7 +994,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### FAI · V0
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [FAI-001](SPECIFICATIONS.md#L326) | Interception globale remplacée par secours Garmin ; sélection démontrée dans conditions observées, exigence de recette CA-002. | A | — | P | [SC-29](#sc-29) | H5 · 4 |
 | [FAI-002](SPECIFICATIONS.md#L327) | Play/Pause explicites faisables via session sélectionnée ; toggle hors V0. | V | — | P | [SC-03](#sc-03) [SC-35](#sc-35) | H6 · 1+234 / 4 |
@@ -959,7 +1018,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### EVO-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [EVO-V1-001](SPECIFICATIONS_V1.md#L19) | Libellé → Media Routeur | A | — | P | [SC-26](#sc-26) | Q1 · 2+34 |
 | [EVO-V1-002](SPECIFICATIONS_V1.md#L20) | Icône → Intégrer le graphisme validé | A | — | P | [SC-26](#sc-26) | V59 · 2+34 |
@@ -970,7 +1029,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### EF-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [EF-V1-001](SPECIFICATIONS_V1.md#L34) | Afficher le libellé exact `Media Routeur`, sans modifier le package ni les identifiants techniques. | A | — | P | [SC-26](#sc-26) | Q1 · 2+34 |
 | [EF-V1-002](SPECIFICATIONS_V1.md#L35) | Intégrer l'icône validée, adaptée aux formats Android sans altération graphique. | A | — | P | [SC-26](#sc-26) | PNG · 2+34 |
@@ -985,7 +1044,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### RG-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [RG-V1-001](SPECIFICATIONS_V1.md#L51) | Libellé exact : `Media Routeur`. | A | — | E | [SC-26](#sc-26) | Q1 · Q1 et ressource. |
 | [RG-V1-002](SPECIFICATIONS_V1.md#L52) | Respect des deux majuscules et de l'espace. | A | — | E | [SC-26](#sc-26) | Q1 · Q1 et ressource. |
@@ -1046,7 +1105,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### UC-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [UC-V1-001](SPECIFICATIONS_V1.md#L169) | Mise à jour V0 vers V1 → Nouveau nom et icône ; réglages, autorisations, comportement V0 conservés. | A | — | P | [SC-26](#sc-26) | V49 · 2+34 |
 | [UC-V1-002](SPECIFICATIONS_V1.md#L170) | ON et session Spotify déjà active → Suivi des métadonnées même sans commande relayée ; aucune commande spontanée. | A | — | P | [SC-12](#sc-12) | M1 · 1+23 |
@@ -1057,12 +1116,12 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [UC-V1-007](SPECIFICATIONS_V1.md#L175) | Redémarrage → Cache restauré si disponible ; aucun lancement spontané. Reboot téléphone non bloquant pour le cache. | A | — | P | [SC-17](#sc-17) [SC-22](#sc-22) [SC-25](#sc-25) | M17 · 3+14 / 3+14 / 3+4 |
 | [UC-V1-008](SPECIFICATIONS_V1.md#L176) | Suivant/Précédent en lecture ou pause → Envoi unique si action admissible ; Spotify décide du résultat. | A | — | P | [SC-09](#sc-09) [SC-35](#sc-35) | R13 · 1+23 / 4 |
 | [UC-V1-009](SPECIFICATIONS_V1.md#L177) | Suivant/Précédent sans session → Ignorer ; aucune ouverture Spotify. | A | — | P | [SC-09](#sc-09) | R14 · 1+23 |
-| [UC-V1-010](SPECIFICATIONS_V1.md#L178) | Garmin pilote Spotify ou Canal+ directement → Chemin natif inchangé ; suivi Spotify seul autorisé si ON. | A·? | — | P | [SC-30](#sc-30) | V08 · 4 |
+| [UC-V1-010](SPECIFICATIONS_V1.md#L178) | Garmin pilote Spotify ou Canal+ directement → Chemin natif inchangé ; suivi Spotify seul autorisé si ON. | A | — | P | [SC-30](#sc-30) | V08 · 4 |
 | [UC-V1-011](SPECIFICATIONS_V1.md#L179) | Commande concurrente → Ignorer quelle que soit sa nature. | A | — | P | [SC-10](#sc-10) | R17 · 1+34 |
 
 ### CL-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [CL-V1-001](SPECIFICATIONS_V1.md#L180) | Métadonnées partielles ou trois champs inconnus → Appliquer matrice §4.3 et remplacer le cache. | A | — | P | [SC-13](#sc-13) | M2 · 1+23 |
 | [CL-V1-002](SPECIFICATIONS_V1.md#L181) | Cache illisible, absent ou données Android effacées → Repli Media Routeur si aucune donnée actuelle ; ne pas bloquer Play/Pause. | A | — | P | [SC-15](#sc-15) | F3 · 1+23 |
@@ -1075,7 +1134,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### ENF-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [ENF-V1-001](SPECIFICATIONS_V1.md#L193) | Non-régression Play/Pause absolument bloquante ; respecter tous les critères V0 encore applicables. | A | Absolument bloquante | P | [SC-03](#sc-03) [SC-10](#sc-10) [SC-31](#sc-31) | V51 · 1+234 / 1+34 / 4 |
 | [ENF-V1-002](SPECIFICATIONS_V1.md#L194) | Suivi événementiel uniquement ; aucun polling permanent, mécanisme de réveil Garmin ou duplication des transports natifs. | A | — | P | [SC-12](#sc-12) [SC-27](#sc-27) | M1 · 1+23 / I+23 |
@@ -1088,7 +1147,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### CA-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [CA-V1-001](SPECIFICATIONS_V1.md#L225) | Nom exact dans lanceur et paramètres Android ; identité de mise à jour conservée, réglages et autorisations préservés. | A | B | P | [SC-26](#sc-26) | V49 · 2+34 |
 | [CA-V1-002](SPECIFICATIONS_V1.md#L226) | Icône conforme à l'original validé et lisible dans le lanceur. | A | B | I | [SC-26](#sc-26) | V59 · 2+34 |
@@ -1106,14 +1165,14 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 | [CA-V1-014](SPECIFICATIONS_V1.md#L238) | Toutes les commandes concurrentes ignorées ; aucune file ni préemption ; commande admissible suivante traitée après fin. | A | B | P | [SC-10](#sc-10) [SC-11](#sc-11) | R17 · R17 limité à la disponibilité, R18 et R21 partiels. |
 | [CA-V1-015](SPECIFICATIONS_V1.md#L239) | Suivant/Précédent ne restent pas bloqués en attente de changement de métadonnées ; aucune commande générée par métadonnées. | A | B | P | [SC-09](#sc-09) [SC-12](#sc-12) [SC-16](#sc-16) | R13 · 1+23 / 1+23 / 1+3 |
 | [CA-V1-016](SPECIFICATIONS_V1.md#L240) | Non-régression Play/Pause V0 : démarrage à froid, session présente, téléphone verrouillé, état associé, délais bornés, OFF/ON ; exception Pause conservée (validation différée V0). | A·D | B / D selon V0 | P | [SC-01](#sc-01) [SC-02](#sc-02) [SC-03](#sc-03) [SC-06](#sc-06) [SC-18](#sc-18) [SC-31](#sc-31) | V51 · D uniquement pour la validation historique T-015. |
-| [CA-V1-017](SPECIFICATIONS_V1.md#L241) | Pilotage natif Spotify/Canal+, casque, volume et connexions inchangés par rapport à OFF ; aucun forçage de sélection. Essais spécifiques Canal+ dispensés uniquement en V1. | A·? | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-33](#sc-33) | H7 · Canal+ à conserver en V1.5. |
+| [CA-V1-017](SPECIFICATIONS_V1.md#L241) | Pilotage natif Spotify/Canal+, casque, volume et connexions inchangés par rapport à OFF ; aucun forçage de sélection. Essais spécifiques Canal+ dispensés uniquement en V1. | A | B | P | [SC-30](#sc-30) [SC-32](#sc-32) [SC-33](#sc-33) | H7 · Canal+ à conserver en V1.5. |
 | [CA-V1-018](SPECIFICATIONS_V1.md#L242) | Aucun polling, nouvelle permission, historique, contenu journalisé ou synchronisation distante ; vérifier cohérence et écriture sur changement seulement. | A | B | P | [SC-14](#sc-14) [SC-27](#sc-27) | M21 · 1+3 / I+23 |
 | [CA-V1-019](SPECIFICATIONS_V1.md#L243) | Observation indicative CPU/mémoire/batterie et latence, comparaison V0 si possible ; aucun seuil imposé. | A | I | P | [SC-37](#sc-37) | V47 · 4 |
 | [CA-V1-020](SPECIFICATIONS_V1.md#L244) | Aucun lancement Spotify dû au suivi, à l'activation, à la restauration ou à l'ouverture de l'interface. | A | B | P | [SC-22](#sc-22) | R9 · 3+14 |
 
 ### FAI-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [FAI-V1-001](SPECIFICATIONS_V1.md#L254) | Libellé et icône → Nom et identité de mise à jour éprouvés sur T-049/T-050ter ; original retrouvé et préservé. Icône V1.0 acceptée provisoirement pour usage, rognage excessif à réexaminer ; CA-V1-002 à confirmer en recette. | A·? | — | P | [SC-26](#sc-26) | V59 · 2+34 |
 | [FAI-V1-002](SPECIFICATIONS_V1.md#L255) | Métadonnées Android → API publiques disponibles : lecture, callback et publication. Facultative ; affichage et progression natifs observés sur T-039 avec V1-02bis ; recette complète restante. | A | Facultative | P | [SC-12](#sc-12) [SC-36](#sc-36) | V39 · 1+23 / 4 |
@@ -1125,7 +1184,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 
 ### OBS-V1 · V1
 
-| Source | Disposition et résultat attendu | Portée | Classe | État | Scénarios | Appui · niveaux ou réserve |
+| Source | Disposition et résultat attendu | Portée | Classe | Hist. | Scénarios | Appui · niveaux ou réserve |
 |---|---|---|---|---|---|---|
 | [OBS-V1-001](SPECIFICATIONS_V1.md#L289) | T-041 : après disparition de Spotify, titre/artiste/durée conservés, mais position de secours inconnue (`-1` au lieu de 5 693 ms). L’utilisateur accepte ce comportement pour V1 et demande de le tracer pour un correctif futur. → Étudier la conservation de la dernière position connue et la restauration visuelle de la progression. → Évolution future, hors V1, non bloquante. | O | — | X | — | Aucun test autonome. |
 | [OBS-V1-002](SPECIFICATIONS_V1.md#L290) | T-039 : léger délai de synchronisation Garmin lors des changements d’état, notamment au lancement Spotify ; délai accepté par l’utilisateur. T-048 : démarrage à froid mesuré à 5 428 ms contre 9 763 ms sur T-039, sans comparaison contrôlée. → Réexaminer la latence uniquement si l’usage le justifie ; distinguer délai Spotify, relais et affichage Garmin. → Observation acceptée ; aucune optimisation V1 demandée. | O | — | X | — | Aucun test autonome. |
@@ -1195,7 +1254,7 @@ Les quatre tables et leurs 26 lignes suivantes détaillent les mêmes dispositio
 
 ## 8. Mise en œuvre proposée et arbitrages
 
-### Ordre de construction après validation
+### Ordre de construction validé dans son principe
 
 | Ordre et coût relatif | Prérequis et familles | Preuve recherchée avant de poursuivre |
 |---|---|---|
@@ -1205,9 +1264,26 @@ Les quatre tables et leurs 26 lignes suivantes détaillent les mêmes dispositio
 | 4 · Moyen à élevé | Étendre aux frontières restantes SC-12 à 26 et 39 selon le niveau requis, en particulier persistance, révocations et reprise. | Diagnostiquer les écarts entre modèle, service, stockage et état publié. Prioriser les B, sans supprimer A ou I. Une injection fiable des erreurs de stockage ou d’envoi peut exiger une étude de testabilité. |
 | 5 · Élevé en temps humain | Préparer et faire valider les parcours N4 de SC-29 à 37 et 40 et les compléments des autres familles. Autorisation matérielle distincte avant exécution. | Préserver le témoin OFF, la sélection native et l’effet perceptible. Établir la non-régression physique Play/Pause et FAI-V1-006. L’intégration technique ne dispense pas de la recette finale. |
 
-Les ordres sont des lots de conception, pas une autorisation d’exécution. Suivre les jalons cumulatifs de la stratégie, corriger dans le périmètre approuvé et arrêter la progression au premier échec obligatoire. Aucune dépendance ou modification produit n’est justifiée à ce stade. Si l’observation publique est insuffisante, documenter d’abord le cas inaccessible et le coût d’une alternative. Soumettre toute modification du produit, tout nouvel outil ou dépendance et toute adaptation de compatibilité à étude et validation.
+Le détail des lots reste proposé et leur exécution demande une instruction distincte. Suivre les jalons cumulatifs de la stratégie, corriger dans le périmètre approuvé et arrêter la progression au premier échec obligatoire. Aucune dépendance ou modification produit n’est justifiée à ce stade. Si l’observation publique est insuffisante, documenter d’abord le cas inaccessible et le coût d’une alternative. Soumettre toute modification du produit, tout nouvel outil ou dépendance et toute adaptation de compatibilité à étude et validation.
 
-**Trois candidats à réduire les manipulations**, après preuve automatisée suffisante et accord explicite. SC-13 peut déplacer les combinaisons artificielles de champs vers JVM et AVD tout en conservant l’affichage Garmin. SC-10 peut automatiser les croisements de commandes et conserver la concurrence physique représentative. SC-09 peut automatiser les combinaisons de capacités sans supprimer les deux sauts réels. Aucun retrait proposé pour le casque, le volume, la sélection native, la survie constructeur ou le fonctionnement audible. Aucun test retiré.
+### Parcours physiques mutualisés proposés
+
+**Décisions validées.** Mutualiser les manipulations et conserver les obligations N4. ARB-MAT-008 maintient casque et coexistence Bluetooth à priorité d’exécution basse, sans déclassement. ARB-MAT-009 maintient Canal+ comme contrôle d’effet de bord. Les six regroupements ci-dessous restent à valider. Chaque famille conserve son verdict et ses preuves, même si plusieurs observations proviennent d’un seul geste. Les variantes conditionnelles peuvent nécessiter plusieurs sessions.
+
+| Parcours proposé | Familles N4 | Propriétés à corroborer ensemble |
+|---|---|---|
+| MAT-A · Spotify, relais et Fenix E | SC-01, SC-02, SC-03, SC-10, SC-17, SC-22, SC-29, SC-35, SC-36 | Parcours court de référence détaillé ci-dessous. Conserver une concurrence représentative et identifier à part la branche T-015 si une vraie Pause sans session est obtenue. |
+| MAT-B · Sources natives | SC-29, SC-30, SC-33 | Même configuration Garmin seule, référence OFF puis ON, commandes natives, volume et reconnexion. Comparer Spotify et Canal+ selon ARB-MAT-009. |
+| MAT-C · Configuration et cycle de vie | SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26 | Regrouper identité, icône, réglages, droits, perte de service, reprise, redémarrage ON/OFF et migration autorisée. Réutiliser le témoin de cache quand compatible. Conserver des états de départ distincts pour installation propre et mise à jour. |
+| MAT-D · Usage réel et ressources | SC-01, SC-03, SC-31, SC-37 | Mutualiser lancement, latence, veille naturelle, verrouillage et usage prolongé. Séparer la période sans USB des mesures instrumentées pour ne pas altérer l’observation. |
+| MAT-E · Client hors connexion et incidents | SC-23, SC-34, SC-40 | Avec contenu local, regrouper les observations réseau et client. Distinguer une erreur interne effective, la mise à jour du client et le fonctionnement hors connexion. Un incident absent reste non évalué. |
+| MAT-F · Casque et coexistence | SC-32, SC-33 | En priorité basse, reprendre la référence montre seule de MAT-B puis comparer casque seul et équipements simultanés, volume, Play/Pause et reconnexions automatiques. |
+
+**MAT-A, seul parcours court dédié au trio.** Avec Spotify réel et le relais sélectionné, lancer la lecture, identifier le trio témoin, changer de piste, observer la mise à jour sur la montre après réveil, puis mettre en pause. Corroborer le son et l’état à chaque transition utile. Après perte confirmée de session, contrôler la conservation du dernier trio et le retour au secours. Regrouper OFF, ON et reprise explicite, sans lancement spontané. Si la session ne disparaît pas ou si Garmin change de source, indiquer les propriétés non observées. Ne pas forcer une sélection ni transformer une attente indéterminée en condition du parcours court.
+
+Les transitions physiques complémentaires de MAT-C restent nécessaires pour le redémarrage et la migration. Les combinaisons de textes et durées, erreurs, cache corrompu, événements tardifs et frontières Android accessibles restent à couvrir exhaustivement en N1 à N3 (SC-12 à 17 et SC-41). Ne pas répéter à la main les variantes déjà suffisamment démontrées. Même principe pour les capacités SC-09 et les couples de concurrence SC-10. Aucun retrait d’obligation physique sans justification et validation explicite.
+
+**MAT-B, deux constats séparés.** Relever le lecteur choisi par Garmin avant chaque geste. Si Canal+ est choisi, comparer le comportement natif, les destinataires et l’effet audible ou visible entre OFF et ON. Si Garmin choisit une autre source, consigner ce choix et laisser le trajet direct Canal+ inconclusif. Rechercher un détournement ou un effet de bord attribuable au relais à conditions comparables. L’absence de sélection de Canal+ seule ne constitue pas un échec produit.
 
 ### Preuves préalables à la dette
 
@@ -1222,8 +1298,10 @@ Les ordres sont des lots de conception, pas une autorisation d’exécution. Sui
 | ARCH-007 | SC-03, 04, 08, 09. Caractériser les deux lectures, variations entre lectures, coût et chemins d’erreur avant toute suppression. |
 | ARCH-008 | SC-01 à 40 selon la frontière. Croiser preuves de composition, Binder, rendu, isolation et matériel avec les lacunes restantes. Aucun POC ne clôt cette observation. |
 
-**Décisions ouvertes.** Valider les regroupements et l’ordre des lots, fixer le périmètre matériel dont le casque et Canal+, statuer sur la reprise du cas T-015 et les conditions du contrôle visuel de l’icône. Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
+**Arbitrages restant ouverts.** Valider la répartition des six parcours et les affectations initiales de couverture, statuer sur la reprise matérielle de T-015 et les conditions du contrôle visuel de l’icône. Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
 
-**Maintenance.** Conserver les clés SC même si une famille est scindée. Ajouter les nouveaux tests et leurs assertions dans l’index, reporter les clés dans chaque sens, dater les preuves et recalculer les effectifs par ID unique. Ne jamais écraser une trace, utiliser la convention du projet dans `test-results/`. En cas de régression, conserver la preuve d’échec avant correction et appliquer la procédure AGENTS. Les huit éléments ARCH demeurent ouverts. Après construction et validation des suites définitives seulement, traiter la dette sur approbation, puis rejouer exhaustivement N1 à N4 sur la candidate. La validation utilisateur précède tout tag final.
+**Traçabilité des campagnes.** Conserver chaque identifiant avec sa campagne, sa version, son environnement et son commit lorsqu’il est connu. Avant toute attribution, rechercher le numéro dans les traces, rapports, scripts et historiques de campagnes, y compris les variantes. En cas de doute, réserver la décision et ne créer aucun fichier. Appliquer [la convention commune](../PROJECT_INSTRUCTIONS.md#résultats-de-tests) `testXXX_[variante_]type.txt`, soit `testXXX_type.txt` sans variante. Ne jamais renommer ni écraser les preuves historiques. Aucun numéro attribué ici.
 
-**Contrôle de cette étape.** Audit documentaire seul. Aucun changement de code pour N1, aucune interaction modifiée ni passage de jalon N2, aucune évolution fonctionnelle ou Android pour N3, aucune candidate ni intervention autorisée sur matériel pour N4. Zéro test ajouté, modifié ou exécuté. Couverture de code non remesurée. La présente proposition attend la validation explicite de l’utilisateur avant toute mise en œuvre.
+**Maintenance.** Conserver les clés SC même si une famille est scindée. Ajouter les nouveaux tests et leurs assertions dans l’index, reporter les clés dans chaque sens, dater les preuves et recalculer les effectifs par ID unique. En cas de régression, conserver la preuve d’échec avant correction et appliquer la procédure AGENTS. Les huit éléments ARCH demeurent ouverts. Après construction et validation des suites définitives seulement, traiter la dette sur approbation, puis rejouer exhaustivement N1 à N4 sur la candidate. La validation utilisateur précède tout tag final.
+
+**Contrôle de cette révision.** Révision documentaire ciblée. Aucun changement de code pour N1, aucune interaction modifiée ni passage de jalon N2, aucune évolution fonctionnelle ou Android pour N3, aucune candidate ni intervention autorisée sur matériel pour N4. Zéro test ajouté, modifié ou exécuté. Couverture de code non remesurée. La présente proposition attend la validation explicite de l’utilisateur avant toute mise en œuvre.

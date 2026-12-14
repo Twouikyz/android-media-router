@@ -46,3 +46,13 @@ Appliquer la stratégie et les jalons N1 à N4 de la version concernée (`docs/T
 Appliquer le workflow Git, les règles de validation et la pérennisation des décisions définis dans `PROJECT_INSTRUCTIONS.md`. Exécuter les vérifications requises avant le commit, vérifier le push GitHub avant le rapport et attendre la validation explicite de l’utilisateur. Publier le tag d’une version finale uniquement après cette validation.
 
 Consigner les vérifications récurrentes dans `docs/TECHNICAL_WATCH.md`. À chaque montée de version, vérifier la validation et la publication du tag final précédent. Avant les choix techniques et le début du développement, exécuter toutes les tâches de `docs/TECHNICAL_WATCH.md`, actualiser leur journal et soumettre le bilan à l’utilisateur (DEC-V15-027 et DEC-V15-028). Ne lancer aucune migration sans validation.
+
+### Création de fichiers
+
+Ne jamais créer de fichier vide ou de fichier d'attente destiné à être complété ultérieurement.
+
+La création d'un fichier est autorisée uniquement si son contenu utile est rédigé immédiatement dans le cadre de la tâche en cours.
+
+Lorsqu'un document ou un fichier relève d'une étape future, mentionner son chemin dans le document de planification correspondant, sans créer physiquement le fichier.
+
+Ne pas versionner de fichier vide, de fichier de réservation ou de document constitué uniquement d'un titre ou de marqueurs TODO.
