@@ -1,6 +1,6 @@
 # Media Routeur — Plan de tests V1.5
 
-**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. La préparation documentaire est terminée. Le lot 1 est engagé. Les jalons intermédiaires et les instructions distinctes pour les lots suivants restent nécessaires. Aucune candidate désignée.
+**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Lot 1 clos après validation de T-060, de T-061 et des corrections R36 à R40. Lot 2 engagé au jalon N1. Attendre la validation explicite du bilan avant N2. Aucune candidate désignée.
 
 [Préparation](#préparation) · [Lot 1](#lot-1) · [Lot 2](#lot-2) · [Lot 3](#lot-3) · [Lot 4](#lot-4) · [Lot 5](#lot-5) · [Livraison](#livraison)
 
@@ -62,6 +62,19 @@ Sur 42 familles, **2 à conserver** ([SC-41](TEST_COVERAGE_MATRIX_V1_5.md#sc-41)
 | [SC-23](TEST_COVERAGE_MATRIX_V1_5.md#sc-23) [SC-27](TEST_COVERAGE_MATRIX_V1_5.md#sc-27) [SC-28](TEST_COVERAGE_MATRIX_V1_5.md#sc-28) | Simuler paquet absent puis disponible. Lire l’état et les diagnostics avec valeurs témoins, vérifier construction autonome et ressources d’origine. | Motif puis rétablissement au constat suivant, aucune autre cible, aucun contenu témoin dans les logs produit. |
 
 **Sortie.** N1 puis N2 conformes aux jalons, mêmes verdicts en ordre inversé, vues et exceptions vérifiées par assertion. Lister les effets restant à prouver sur Android et les pannes non injectables.
+
+### Préparation Robolectric du lot 2
+
+Compléments proposés pour le prochain jalon, sans exécution ni crédit de preuve à ce stade. Garder Q1 à Q5. Réutiliser les contrôleurs et le nettoyage de [Robolectric053Test](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java). Relever le niveau de chaque assertion dans la matrice avant de compléter l’index.
+
+| Point de départ | Préparation et stimulus | Comparaisons à effectuer |
+|---|---|---|
+| Q2, Q3, Q4, Q5 | Préparer deux tokens et un paquet tiers. Modifier les masques de saut avant et après stabilisation, passer de A à A+B puis B. Notifier A après détachement. Piloter le Looper avant, à et après échéance. | Comparer les deux adaptateurs, les actions exposées et l’ordre des rappels. Conserver la distinction entre dernière action observée et livraison. Les 10 ms de Q5 ne qualifient pas les délais métier. |
+| Q3, Q4 et M26 | Injecter un objet nul, un objet vide puis les combinaisons de M26 dans le contrôleur. Lire via [SpotifyMetadataSource](../app/src/com/androidmediarouter/app/infra/SpotifyMetadataSource.java) et observer séparément [FallbackSession](../app/src/com/androidmediarouter/app/infra/FallbackSession.java) avant tout trio puis après remplacement. | Comparer titre, artiste, présence de la clé de durée et valeur positive en ms. Exiger le titre de secours avant données. Vérifier la disparition de l’ancienne durée sans altération de l’état de lecture. Si la sortie du Shadow est inaccessible, identifier la frontière non prouvée. |
+| Q1 et R41 à R46 | Créer [MainActivity](../app/src/com/androidmediarouter/app/exposition/MainActivity.java) avec prérequis contrôlés. Retirer un droit à la fois, cliquer sur le bouton correspondant, modifier le prérequis puis reprendre l’Activity. Refaire avec paquet absent puis présent et liaison indisponible puis rétablie. | Comparer le texte, la position, les teintes et les boutons aux quatre états V0. Contrôler les actions ACTION_NOTIFICATION_LISTENER_SETTINGS et ACTION_MANAGE_OVERLAY_PERMISSION de [AndroidEnvironment](../app/src/com/androidmediarouter/app/infra/AndroidEnvironment.java). Après arrêt puis recréation, vérifier l’absence de mise à jour de l’ancienne vue et de motif périmé. |
+| M30 à M34 et inspection | Utiliser des champs synthétiques identifiables, provoquer une erreur accessible et isoler les diagnostics produit des logs du banc. | Rechercher chaque témoin dans les messages, vérifier la reprise et consigner les erreurs impossibles à injecter. La lecture des logs JVM ne qualifie pas les journaux d’un appareil. |
+
+Isoler préférences, droits simulés, sessions et files par cas. Conserver l’état utile à une recréation dans le seul scénario concerné. Vérifier la liste et l’ordre effectifs des méthodes dans les XML des deux passages forcés. Si une nouvelle classe est nécessaire, vérifier que le mécanisme d’inversion la couvre aussi. Documenter toute limite avant de proposer une dépendance ou une adaptation du produit.
 
 ## Lot 3
 

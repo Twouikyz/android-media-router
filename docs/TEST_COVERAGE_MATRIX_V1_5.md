@@ -2,7 +2,7 @@
 
 **Matrice validée par l’utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le bilan N1 du lot 1 est accepté et le bilan N2 est soumis à validation.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le lot 1 est clos. Le lot 2 est engagé au jalon N1.
 
 [Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-validé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-ordre-validé-et-arbitrages)
 
@@ -73,7 +73,19 @@ JaCoCo global N1 à périmètre constant de 17 classes JVM, avant → après : l
 
 **[T-061 · commandes, résultats et compteurs](../test-results/test061_n2_result.txt).** Sur la base `44781f9`, les cinq méthodes Q1 à Q5 réussissent à la préparation puis lors des deux réexécutions forcées hors ligne. Console et XML concordent sur les ordres Q4 → Q1 → Q2 → Q5 → Q3 puis Q3 → Q5 → Q2 → Q1 → Q4. Aucun échec, erreur ou test ignoré. Aucune dépendance observée entre ces deux ordres. Les autres permutations et la stabilité prolongée ne sont pas établies.
 
-**Portée.** Q5 corrobore SC-42 (ordre à échéance égale et annulation sur Looper contrôlé). Q1 à Q4 confirment uniquement les assertions du §4. La liste de réceptions de Q4 demeure vide. Aucun comptage de livraison réelle ni preuve de délai Android. JaCoCo N2 reste au niveau de T-055 sur les trois passages, soit 279/908 lignes, 93/468 branches et 70/184 méthodes hors R et BuildConfig. Les axes F et C restent inchangés. Bilan du lot 1 soumis à validation.
+**Portée.** Q5 corrobore SC-42 (ordre à échéance égale et annulation sur Looper contrôlé). Q1 à Q4 confirment uniquement les assertions du §4. La liste de réceptions de Q4 demeure vide. Aucun comptage de livraison réelle ni preuve de délai Android. JaCoCo N2 reste au niveau de T-055 sur les trois passages, soit 279/908 lignes, 93/468 branches et 70/184 méthodes hors R et BuildConfig. Les axes F et C restent inchangés. Les bilans T-060 et T-061 et la correction des renvois R36 à R40 sont validés par l’utilisateur. Lot 1 clos.
+
+### Lot 2 — jalon N1 du 14 décembre 2026
+
+**[T-062 · résultats et inventaire Surefire](../test-results/test062_n1_result.txt)** sur la base `aa5f236`. Référence 69/69. Les 17 nouvelles méthodes portent la suite à 86/86 en ordre courant puis aléatoire (graine 602), sans échec, erreur ni test ignoré. JaCoCo N1 sur 17 classes, avant → après, lignes 473 → 488 sur 500, branches 261 → 282 sur 301, méthodes 79 → 80 sur 81.
+
+| Appuis du lot | Preuve obtenue | Reste à vérifier |
+|---|---|---|
+| M26, M29, M33–M34, F5–F6 | 36 combinaisons de champs sur stockage simulé, écritures et publications ordonnées, recréation, rejet de fichiers invalides et restauration d’un trio inconnu sur fichier JVM. | Clés et repli Android, persistance sur appareil et mise à jour. F2 complète le codec réel. |
+| M27–M28, M30–M32 | Play et Pause restent protégés malgré les métadonnées et une panne d’écriture. Expiration de Pause déclenchée manuellement. Reprise après refus de publication, de travail disque ou d’abonnement. | Ports distincts. Aucune conclusion sur la livraison Binder, les échéances physiques ou la confidentialité de tous les diagnostics. |
+| R41–R46 | Décisions du modèle pendant chargement, sauvegarde, perte des prérequis, reconnexion et erreur d’activation. Les motifs et intentions sont observés sans interface. | Vues, couleurs, Intent, retour des réglages et listener Android. SC-39 reste à construire au niveau pilote. |
+
+Le §4 indexe les assertions par méthode. Aucune propriété Android supplémentaire créditée. F reste à 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. C reste à 330 NE et 34 NA. [Préparation du prochain jalon](TEST_PLAN.md#préparation-robolectric-du-lot-2). Le passage N2 nécessite la validation explicite du bilan N1.
 
 ### Historique des preuves au premier audit
 
@@ -174,7 +186,7 @@ Un lancement, Play seul, attendre PLAYING. Aucune Pause envoyée. Lancements, é
 
 Une commande du bon sens par demande. Publier état constaté, jamais anticipé, aucun écho. Comparer port, cible et publication avant/après. Compter aussi les appels tardifs. Audio et verrouillage en 31.
 
-- Appuis — R5 R12 Q2 Q4 P02 P03 P05 H6 V48 V51 R22 R25 R27 R30 R35 R38 R39.
+- Appuis — R5 R12 Q2 Q4 P02 P03 P05 H6 V48 V51 R22 R25 R27 R30 R35 R38 R39 M27.
 - Dispositions — OBJ-001, OBJ-005, DEC-006, DEC-015, DEC-032, DEC-034, EF-010, EF-017, UC-002, UC-014, RG-007, RG-009, RG-010, RG-015, RG-029, RG-032, RG-043, CL-018, CA-002, CA-006, CA-018, CA-033, FAI-002, EF-V1-008, RG-V1-024, RG-V1-052, ENF-V1-001, CA-V1-016, FAI-V1-006.
 
 ### SC-04
@@ -201,7 +213,7 @@ Attente bornée sans lancement ni conversion abusive. Conserver sens et token, p
 
 Échec à échéance, libération, aucun renvoi ni faux succès. Nouvelle demande possible. Distinguer échéance 20 s et réponse IPC. Contrôler résultat, commandes puis ancienne notification.
 
-- Appuis — R6 R18 P05 R27 R28 R30 R34 R40.
+- Appuis — R6 R18 P05 R27 R28 R30 R34 R40 M27 M28.
 - Dispositions — RG-042, CL-005, CA-017, CA-V1-016.
 
 ### SC-07
@@ -237,7 +249,7 @@ Aucun démarrage, action annoncée seulement si admissible, zéro ou un envoi se
 
 Conserver tentative et échéance, aucune préemption, file ou répétition. Accepter une nouvelle demande après fin. Journal et barrière de phase. Ne pas confondre deux arrivées successives avec un chevauchement. Refaire physiquement les cas reproductibles.
 
-- Appuis — R17 R18 R21 R5 M16 M25 H14 R29 R30.
+- Appuis — R17 R18 R21 R5 M16 M25 H14 R29 R30 M27.
 - Dispositions — DEC-041, EF-018, UC-018, RG-019, CL-012, CA-021, EF-V1-009, EF-V1-010, RG-V1-049, RG-V1-052, UC-V1-011, ENF-V1-001, CA-V1-014, FAI-V1-006.
 
 ### SC-11
@@ -255,7 +267,7 @@ Séquence exacte à chaque génération, silence jusqu’au terme justifié, pas
 
 Suivre la seule session Spotify, publier sur changement, sans modifier l’association ni produire de commande. Comparer abonnements, données et commandes en parallèle. P04 suit déjà un lancement.
 
-- Appuis — M1 M3 M5 M6 M9 M15 M10 M16 Q3 Q4 P04 V46 V39.
+- Appuis — M1 M3 M5 M6 M9 M15 M10 M16 Q3 Q4 P04 V46 V39 M27 M28 M29 M32.
 - Dispositions — DEC-040, EF-017, RG-031, EVO-002, CA-032, EVO-V1-003, EF-V1-003, EF-V1-010, RG-V1-013, RG-V1-015, RG-V1-016, RG-V1-017, RG-V1-018, RG-V1-022, RG-V1-023, RG-V1-024, RG-V1-046, RG-V1-047, RG-V1-054, UC-V1-002, UC-V1-003, UC-V1-004, CL-V1-003, ENF-V1-002, CA-V1-004, CA-V1-015, FAI-V1-002, FAI-V1-003.
 
 ### SC-13
@@ -264,7 +276,7 @@ Suivre la seule session Spotify, publier sur changement, sans modifier l’assoc
 
 Marqueurs exacts, durée positive en ms ou omise, aucun emprunt. Distinguer objet nul et trio tout inconnu. Vérifier chaque sortie publiée puis relue du cache. Les huit allers-retours JVM ne valident pas la construction Android des champs.
 
-- Appuis — M2 M6 M11 M12 M13 M14 M15 F2 Q4 P04.
+- Appuis — M2 M6 M11 M12 M13 M14 M15 F2 Q4 P04 M26 M33.
 - Dispositions — DEC-040, EVO-V1-003, EF-V1-004, RG-V1-007, RG-V1-014, RG-V1-016, RG-V1-026, RG-V1-028, RG-V1-037, RG-V1-038, RG-V1-039, RG-V1-040, RG-V1-047, CL-V1-001, CA-V1-006.
 
 ### SC-14
@@ -273,7 +285,7 @@ Marqueurs exacts, durée positive en ms ou omise, aucun emprunt. Distinguer obje
 
 Un seul trio durable, remplacement cohérent, aucune réécriture à valeur identique ni effacement sur perte. Compteur et ordre des écritures, réouverture et contenu. Vérifier stockage Android en plus des doubles.
 
-- Appuis — F1 F2 M5 M17 M18 M20 M21 M24 V40.
+- Appuis — F1 F2 M5 M17 M18 M20 M21 M24 V40 M26 M29 M30 M31 M34.
 - Dispositions — DEC-040, EVO-002, EVO-V1-004, EF-V1-005, RG-V1-025, RG-V1-026, RG-V1-027, RG-V1-028, RG-V1-029, RG-V1-035, RG-V1-040, ENF-V1-003, CA-V1-018, FAI-V1-004.
 
 ### SC-15
@@ -282,7 +294,7 @@ Un seul trio durable, remplacement cohérent, aucune réécriture à valeur iden
 
 Titre Media Routeur, artiste vide et durée absente sans cache. Pas de crash ni impact sur Play/Pause. Un trio inconnu valide reste distinct. Lire fichier et métadonnées publiques, puis tester commande et remplacement. Absence de publication JVM ne prouve pas le titre du relais.
 
-- Appuis — REPLI F3 F4 M3 M22 M25.
+- Appuis — REPLI F3 F4 M3 M22 M25 M33 F5 F6.
 - Dispositions — EF-V1-005, RG-V1-006, RG-V1-007, RG-V1-034, CL-V1-002, CA-V1-009.
 
 ### SC-16
@@ -291,7 +303,7 @@ Titre Media Routeur, artiste vide et durée absente sans cache. Pas de crash ni 
 
 Ancien résultat rejeté, dernière valeur durable préservée, nouvelle écriture possible. Ni fuite du contenu ni effet sur commande. Files pilotées, diagnostics, journal. Vérifier erreurs Android accessibles sans altérer le produit.
 
-- Appuis — M9 M10 M16 M18 M19 M22 M23 M24 M25 F4.
+- Appuis — M9 M10 M16 M18 M19 M22 M23 M24 M25 F4 M27 M29 M30 M31 M32 M34.
 - Dispositions — EF-V1-010, RG-V1-033, RG-V1-054, CL-V1-003, CL-V1-004, CL-V1-007, CA-V1-015.
 
 ### SC-17
@@ -300,7 +312,7 @@ Ancien résultat rejeté, dernière valeur durable préservée, nouvelle écritu
 
 Restaurer le dernier trio sans lancer Spotify ni déduire une lecture. Reboot du téléphone indicatif avec repli. Préserver seulement le cache et l’intention du cas, comparer empreinte et publication à chaque frontière. Distinguer réinstallation et montée de version.
 
-- Appuis — M7 M17 M19 M20 V40 V49 H12.
+- Appuis — M7 M17 M19 M20 V40 V49 H12 M26 M29 M32 M33 M34.
 - Dispositions — EVO-V1-004, EF-V1-005, RG-V1-029, RG-V1-030, RG-V1-031, RG-V1-032, UC-V1-005, UC-V1-006, UC-V1-007, CL-V1-008, CA-V1-004, CA-V1-007, CA-V1-008, FAI-V1-004.
 
 ### SC-18
@@ -309,7 +321,7 @@ Restaurer le dernier trio sans lancer Spotify ni déduire une lecture. Reboot du
 
 Attendre durabilité, garder intention antérieure sur erreur, bloquer commandes pendant OFF. Aucun doublon à la reprise. Comparer modèle, disque et session. Compléter par exception, absence de rappel et restauration échouée si accessibles.
 
-- Appuis — R9 R10 R11 R12 R20 H11 H12.
+- Appuis — R9 R10 R11 R12 R20 H11 H12 R41 R42 R43 R45.
 - Dispositions — DEC-019, EF-007, UC-005, UC-006, RG-002, RG-003, RG-005, RG-006, RG-023, CFG-001, ETAT-002, CA-008, RG-V1-005, CA-V1-016.
 
 ### SC-19
@@ -318,7 +330,7 @@ Attendre durabilité, garder intention antérieure sur erreur, bloquer commandes
 
 Explications, cible fixe, ON initial après succès seulement, quatre positions/couleurs/motifs cohérents. Aucun réglage de commande, Scan ou effacement. Vue et ressources, UI réelle, lisibilité physique. Modèle JVM et bouton du POC insuffisants.
 
-- Appuis — R9 R11 R12 Q1 P00 H3 H4 UI.
+- Appuis — R9 R11 R12 Q1 P00 H3 H4 UI R43 R44 R45 R46.
 - Dispositions — DEC-001, DEC-009, DEC-012, DEC-013, DEC-021, DEC-022, DEC-023, EF-008, EF-009, UC-001, UC-010, RG-001, RG-022, RG-024, RG-030, CFG-001, CFG-002, CFG-003, ETAT-001, ETAT-002, ETAT-003, ETAT-004, ENF-010, CA-020, CA-026, FAI-008, RG-V1-036, ENF-V1-006.
 
 ### SC-20
@@ -327,7 +339,7 @@ Explications, cible fixe, ON initial après succès seulement, quatre positions/
 
 Détection et motif actionnable, intention préservée, arrêt du suivi non autorisé, cache conservé. Relecture à la reprise sans session double. Intent, onResume, état de service et UI système. Séparer listener et superposition, restaurer uniquement sur AVD autorisé.
 
-- Appuis — R11 H13a P00.
+- Appuis — R11 H13a P00 R43.
 - Dispositions — DEC-011, DEC-022, RG-006, ETAT-003, CL-007, CA-018, CA-027, FAI-010, CL-V1-008.
 
 ### SC-21
@@ -336,7 +348,7 @@ Détection et motif actionnable, intention préservée, arrêt du suivi non auto
 
 Une session au plus, ordre activation, publication, suivi puis libération. Aucune réactivation en OFF, aucun callback tardif opérant. Vérifier service connecté, tokens et abonnements. Une ligne dumpsys seule ne prouve pas la reconnexion.
 
-- Appuis — R11 R8 M7 M8 P01 H11 H13a.
+- Appuis — R11 R8 M7 M8 P01 H11 H13a R41 R42 R43 R44 R46.
 - Dispositions — UC-005, UC-006, RG-002, ETAT-004, CA-008, UC-V1-006.
 
 ### SC-22
@@ -345,7 +357,7 @@ Une session au plus, ordre activation, publication, suivi puis libération. Aucu
 
 Ni lancement ni commande fabriquée, état conforme, aucun Play implicite. État initial et final, historique continu des processus et callbacks. Une photo du processus ne suffit pas.
 
-- Appuis — R9 R11 M10 M25 P00 V16 H3 H9 H11 H12 R33 R34 R39.
+- Appuis — R9 R11 M10 M25 P00 V16 H3 H9 H11 H12 R33 R34 R39 R41 R42 R44 R45 R46.
 - Dispositions — UC-001, RG-043, RG-045, CL-020, CA-009, CA-032, CA-033, CA-035, RG-V1-018, RG-V1-033, UC-V1-007, CA-V1-020.
 
 ### SC-23
@@ -354,7 +366,7 @@ Ni lancement ni commande fabriquée, état conforme, aucun Play implicite. État
 
 Erreur si absence constatée, ON conservé, aucune correction interne ni autre cible. Rétablissement sur nouveau constat. Vue, événement package, inventaire et raison. Suspension seulement analogue. Mise à jour du client réel à documenter séparément.
 
-- Appuis — H17 H13b UI.
+- Appuis — H17 H13b UI R43.
 - Dispositions — RG-016, RG-017, RG-021, ETAT-003, CL-001, CL-002, CL-014, CA-016, CA-028.
 
 ### SC-24
@@ -390,7 +402,7 @@ Nom exact, même package et signature compatible, droits et réglages préservé
 
 Permissions utiles seules, cache local unique, aucun réseau propre, polling, export ou donnée média dans les logs produit. Revue statique puis collecte bornée et données témoins. Distinguer traces synthétiques du pilote et produit. Vérifier aussi absence de fausse confirmation.
 
-- Appuis — H17 P10 M10 Vbuild APK.
+- Appuis — H17 P10 M10 Vbuild APK M30 M31 M32 M34.
 - Dispositions — DEC-025, RG-020, RG-031, ENF-008, ENF-009, ENF-013, ENF-015, CA-023, CA-031, CA-032, RG-V1-014, RG-V1-020, RG-V1-021, RG-V1-035, ENF-V1-002, ENF-V1-003, ENF-V1-004, ENF-V1-007, CA-V1-018.
 
 ### SC-28
@@ -498,7 +510,7 @@ Refuser cible ou APK inattendu, aucune action physique. Répétitions indépenda
 
 Cible et intention distinctes du dernier constat, motif lisible, aucun état de lecture confondu avec disponibilité. Assertions automatisées sur texte, couleur, position et intents à créer. R-004 donne uniquement des instantanés.
 
-- Appuis — H4 H13a.
+- Appuis — H4 H13a R43 R44 R46.
 - Dispositions — DEC-023, DEC-042, EF-008, UC-009, UC-010, RG-017, RG-022, RG-023, RG-025, RG-028, RG-030, RG-032, ETAT-001, ENF-003, CA-017, CA-020, FAI-011.
 
 ### SC-40
@@ -516,7 +528,7 @@ Aucune tentative de réparer Spotify, aucune redirection, diagnostic limité aux
 
 Un seul enregistrement restitué exactement. Ni confusion entre trio inconnu et fichier absent ni restauration de staging. Objets relus et nombre de fichiers, hors stockage Android.
 
-- Appuis — F1 F2 F3 F4.
+- Appuis — F1 F2 F3 F4 F5 F6.
 - Dispositions — RG-V1-025, RG-V1-028, RG-V1-037, CL-V1-007, CA-V1-006.
 
 ### SC-42
@@ -536,7 +548,7 @@ Chaque ligne d’une même série hérite de l’environnement, de la dernière 
 
 | Série | Dernière preuve repérée et représentativité |
 |---|---|
-| R, M, F | [T-060](../test-results/test060_n1_result.txt) · 40 R, 25 M, 4 F, tous réussis deux fois. Historique antérieur sous Windows, JDK 21, Maven/Jupiter, V1.0. [T-055 régression](../test-results/test055_regression_result.txt), 50 succès, 0 échec, erreur ou ignoré. Preuve agrégée, [T-054](../test-results/test054_n1_result.txt) et [audit](AUDIT_V1_5_TESTS.md) corroborent les groupes. Les 50 noms des XML Surefire locaux hors Git correspondent aux 21 + 25 + 4 méthodes, sans attribution certaine de leur date à T-055. R simule environnement, service, port et horloge. M pilote sources et files, sans véritable raccordement du relais Android. F vérifie des fichiers temporaires réels, hors cycle de processus Android. |
+| R, M, F | [T-062](../test-results/test062_n1_result.txt) · 46 R, 34 M, 6 F, réussis deux fois. [T-060](../test-results/test060_n1_result.txt) · 40 R, 25 M, 4 F, tous réussis deux fois. Historique antérieur sous Windows, JDK 21, Maven/Jupiter, V1.0. [T-055 régression](../test-results/test055_regression_result.txt), 50 succès, 0 échec, erreur ou ignoré. Preuve agrégée, [T-054](../test-results/test054_n1_result.txt) et [audit](AUDIT_V1_5_TESTS.md) corroborent les groupes. Les 50 noms des XML Surefire locaux hors Git correspondent aux 21 + 25 + 4 méthodes, sans attribution certaine de leur date à T-055. R simule environnement, service, port et horloge. M pilote sources et files, sans véritable raccordement du relais Android. F vérifie des fichiers temporaires réels, hors cycle de processus Android. |
 | Q | [T-061](../test-results/test061_n2_result.txt) · 5/5 aux trois passages sur la base du lot 1. Historique sous Windows, JDK 21, Gradle/Robolectric 4.18.1 API 35. Cinq méthodes nommées réussies deux fois dans T-055, en ordre normal puis inverse hors connexion. Antécédents T-053 sur produit `da93fa9`, POC `e550a33` selon rapport, [froid](../test-results/test053_cold_result.txt), [en ligne](../test-results/test053_online_result.txt), [hors ligne](../test-results/test053_offline_result.txt). T-054 après intégration, [normal](../test-results/test054_normal_result.txt), [hors ligne](../test-results/test054_offline_result.txt), [inverse](../test-results/test054_reverse_result.txt), [autre checkout](../test-results/test054_override_result.txt). Les rapports historiques citent leurs propres SHA. Les traces actuelles ont été centralisées par `a61a883`. |
 | P52 | [Script T-052](../tools/test052_smoke.ps1) sur Windows, WHPX et MediaRouteur_API35, V1.0 reconstruite. Conclusion de l’audit d’environnement uniquement pour le smoke. |
 | P00 à P10 | T-055 du 14 décembre 2026, base annoncée `d9b1593`, preuves publiées par `5a3c355`. Windows, AVD Pixel 6 Android 15 Google Play x86_64 révision 9, V1.0 code 6. [Trace et Logcat](../test-results/test055_n3_result.txt) et [six refus](../test-results/test055_isolation_result.txt). P00 désigne la préparation. P01 à P10 reprennent les points du rapport, regroupés dans un parcours, sans dix résultats indépendants. |
@@ -552,76 +564,91 @@ Chaque ligne d’une même série hérite de l’environnement, de la dernière 
 | Clé | Source ou méthode | Précondition, contrôle et borne de preuve | Renvois |
 |---|---|---|---|
 | REPLI | Inspection · [FallbackSession](../app/src/com/androidmediarouter/app/infra/FallbackSession.java) | activate construit le titre avec le label seul. publishMetadata remplace titre et artiste et inclut la durée seulement si présente. Confirmer le résultat public sur cache illisible. | SC-15 |
-| R1 | [confirmedAbsenceConvertsPauseAndOnlySendsOnePlay](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L130) | Absence puis connexion et pause → un lancement, 30 s puis 20 s, PLAY seul, états PAUSED puis PLAYING et fin. | RG-011 · SC-02 |
-| R2 | [failedOrAmbiguousReadCannotStartSpotify](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L148) | Lecture impossible ou ambiguë + Pause → ni envoi ni ouverture, erreur sans timer. | RG-041 · SC-04 SC-07 |
-| R3 | [transientPauseRetainsMeaningAndDoesNotLaunch](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L161) | Buffering puis lecture → Pause seule après stabilisation, sans ouverture. | RG-010 · SC-04 |
-| R4 | [transientPlayWaitsWithoutLaunchingAgain](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L173) | Connexion puis pause → Play seul sans lancement. | RG-041 · SC-04 |
-| R5 | [concurrentIgnoredThenSuccessiveAcceptedAndNativeUpdateOnlyPublishes](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L182) | Play en cours, Pause puis états natifs → une émission avant nouvelle Pause, état publié et timer libéré. | RG-019 · SC-03 SC-10 |
-| R6 | [availabilityAndConfirmationExpiryAllowNewAttempts](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L197) | Play sans session puis Play sans confirmation → erreurs en déclenchant les deux timers, deux envois au total après nouvel essai. Aucun temps réel mesuré. | RG-042 · SC-01 SC-05 SC-06 |
-| R7 | [replacementDoesNotRetargetAndFallbackReturns](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L211) | Pause sur A transitoire remplacé par B → secours, erreur, rien vers B avant nouvelle Pause. | RG-044 · SC-08 |
-| R8 | [stopCancelsAndLateCallbacksCannotReplay](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L224) | Arrêt pendant Play puis listener et timer capturés → ni commande ni résultat. | RG-027 · SC-08 SC-11 SC-21 |
-| R9 | [configurationChecksReadinessAndWaitsForDurableOn](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L238) | Configuration incomplète puis écriture différée → activation seulement après ON durable, Normal sans lancement. | RG-001 · SC-18 SC-19 SC-22 |
-| R10 | [failedWriteKeepsPreviousIntentionAndOffBlocksPendingCommand](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L255) | OFF en sauvegarde puis rejet → libération, zéro lancement, ON conservé et motif d’enregistrement. | RG-023 · SC-18 |
-| R11 | [persistedOffStaysOffAcrossReconnectAndStatesReflectPrerequisites](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L269) | OFF relu, superposition absente puis restaurée et déconnexion → Disabled, Error, Normal, Unavailable, une libération. | RG-022 · SC-18 SC-19 SC-20 SC-21 SC-22 |
-| R12 | [commandFailureRetainsOnAndLaterObservedSuccessRestoresNormal](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L290) | Accès en erreur puis refresh et nouveau Play confirmé → ON et erreur maintenus puis Normal, PLAY seul. | RG-029 · SC-03 SC-05 SC-18 SC-19 |
-| R13 | [eachSkipSendsOnceInPlayAndPauseAndEndsWithoutConfirmation](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L313) | En lecture et pause avec actions → PREVIOUS puis NEXT une fois chacun, sans timer, écoute supplémentaire ou confirmation fictive. | RG-V1-056 · SC-09 |
-| R14 | [eachSkipIgnoresAbsenceAndChecksItsOwnActionFlag](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L330) | Vide puis action opposée seule → aucun saut, lancement, timer ni résultat. | RG-V1-055 · SC-09 |
-| R15 | [skipAmbiguityAndAccessFailureFailWithoutLaunchOrSend](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L346) | Ambiguïté ou accès impossible → motif différencié, ni saut ni lancement. | CL-V1-003 · SC-07 |
-| R16 | [skipWaitsForTransientSessionButTimesOutOrRejectsReplacement](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L360) | Précédent en connexion → 30 s programmées, LOST ou SESSION_TIMEOUT sans envoi et observation libérée. | CA-V1-013 · SC-04 SC-05 SC-08 SC-09 |
-| R17 | [allSixteenConcurrentPairsAreIgnoredDuringAvailability](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L378) | 4 × 4 pendant disponibilité → même échéance, première commande seule, aucun lancement. | RG-V1-049 · SC-10 |
-| R18 | [skipsDoNotInterruptPlayOrPauseConfirmation](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L397) | Sauts pendant confirmation Play ou Pause → même timer de 20 s, seul ordre initial, succès après confirmation. | CA-V1-014 · SC-06 SC-10 |
-| R19 | [skipKeepsExistingAssociationEvenOnSendError](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L415) | Association existante puis échec NEXT → SEND, même listener et token, mise à jour des capacités sans nouvelle commande. | RG-V1-050 · SC-09 |
-| R20 | [offCancelsSkipAndRejectsLateEvents](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L436) | OFF en attente de saut puis événements tardifs → aucun envoi ou lancement, actions de secours absentes. | RG-002 · SC-09 SC-18 |
-| R21 | [commandDuringSkipSendIsNotQueuedAndLaterPlayCanProceed](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L457) | Play réentrant pendant NEXT → NEXT seul, puis nouveau Play possible et 20 s programmées. | RG-019 · SC-10 |
-| R22 | [coldPlayWaitsForFirstUsableSessionAndNeverReplays](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L474) | Play direct à froid, session prête à 29 999 ms, confirmation après le terme initial. Un seul envoi, mise à jour native sans écho. | RG-011 · SC-01 SC-03 SC-11 |
-| R23 | [refusedLaunchEndsImmediatelyWithoutImplicitRetry](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L498) | Lancement refusé pour Play et Pause, LAUNCH immédiat, aucune relance automatique, demande suivante admise. | RG-042 · SC-01 SC-02 SC-05 |
-| R24 | [allCommandsRejectFailedOrAmbiguousDiscoveryBeforeAndDuringSearch](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L515) | Quatre commandes sur accès impossible ou ambiguïté au départ et pendant attente. ACCESS ou AMBIGUOUS sans lancement ni émission. | RG-041 · SC-04 SC-07 |
-| R25 | [unavailableTransportActionWaitsWithoutChangingDirection](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L541) | Action Play ou Pause absente puis disponible juste avant échéance, sens et état conservés. | RG-010 · SC-03 SC-04 |
-| R26 | [searchExpiryReleasesEveryCommandWithoutRetargeting](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L560) | Recherche transitoire, quatre commandes, SESSION_TIMEOUT à 30 s. Retour sans rejeu et Play explicite admis. | RG-042 · SC-04 SC-05 SC-11 |
-| R27 | [lateConfirmationCannotReviveFailureOrAcknowledgeOppositeRequest](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L579) | Deux sens, CONFIRMATION_TIMEOUT à 20 s, état tardif publié sans transformer l’échec ni acquitter la demande opposée. | CL-005 · SC-03 SC-06 SC-11 |
-| R28 | [deadlineAndStateAtSameInstantRespectDispatchOrder](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L606) | Confirmation et expiration au même instant logique, deux ordres de traitement, un seul résultat. | RG-042 · SC-06 |
-| R29 | [allReentrantPairsAreDiscardedEvenWhenSendFails](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L622) | 16 paires pendant send avec et sans exception. Une tentative, pas de file, saut suivant accepté. | RG-V1-049 · SC-09 SC-10 SC-11 |
-| R30 | [everyConcurrentCommandLeavesConfirmationAndPublicationIntact](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L652) | Deux confirmations × quatre concurrentes à 19 999 ms. Aucune anticipation dans les publications, échéance inchangée. | RG-019 · SC-03 SC-06 SC-10 |
-| R31 | [skipsUseLatestIndependentCapabilitiesWithoutWaitingForTrack](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L677) | Deux sauts × quatre masques × deux états stables après buffering. Dernière capacité seule, sans attente de titre. | RG-V1-050 · SC-04 SC-09 |
-| R32 | [replacementDuringConfirmationRequiresFreshDemandAndRejectsOldCallbacks](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L700) | Remplacement pendant confirmation Play/Pause, secours puis nouvelle demande sur B. Échéance et listener périmés sans effet. | RG-044 · SC-08 SC-11 |
-| R33 | [activationRestorationAndOffNeverGenerateOrReplayCommands](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L724) | Restauration ON, OFF en recherche ou confirmation, quatre commandes OFF, réactivation et rappels tardifs sans ordre indu. | RG-045 · SC-08 SC-11 SC-22 |
-| R34 | [serviceKeepsOnAndReportsDistinctTimeoutReasonsUntilSuccess](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L753) | Motifs distincts dans RelayService, ON conservé et indisponibilité jusqu’au succès suivant. | CL-005 · SC-05 SC-06 SC-22 |
-| R35 | [ambiguityMasksSkipsOnStillLinkedSessionWithoutLosingPlayback](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L776) | A toujours actif en ambiguïté, état conservé, sauts masqués et NEXT refusé. Retour au masque courant. | RG-V1-050 · SC-03 SC-07 SC-09 |
-| R36 | [searchAtDeadlineCannotReplayAfterTimeoutWins](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L797) | T-015 à 30 s. Disponibilité en premier → Play unique confirmé. Expiration en premier → SESSION_TIMEOUT sans envoi tardif. Un lancement et aucun timer résiduel dans les deux cas. | RG-011 · SC-02 SC-05 SC-11 |
-| R37 | [disappearingTokenBetweenDiscoveryAndSendNeverReceivesAnOrder](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L815) | Pour les quatre commandes, disparition de A entre découverte et relecture après observation. LOST sans lancement ni envoi, timer et observation libérés. | RG-044 · SC-08 SC-09 |
-| R38 | [disappearanceDuringSendDoesNotRetryOrConfirm](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L829) | Disparition pendant send pour Play et Pause. Un appel sur A, LOST et secours, sans transfert sur B ni rejeu après 30 001 ms. | RG-044 · SC-03 SC-08 SC-11 |
-| R39 | [nativeLossAfterSuccessRestoresFallbackWithoutRelinking](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L844) | Play confirmé par relecture au retour de send. Remplacement natif par B → secours PAUSED, Play disponible et Pause indisponible, écoute détachée, aucun nouvel envoi. | RG-043 · SC-03 SC-08 SC-22 |
-| R40 | [accessLossDuringConfirmationCancelsObservationAndRejectsLateSuccess](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L861) | Perte d’accès pendant confirmation Pause. ACCESS et secours, écoute libérée, aucune relance ni succès après rappel périmé et 20 001 ms. | RG-041 · SC-06 SC-07 SC-08 |
+| R1 | [confirmedAbsenceConvertsPauseAndOnlySendsOnePlay](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L140) | Absence puis connexion et pause → un lancement, 30 s puis 20 s, PLAY seul, états PAUSED puis PLAYING et fin. | RG-011 · SC-02 |
+| R2 | [failedOrAmbiguousReadCannotStartSpotify](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L158) | Lecture impossible ou ambiguë + Pause → ni envoi ni ouverture, erreur sans timer. | RG-041 · SC-04 SC-07 |
+| R3 | [transientPauseRetainsMeaningAndDoesNotLaunch](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L171) | Buffering puis lecture → Pause seule après stabilisation, sans ouverture. | RG-010 · SC-04 |
+| R4 | [transientPlayWaitsWithoutLaunchingAgain](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L183) | Connexion puis pause → Play seul sans lancement. | RG-041 · SC-04 |
+| R5 | [concurrentIgnoredThenSuccessiveAcceptedAndNativeUpdateOnlyPublishes](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L192) | Play en cours, Pause puis états natifs → une émission avant nouvelle Pause, état publié et timer libéré. | RG-019 · SC-03 SC-10 |
+| R6 | [availabilityAndConfirmationExpiryAllowNewAttempts](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L207) | Play sans session puis Play sans confirmation → erreurs en déclenchant les deux timers, deux envois au total après nouvel essai. Aucun temps réel mesuré. | RG-042 · SC-01 SC-05 SC-06 |
+| R7 | [replacementDoesNotRetargetAndFallbackReturns](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L221) | Pause sur A transitoire remplacé par B → secours, erreur, rien vers B avant nouvelle Pause. | RG-044 · SC-08 |
+| R8 | [stopCancelsAndLateCallbacksCannotReplay](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L234) | Arrêt pendant Play puis listener et timer capturés → ni commande ni résultat. | RG-027 · SC-08 SC-11 SC-21 |
+| R9 | [configurationChecksReadinessAndWaitsForDurableOn](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L248) | Configuration incomplète puis écriture différée → activation seulement après ON durable, Normal sans lancement. | RG-001 · SC-18 SC-19 SC-22 |
+| R10 | [failedWriteKeepsPreviousIntentionAndOffBlocksPendingCommand](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L265) | OFF en sauvegarde puis rejet → libération, zéro lancement, ON conservé et motif d’enregistrement. | RG-023 · SC-18 |
+| R11 | [persistedOffStaysOffAcrossReconnectAndStatesReflectPrerequisites](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L279) | OFF relu, superposition absente puis restaurée et déconnexion → Disabled, Error, Normal, Unavailable, une libération. | RG-022 · SC-18 SC-19 SC-20 SC-21 SC-22 |
+| R12 | [commandFailureRetainsOnAndLaterObservedSuccessRestoresNormal](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L300) | Accès en erreur puis refresh et nouveau Play confirmé → ON et erreur maintenus puis Normal, PLAY seul. | RG-029 · SC-03 SC-05 SC-18 SC-19 |
+| R13 | [eachSkipSendsOnceInPlayAndPauseAndEndsWithoutConfirmation](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L323) | En lecture et pause avec actions → PREVIOUS puis NEXT une fois chacun, sans timer, écoute supplémentaire ou confirmation fictive. | RG-V1-056 · SC-09 |
+| R14 | [eachSkipIgnoresAbsenceAndChecksItsOwnActionFlag](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L340) | Vide puis action opposée seule → aucun saut, lancement, timer ni résultat. | RG-V1-055 · SC-09 |
+| R15 | [skipAmbiguityAndAccessFailureFailWithoutLaunchOrSend](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L356) | Ambiguïté ou accès impossible → motif différencié, ni saut ni lancement. | CL-V1-003 · SC-07 |
+| R16 | [skipWaitsForTransientSessionButTimesOutOrRejectsReplacement](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L370) | Précédent en connexion → 30 s programmées, LOST ou SESSION_TIMEOUT sans envoi et observation libérée. | CA-V1-013 · SC-04 SC-05 SC-08 SC-09 |
+| R17 | [allSixteenConcurrentPairsAreIgnoredDuringAvailability](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L388) | 4 × 4 pendant disponibilité → même échéance, première commande seule, aucun lancement. | RG-V1-049 · SC-10 |
+| R18 | [skipsDoNotInterruptPlayOrPauseConfirmation](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L407) | Sauts pendant confirmation Play ou Pause → même timer de 20 s, seul ordre initial, succès après confirmation. | CA-V1-014 · SC-06 SC-10 |
+| R19 | [skipKeepsExistingAssociationEvenOnSendError](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L425) | Association existante puis échec NEXT → SEND, même listener et token, mise à jour des capacités sans nouvelle commande. | RG-V1-050 · SC-09 |
+| R20 | [offCancelsSkipAndRejectsLateEvents](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L446) | OFF en attente de saut puis événements tardifs → aucun envoi ou lancement, actions de secours absentes. | RG-002 · SC-09 SC-18 |
+| R21 | [commandDuringSkipSendIsNotQueuedAndLaterPlayCanProceed](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L467) | Play réentrant pendant NEXT → NEXT seul, puis nouveau Play possible et 20 s programmées. | RG-019 · SC-10 |
+| R22 | [coldPlayWaitsForFirstUsableSessionAndNeverReplays](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L484) | Play direct à froid, session prête à 29 999 ms, confirmation après le terme initial. Un seul envoi, mise à jour native sans écho. | RG-011 · SC-01 SC-03 SC-11 |
+| R23 | [refusedLaunchEndsImmediatelyWithoutImplicitRetry](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L508) | Lancement refusé pour Play et Pause, LAUNCH immédiat, aucune relance automatique, demande suivante admise. | RG-042 · SC-01 SC-02 SC-05 |
+| R24 | [allCommandsRejectFailedOrAmbiguousDiscoveryBeforeAndDuringSearch](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L525) | Quatre commandes sur accès impossible ou ambiguïté au départ et pendant attente. ACCESS ou AMBIGUOUS sans lancement ni émission. | RG-041 · SC-04 SC-07 |
+| R25 | [unavailableTransportActionWaitsWithoutChangingDirection](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L551) | Action Play ou Pause absente puis disponible juste avant échéance, sens et état conservés. | RG-010 · SC-03 SC-04 |
+| R26 | [searchExpiryReleasesEveryCommandWithoutRetargeting](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L570) | Recherche transitoire, quatre commandes, SESSION_TIMEOUT à 30 s. Retour sans rejeu et Play explicite admis. | RG-042 · SC-04 SC-05 SC-11 |
+| R27 | [lateConfirmationCannotReviveFailureOrAcknowledgeOppositeRequest](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L589) | Deux sens, CONFIRMATION_TIMEOUT à 20 s, état tardif publié sans transformer l’échec ni acquitter la demande opposée. | CL-005 · SC-03 SC-06 SC-11 |
+| R28 | [deadlineAndStateAtSameInstantRespectDispatchOrder](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L616) | Confirmation et expiration au même instant logique, deux ordres de traitement, un seul résultat. | RG-042 · SC-06 |
+| R29 | [allReentrantPairsAreDiscardedEvenWhenSendFails](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L632) | 16 paires pendant send avec et sans exception. Une tentative, pas de file, saut suivant accepté. | RG-V1-049 · SC-09 SC-10 SC-11 |
+| R30 | [everyConcurrentCommandLeavesConfirmationAndPublicationIntact](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L662) | Deux confirmations × quatre concurrentes à 19 999 ms. Aucune anticipation dans les publications, échéance inchangée. | RG-019 · SC-03 SC-06 SC-10 |
+| R31 | [skipsUseLatestIndependentCapabilitiesWithoutWaitingForTrack](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L687) | Deux sauts × quatre masques × deux états stables après buffering. Dernière capacité seule, sans attente de titre. | RG-V1-050 · SC-04 SC-09 |
+| R32 | [replacementDuringConfirmationRequiresFreshDemandAndRejectsOldCallbacks](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L710) | Remplacement pendant confirmation Play/Pause, secours puis nouvelle demande sur B. Échéance et listener périmés sans effet. | RG-044 · SC-08 SC-11 |
+| R33 | [activationRestorationAndOffNeverGenerateOrReplayCommands](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L734) | Restauration ON, OFF en recherche ou confirmation, quatre commandes OFF, réactivation et rappels tardifs sans ordre indu. | RG-045 · SC-08 SC-11 SC-22 |
+| R34 | [serviceKeepsOnAndReportsDistinctTimeoutReasonsUntilSuccess](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L763) | Motifs distincts dans RelayService, ON conservé et indisponibilité jusqu’au succès suivant. | CL-005 · SC-05 SC-06 SC-22 |
+| R35 | [ambiguityMasksSkipsOnStillLinkedSessionWithoutLosingPlayback](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L786) | A toujours actif en ambiguïté, état conservé, sauts masqués et NEXT refusé. Retour au masque courant. | RG-V1-050 · SC-03 SC-07 SC-09 |
+| R36 | [searchAtDeadlineCannotReplayAfterTimeoutWins](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L807) | T-015 à 30 s. Disponibilité en premier → Play unique confirmé. Expiration en premier → SESSION_TIMEOUT sans envoi tardif. Un lancement et aucun timer résiduel dans les deux cas. | RG-011 · SC-02 SC-05 SC-11 |
+| R37 | [disappearingTokenBetweenDiscoveryAndSendNeverReceivesAnOrder](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L825) | Pour les quatre commandes, disparition de A entre découverte et relecture après observation. LOST sans lancement ni envoi, timer et observation libérés. | RG-044 · SC-08 SC-09 |
+| R38 | [disappearanceDuringSendDoesNotRetryOrConfirm](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L839) | Disparition pendant send pour Play et Pause. Un appel sur A, LOST et secours, sans transfert sur B ni rejeu après 30 001 ms. | RG-044 · SC-03 SC-08 SC-11 |
+| R39 | [nativeLossAfterSuccessRestoresFallbackWithoutRelinking](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L854) | Play confirmé par relecture au retour de send. Remplacement natif par B → secours PAUSED, Play disponible et Pause indisponible, écoute détachée, aucun nouvel envoi. | RG-043 · SC-03 SC-08 SC-22 |
+| R40 | [accessLossDuringConfirmationCancelsObservationAndRejectsLateSuccess](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L871) | Perte d’accès pendant confirmation Pause. ACCESS et secours, écoute libérée, aucune relance ni succès après rappel périmé et 20 001 ms. | RG-041 · SC-06 SC-07 SC-08 |
+| R41 | [activationOnlyBecomesEffectiveAfterSuccessfulSaveAndSurvivesRecreation](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L888) | Activation retenue puis acceptée ou refusée. Intention durable et nombre de sessions actives vérifiés après recréation du service sur le même double, sans lancement. | RG-005 · SC-18 SC-21 SC-22 |
+| R42 | [pendingOffBlocksDeliveryAndFailedSaveRestoresOnlyPriorIntention](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L914) | OFF en attente, quatre commandes bloquées, reconnexion puis sauvegarde acceptée ou refusée. Ancien rappel sans rejeu et une session au plus après décision. | RG-002 · SC-18 SC-21 SC-22 |
+| R43 | [missingPrerequisitesBlockConfigurationAndRevocationCancelsPendingCommand](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L942) | Paquet, notifications ou superposition manquants séparément. Configuration bloquée, retrait pendant attente, motif et intention, reprise sans doublon puis Pause explicite. Modèle uniquement. | RG-006 · SC-18 SC-19 SC-20 SC-21 SC-23 SC-39 |
+| R44 | [reconnectRejectsOldCallbacksAndDetachedViewStopsReceivingUpdates](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L986) | Déconnexion pendant Play puis double reconnexion. Ancien observateur détaché, indisponibilité puis retour normal, secours sans rejeu. | ETAT-004 · SC-19 SC-21 SC-22 SC-39 |
+| R45 | [delayedInitialLoadBlocksConfigurationAndCommandsUntilRestored](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L1016) | Chargement initial différé, configuration et commandes bloquées, ON restauré sans lancement et une activation. | CFG-001 · SC-18 SC-19 SC-22 |
+| R46 | [failedActivationKeepsIntentionAndRecoversWithoutImplicitPlay](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java#L1037) | Échec d’activation puis deux rafraîchissements. Motif d’erreur, ON maintenu, une seule activation réussie, sans Play implicite. | RG-045 · SC-19 SC-21 SC-22 SC-39 |
 
 ### N1 · MetadataTrackerTest
 
 | Clé | Source ou méthode | Précondition, contrôle et borne de preuve | Renvois |
 |---|---|---|---|
-| M1 | [followsAnExistingSessionAtActivationWithoutAnyCommand](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L19) | Session préexistante à ON → publication différée de FIRST et un abonnement par niveau. | RG-V1-015 · SC-12 |
-| M2 | [normalizesEachMissingFieldWithoutBorrowingFromPreviousTrack](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L32) | Après FIRST, titre seul, artiste seul, les deux manquants → liste exacte avec marqueurs, aucun emprunt. | RG-V1-039 · SC-13 |
-| M3 | [absenceAndAmbiguityLeaveFallbackOrLatestAndAllowRecovery](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L44) | Vide et ambiguïté → pas de nouveau trio, désabonnement puis reprise avec SECOND. | CL-V1-003 · SC-07 SC-12 SC-15 |
-| M4 | [staleCallbackCannotPublishOldDataEvenBeforeTheListEventArrives](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L63) | Ancien callback avant événement de liste → seulement FIRST puis SECOND, abonnements vérifiés. | CL-V1-004 · SC-08 |
-| M5 | [destroyedSessionIsIgnoredEvenIfSystemStillListsItsToken](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L81) | Destruction avec token encore listé → désabonnement, pas de réutilisation, nouvelle session admise. | RG-V1-029 · SC-08 SC-12 SC-14 |
-| M6 | [identicalPairsAndNullDataDoNotRepublish](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L95) | Même paire puis donnée nulle → une seule publication. | RG-V1-016 · SC-12 SC-13 |
-| M7 | [offDetachesAndOnRepublishesLatestToTheNewFallbackSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L107) | OFF puis ON → désabonnements et republication du dernier trio. | UC-V1-006 · SC-17 SC-21 |
-| M8 | [rapidOffBeforeDeferredStartNeverSubscribes](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L127) | OFF avant démarrage différé → aucun abonnement ni publication. | UC-V1-006 · SC-21 |
-| M9 | [accessAndMetadataReadErrorsRetainLatestAndRecoverOnEvents](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L136) | Erreurs d’accès et de lecture → dernier trio gardé puis reprise, deux diagnostics. | CL-V1-003 · SC-12 SC-16 |
-| M10 | [publicationAndCleanupFailuresDoNotInterruptCommandsOrExposePayload](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L154) | Publication et nettoyage échouent → PLAY, NEXT, PAUSE dans cet ordre sur port séparé, quatre diagnostics sans payload-secret. | CL-V1-007 · SC-12 SC-16 SC-22 SC-27 |
-| M11 | [positiveDurationIsPublishedInMillisecondsWithoutConversion](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L182) | Durée positive → 245678 ms publiées. | RG-V1-014 · SC-13 |
-| M12 | [missingZeroAndNegativeDurationsAreAbsentAndEquivalent](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L189) | Absente, nulle ou négative → même trio sans durée publié une fois. | RG-V1-038 · SC-13 |
-| M13 | [changedTrackCarriesItsOwnDurationInTheSamePublication](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L199) | Morceau suivant → seconde publication avec sa durée propre. | RG-V1-028 · SC-13 |
-| M14 | [changedTrackWithoutDurationCannotInheritPreviousDuration](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L210) | Morceau suivant sans durée → pas de durée héritée. | RG-V1-039 · SC-13 |
-| M15 | [durationAloneTriggersPublicationButIdenticalTripletDoesNot](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L220) | Durée seule varie puis disparaît → liste exacte sans doublon. | RG-V1-016 · SC-12 SC-13 |
-| M16 | [durationUpdatesNeitherConfirmPlayNorReleaseTheConcurrencyGuard](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L233) | Durée pendant Play → aucune confirmation, garde maintenue puis NEXT après confirmation. | RG-V1-054 · SC-10 SC-12 SC-16 |
-| M17 | [cacheRestoresIntoARecreatedTrackerWithoutAnActiveSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L253) | Recréation sans session → restauration différée, une seule écriture. | RG-V1-030 · SC-14 SC-17 |
-| M18 | [lateRestoreCannotReplaceNewSpotifyDataOrAffectItsPersistence](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L270) | Lecture tardive après nouveau trio → SECOND seul publié et durable. | RG-V1-026 · SC-14 SC-16 |
-| M19 | [lateRestoreFromAStoppedWatchCannotPublishIntoNewSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L284) | Ancienne restauration après arrêt → aucune publication parasite dans la nouvelle session. | RG-V1-031 · SC-16 SC-17 |
-| M20 | [offOnAndSessionLossKeepPersistedTrioAndIgnoreLateEvent](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L298) | OFF/ON et perte → FIRST republié, une écriture malgré événement tardif. | RG-V1-031 · SC-14 SC-17 |
-| M21 | [orderedWritesIncludeDurationOnlyAndItsRemovalAndDeduplicatePersistedValue](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L320) | Files différées → historique FIRST, durée, FIRST sans doublon durable. | RG-V1-027 · SC-14 |
-| M22 | [unreadableCacheKeepsFallbackAndWriteFailureCanBeRetried](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L336) | Lecture et première écriture en erreur → aucune restauration invalide, nouvelle écriture possible et diagnostics. | CL-V1-007 · SC-15 SC-16 |
-| M23 | [failedWriteDoesNotChangeTheLastActuallyPersistedValue](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L361) | Échec de remplacement → ancienne valeur durable conservée, déduplication sur valeur réellement écrite. | CL-V1-007 · SC-16 |
-| M24 | [metadataAccessFailureCannotOverwriteTheCache](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L380) | Accès en échec → aucun écrasement du cache. | CL-V1-003 · SC-14 SC-16 |
-| M25 | [cacheRestoreAndPersistenceFailureDoNotAlterCommandConcurrency](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L397) | Restauration et panne de stockage pendant Play → état et garde conservés, PREVIOUS après confirmation seulement. | RG-V1-033 · SC-10 SC-15 SC-16 SC-22 |
+| M1 | [followsAnExistingSessionAtActivationWithoutAnyCommand](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L25) | Session préexistante à ON → publication différée de FIRST et un abonnement par niveau. | RG-V1-015 · SC-12 |
+| M2 | [normalizesEachMissingFieldWithoutBorrowingFromPreviousTrack](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L38) | Après FIRST, titre seul, artiste seul, les deux manquants → liste exacte avec marqueurs, aucun emprunt. | RG-V1-039 · SC-13 |
+| M3 | [absenceAndAmbiguityLeaveFallbackOrLatestAndAllowRecovery](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L50) | Vide et ambiguïté → pas de nouveau trio, désabonnement puis reprise avec SECOND. | CL-V1-003 · SC-07 SC-12 SC-15 |
+| M4 | [staleCallbackCannotPublishOldDataEvenBeforeTheListEventArrives](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L69) | Ancien callback avant événement de liste → seulement FIRST puis SECOND, abonnements vérifiés. | CL-V1-004 · SC-08 |
+| M5 | [destroyedSessionIsIgnoredEvenIfSystemStillListsItsToken](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L87) | Destruction avec token encore listé → désabonnement, pas de réutilisation, nouvelle session admise. | RG-V1-029 · SC-08 SC-12 SC-14 |
+| M6 | [identicalPairsAndNullDataDoNotRepublish](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L101) | Même paire puis donnée nulle → une seule publication. | RG-V1-016 · SC-12 SC-13 |
+| M7 | [offDetachesAndOnRepublishesLatestToTheNewFallbackSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L113) | OFF puis ON → désabonnements et republication du dernier trio. | UC-V1-006 · SC-17 SC-21 |
+| M8 | [rapidOffBeforeDeferredStartNeverSubscribes](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L133) | OFF avant démarrage différé → aucun abonnement ni publication. | UC-V1-006 · SC-21 |
+| M9 | [accessAndMetadataReadErrorsRetainLatestAndRecoverOnEvents](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L142) | Erreurs d’accès et de lecture → dernier trio gardé puis reprise, deux diagnostics. | CL-V1-003 · SC-12 SC-16 |
+| M10 | [publicationAndCleanupFailuresDoNotInterruptCommandsOrExposePayload](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L160) | Publication et nettoyage échouent → PLAY, NEXT, PAUSE dans cet ordre sur port séparé, quatre diagnostics sans payload-secret. | CL-V1-007 · SC-12 SC-16 SC-22 SC-27 |
+| M11 | [positiveDurationIsPublishedInMillisecondsWithoutConversion](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L188) | Durée positive → 245678 ms publiées. | RG-V1-014 · SC-13 |
+| M12 | [missingZeroAndNegativeDurationsAreAbsentAndEquivalent](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L195) | Absente, nulle ou négative → même trio sans durée publié une fois. | RG-V1-038 · SC-13 |
+| M13 | [changedTrackCarriesItsOwnDurationInTheSamePublication](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L205) | Morceau suivant → seconde publication avec sa durée propre. | RG-V1-028 · SC-13 |
+| M14 | [changedTrackWithoutDurationCannotInheritPreviousDuration](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L216) | Morceau suivant sans durée → pas de durée héritée. | RG-V1-039 · SC-13 |
+| M15 | [durationAloneTriggersPublicationButIdenticalTripletDoesNot](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L226) | Durée seule varie puis disparaît → liste exacte sans doublon. | RG-V1-016 · SC-12 SC-13 |
+| M16 | [durationUpdatesNeitherConfirmPlayNorReleaseTheConcurrencyGuard](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L239) | Durée pendant Play → aucune confirmation, garde maintenue puis NEXT après confirmation. | RG-V1-054 · SC-10 SC-12 SC-16 |
+| M17 | [cacheRestoresIntoARecreatedTrackerWithoutAnActiveSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L259) | Recréation sans session → restauration différée, une seule écriture. | RG-V1-030 · SC-14 SC-17 |
+| M18 | [lateRestoreCannotReplaceNewSpotifyDataOrAffectItsPersistence](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L276) | Lecture tardive après nouveau trio → SECOND seul publié et durable. | RG-V1-026 · SC-14 SC-16 |
+| M19 | [lateRestoreFromAStoppedWatchCannotPublishIntoNewSession](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L290) | Ancienne restauration après arrêt → aucune publication parasite dans la nouvelle session. | RG-V1-031 · SC-16 SC-17 |
+| M20 | [offOnAndSessionLossKeepPersistedTrioAndIgnoreLateEvent](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L304) | OFF/ON et perte → FIRST republié, une écriture malgré événement tardif. | RG-V1-031 · SC-14 SC-17 |
+| M21 | [orderedWritesIncludeDurationOnlyAndItsRemovalAndDeduplicatePersistedValue](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L326) | Files différées → historique FIRST, durée, FIRST sans doublon durable. | RG-V1-027 · SC-14 |
+| M22 | [unreadableCacheKeepsFallbackAndWriteFailureCanBeRetried](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L342) | Lecture et première écriture en erreur → aucune restauration invalide, nouvelle écriture possible et diagnostics. | CL-V1-007 · SC-15 SC-16 |
+| M23 | [failedWriteDoesNotChangeTheLastActuallyPersistedValue](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L367) | Échec de remplacement → ancienne valeur durable conservée, déduplication sur valeur réellement écrite. | CL-V1-007 · SC-16 |
+| M24 | [metadataAccessFailureCannotOverwriteTheCache](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L386) | Accès en échec → aucun écrasement du cache. | CL-V1-003 · SC-14 SC-16 |
+| M25 | [cacheRestoreAndPersistenceFailureDoNotAlterCommandConcurrency](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L403) | Restauration et panne de stockage pendant Play → état et garde conservés, PREVIOUS après confirmation seulement. | RG-V1-033 · SC-10 SC-15 SC-16 SC-22 |
+| M26 | [eachSnapshotIsPublishedAndRestoredWithoutBorrowingFields](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L573) | 36 combinaisons de textes et durées après un trio connu. Doublon, objet nul et perte de session, deux publications et deux écritures, relecture après recréation sans réécriture. | RG-V1-028 · SC-13 SC-14 SC-17 |
+| M27 | [delayedRestoreAndFailedWriteCannotConfirmOrReleasePlayOrPause](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L610) | Play et Pause séparément. Restauration tardive, échec puis reprise d’écriture, quatre concurrentes ignorées. État inchangé, délai de confirmation maintenu, NEXT seulement après confirmation explicite. | RG-V1-054 · SC-03 SC-06 SC-10 SC-12 SC-16 |
+| M28 | [metadataCannotPreventConfirmationTimeout](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L657) | Pendant Pause, changement de trio puis destruction de session de métadonnées. Même rappel de délai, aucune confirmation, CONFIRMATION_TIMEOUT au déclenchement manuel. | RG-V1-024 · SC-06 SC-12 |
+| M29 | [staleWatchCannotOverwriteNewTrioWhileDiskIsBehind](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L681) | OFF/ON entre lecture et écritures différées. Ancienne liste, changement et destruction tardifs sans publication ni écriture obsolète. Ordre A puis B. | RG-V1-031 · SC-12 SC-14 SC-16 SC-17 |
+| M30 | [failedPublicationRetriesWithoutRewritingDurableTrio](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L708) | Échec de publication puis reprise au signal suivant, une seule écriture durable et diagnostic sans la chaîne témoin de l’exception. | CL-V1-007 · SC-14 SC-16 SC-27 |
+| M31 | [rejectedDiskWorkLeavesDurableValueAndAllowsRetry](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L727) | Exécuteur refusant lecture et écriture puis disponible. Valeur antérieure intacte, reprise du même cache, une écriture et deux diagnostics sans la chaîne témoin. | CL-V1-007 · SC-14 SC-16 SC-27 |
+| M32 | [failedSubscriptionStillAllowsCacheAndCleanReactivation](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L753) | Abonnement refusé, restauration depuis le cache puis OFF/ON et suivi réussi, diagnostic sans le contenu de l’exception. | CL-V1-003 · SC-12 SC-16 SC-17 SC-27 |
+| M33 | [corruptFileFallsBackThenUnknownTrioSurvivesRecreation](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L773) | Fichier tronqué et objet nul sans publication du suivi. Trio entièrement inconnu ensuite relu du fichier temporaire par un nouveau suivi. Libellé de secours Android hors preuve. | CA-V1-009 · SC-13 SC-15 SC-17 |
+| M34 | [storageFailureAcrossOffOnDoesNotLeakOrReplaceDurableData](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java#L797) | Écriture refusée puis OFF/ON. Dernier trio en mémoire, valeur durable précédente intacte, réessai sans republier. Diagnostic sans titre, artiste, durée ou charge témoin. | ENF-V1-003 · SC-14 SC-16 SC-17 SC-27 |
 
 ### N1 · MetadataCacheFileTest
 
@@ -631,6 +658,8 @@ Chaque ligne d’une même série hérite de l’environnement, de la dernière 
 | F2 | [allTextCombinationsRoundTripWithAndWithoutDuration](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java#L32) | 2 × 2 textes × 2 durées → égalité des huit trios relus et marqueurs exacts, inconnu distinct de null. | CA-V1-006 · SC-13 SC-14 SC-41 |
 | F3 | [corruptedOrTruncatedDataIsIgnoredAndCanBeReplaced](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java#L52) | Troncature puis corruption intégrale → lecture nulle puis remplacement possible. | CL-V1-002 · SC-15 SC-41 |
 | F4 | [uncommittedStagingFileIsIgnoredAndWriteFailurePreservesPreviousRecord](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java#L67) | Staging seul ignoré, écriture trop longue → IOException, précédent toujours lisible. | CL-V1-007 · SC-15 SC-16 SC-41 |
+| F5 | [unknownFormatAndTrailingBytesInvalidateTheWholeRecord](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java#L83) | En-tête modifié ou octet surnuméraire, rejet du fichier entier puis remplacement lisible. | CL-V1-002 · SC-15 SC-41 |
+| F6 | [negativeStoredDurationIsRejectedEvenWithMatchingChecksum](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java#L99) | Durée négative encodée avec CRC recalculé. Enregistrement MDT1 refusé malgré une somme cohérente. | CL-V1-002 · SC-15 SC-41 |
 
 ### N2 · Robolectric053Test
 

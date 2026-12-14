@@ -31,6 +31,9 @@ final class RelayTest {
         long now;
         long deadline;
         boolean launchAccepted = true;
+        boolean activationFails;
+        boolean deferLoad;
+        Consumer<Boolean> pendingLoad;
         PlaybackState stillActiveA;
         final List<Phase> publications = new ArrayList<>();
         int launches;
@@ -103,7 +106,11 @@ final class RelayTest {
             return () -> { if (timer == task) timer = null; };
         }
 
-        @Override public void activate() { activations++; publish(PlaybackState.FALLBACK); }
+        @Override public void activate() {
+            if (activationFails) throw new IllegalStateException("activation refused");
+            activations++;
+            publish(PlaybackState.FALLBACK);
+        }
         @Override public void publish(PlaybackState state) {
             published = state;
             publications.add(state.phase);
@@ -123,7 +130,10 @@ final class RelayTest {
         @Override public boolean spotifyInstalled() { return installed; }
         @Override public boolean notificationsGranted() { return notifications; }
         @Override public boolean overlayGranted() { return overlay; }
-        @Override public void load(Consumer<Boolean> loaded) { loaded.accept(persisted); }
+        @Override public void load(Consumer<Boolean> loaded) {
+            if (deferLoad) pendingLoad = loaded;
+            else loaded.accept(persisted);
+        }
         @Override public void write(boolean value, Consumer<Boolean> saved) { requested = value; save = saved; }
     }
 
@@ -873,5 +883,174 @@ final class RelayTest {
         assertEquals(Collections.singletonList("a:PAUSE"), f.commands);
         assertEquals(0, f.launches);
         assertNull(f.listener);
+    }
+
+    @Test void activationOnlyBecomesEffectiveAfterSuccessfulSaveAndSurvivesRecreation() {
+        for (boolean success : new boolean[] { false, true }) {
+            Fixture f = new Fixture();
+            f.persisted = false;
+            RelayService service = f.service();
+            service.connectionChanged(true);
+            service.setEnabled(true);
+            assertTrue(f.view.saving);
+            assertEquals(Boolean.FALSE, f.view.intention);
+            service.command(MediaCommand.PLAY);
+            assertEquals(0, f.activations);
+            f.save(success);
+            assertEquals(Boolean.valueOf(success), f.persisted);
+            assertEquals(success ? 1 : 0, f.activations);
+            if (!success) assertTrue(f.view.reason.contains("enregistrer"));
+            service.connectionChanged(false);
+            RelayService recreated = f.service();
+            recreated.connectionChanged(true);
+            assertEquals(Boolean.valueOf(success), f.view.intention);
+            assertEquals(success ? RelayState.Status.NORMAL : RelayState.Status.DISABLED, f.view.status);
+            assertEquals(success ? 1 : 0, f.activations - f.releases);
+            assertEquals(0, f.launches);
+            assertTrue(f.commands.isEmpty());
+        }
+    }
+
+    @Test void pendingOffBlocksDeliveryAndFailedSaveRestoresOnlyPriorIntention() {
+        for (boolean success : new boolean[] { false, true }) {
+            Fixture f = new Fixture();
+            f.persisted = true;
+            RelayService service = f.service();
+            service.connectionChanged(true);
+            f.session("a", Phase.PAUSED);
+            service.command(MediaCommand.PLAY);
+            Runnable stale = f.listener;
+            service.setEnabled(false);
+            assertTrue(f.view.saving);
+            assertNull(f.timer);
+            assertNull(f.listener);
+            for (MediaCommand command : MediaCommand.values()) service.command(command);
+            service.connectionChanged(false);
+            service.connectionChanged(true);
+            assertEquals(0, f.activations - f.releases);
+            f.save(success);
+            stale.run();
+            assertEquals(Boolean.valueOf(!success), f.persisted);
+            assertEquals(f.persisted, f.view.intention);
+            assertEquals(success ? RelayState.Status.DISABLED : RelayState.Status.ERROR, f.view.status);
+            assertEquals(success ? 0 : 1, f.activations - f.releases);
+            assertEquals(Collections.singletonList("a:PLAY"), f.commands);
+            assertEquals(0, f.launches);
+        }
+    }
+
+    @Test void missingPrerequisitesBlockConfigurationAndRevocationCancelsPendingCommand() {
+        for (String missing : new String[] { "Spotify", "notifications", "superposition" }) {
+            Fixture f = new Fixture();
+            f.installed = !missing.equals("Spotify");
+            f.notifications = !missing.equals("notifications");
+            f.overlay = !missing.equals("superposition");
+            RelayService service = f.service();
+            service.connectionChanged(true);
+            service.configure();
+            assertFalse(f.view.ready());
+            assertNull(f.requested);
+            assertNull(f.view.intention);
+            f.installed = f.notifications = f.overlay = true;
+            service.configure();
+            f.save(true);
+            f.session("a", Phase.CONNECTING);
+            service.command(MediaCommand.PAUSE);
+            Runnable stale = f.listener;
+            f.installed = !missing.equals("Spotify");
+            f.notifications = !missing.equals("notifications");
+            f.overlay = !missing.equals("superposition");
+            service.refresh();
+            assertEquals(RelayState.Status.ERROR, f.view.status);
+            assertTrue(f.view.reason.contains(missing));
+            assertEquals(Boolean.TRUE, f.view.intention);
+            assertEquals(1, f.releases);
+            assertNull(f.timer);
+            assertNull(f.listener);
+            f.session("a", Phase.PLAYING);
+            service.command(MediaCommand.PAUSE);
+            f.installed = f.notifications = f.overlay = true;
+            service.refresh();
+            service.refresh();
+            stale.run();
+            assertEquals(RelayState.Status.NORMAL, f.view.status);
+            assertFalse(f.view.reason.contains(missing));
+            assertEquals(2, f.activations);
+            assertTrue(f.commands.isEmpty());
+            assertEquals(0, f.launches);
+            service.command(MediaCommand.PAUSE);
+            assertEquals(Collections.singletonList("a:PAUSE"), f.commands);
+        }
+    }
+
+    @Test void reconnectRejectsOldCallbacksAndDetachedViewStopsReceivingUpdates() {
+        Fixture f = new Fixture();
+        f.persisted = true;
+        RelayService service = f.service();
+        List<RelayState> oldView = new ArrayList<>();
+        Consumer<RelayState> observer = oldView::add;
+        service.observe(observer);
+        service.connectionChanged(true);
+        assertEquals(RelayState.Status.NORMAL, oldView.get(oldView.size() - 1).status);
+        f.session("a", Phase.PAUSED);
+        service.command(MediaCommand.PLAY);
+        Runnable stale = f.listener;
+        service.unobserve(observer);
+        int detached = oldView.size();
+        service.connectionChanged(false);
+        assertEquals(RelayState.Status.UNAVAILABLE, f.view.status);
+        assertEquals(Boolean.TRUE, f.view.intention);
+        assertNull(f.timer);
+        service.connectionChanged(true);
+        service.connectionChanged(true);
+        f.session("b", Phase.PLAYING);
+        stale.run();
+        assertEquals(detached, oldView.size());
+        assertEquals(2, f.activations);
+        assertEquals(1, f.releases);
+        assertEquals(RelayState.Status.NORMAL, f.view.status);
+        assertEquals(PlaybackState.FALLBACK, f.published);
+        assertEquals(Collections.singletonList("a:PLAY"), f.commands);
+    }
+
+    @Test void delayedInitialLoadBlocksConfigurationAndCommandsUntilRestored() {
+        Fixture f = new Fixture();
+        f.persisted = true;
+        f.deferLoad = true;
+        RelayService service = f.service();
+        service.connectionChanged(true);
+        service.configure();
+        service.setEnabled(false);
+        service.command(MediaCommand.PLAY);
+        assertTrue(f.view.saving);
+        assertNull(f.requested);
+        assertEquals(0, f.activations);
+        f.deferLoad = false;
+        f.pendingLoad.accept(f.persisted);
+        assertEquals(Boolean.TRUE, f.view.intention);
+        assertEquals(RelayState.Status.NORMAL, f.view.status);
+        assertEquals(1, f.activations);
+        assertEquals(0, f.launches);
+        assertTrue(f.commands.isEmpty());
+    }
+
+    @Test void failedActivationKeepsIntentionAndRecoversWithoutImplicitPlay() {
+        Fixture f = new Fixture();
+        f.persisted = true;
+        f.activationFails = true;
+        RelayService service = f.service();
+        service.connectionChanged(true);
+        service.command(MediaCommand.PLAY);
+        assertEquals(Boolean.TRUE, f.view.intention);
+        assertEquals(RelayState.Status.ERROR, f.view.status);
+        assertTrue(f.view.reason.contains("session de secours"));
+        assertEquals(0, f.activations);
+        f.activationFails = false;
+        service.refresh();
+        service.refresh();
+        assertEquals(RelayState.Status.NORMAL, f.view.status);
+        assertEquals(1, f.activations);
+        assertEquals(0, f.launches);
+        assertTrue(f.commands.isEmpty());
     }
 }

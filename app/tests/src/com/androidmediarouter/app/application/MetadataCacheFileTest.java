@@ -79,4 +79,35 @@ final class MetadataCacheFileTest {
         assertEquals(old, cache.read());
         assertFalse(Files.exists(staging));
     }
+
+    @Test void unknownFormatAndTrailingBytesInvalidateTheWholeRecord() throws IOException {
+        Path path = directory.resolve("track.bin");
+        MetadataCacheFile cache = new MetadataCacheFile(() -> path);
+        TrackMetadata track = new TrackMetadata("A", "B", 1);
+        cache.write(track);
+        byte[] valid = Files.readAllBytes(path);
+        byte[] otherFormat = valid.clone();
+        otherFormat[0] ^= 1;
+        Files.write(path, otherFormat);
+        assertNull(cache.read());
+        Files.write(path, Arrays.copyOf(valid, valid.length + 1));
+        assertNull(cache.read());
+        cache.write(track);
+        assertEquals(track, new MetadataCacheFile(() -> path).read());
+    }
+
+    @Test void negativeStoredDurationIsRejectedEvenWithMatchingChecksum() throws IOException {
+        Path path = directory.resolve("track.bin");
+        MetadataCacheFile cache = new MetadataCacheFile(() -> path);
+        cache.write(new TrackMetadata("A", "B", 1));
+        byte[] bytes = Files.readAllBytes(path);
+        // MDT1 ends with two longs: duration and CRC32 of all preceding data.
+        java.nio.ByteBuffer record = java.nio.ByteBuffer.wrap(bytes);
+        record.putLong(bytes.length - 16, -1L);
+        java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+        crc.update(bytes, 0, bytes.length - 8);
+        record.putLong(bytes.length - 8, crc.getValue());
+        Files.write(path, bytes);
+        assertNull(cache.read());
+    }
 }

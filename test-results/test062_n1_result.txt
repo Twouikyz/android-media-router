@@ -1,0 +1,155 @@
+Media Routeur V1.5 — T-062 · lot 2 · jalon N1 · 14 décembre 2026
+Base main aa5f236c2222e187b3525559f6fcc7e632b1caa7, arbre initial propre.
+Produit V1.0 code 6, arbre app/src b39d394e22fbb969505b947131904bcd19b59305 inchangé.
+Windows, JDK 21.0.2, Maven, Surefire 3.5.2, JUnit Jupiter et JaCoCo 0.8.13.
+Répertoire de départ : racine Git. Avertissements javac sur la cible Java 8.
+
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$mvn = 'L:\IntelliJ IDEA 2026.3.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd'
+$repo = "-Dmaven.repo.local=$((Get-Location).Path)\app\build\maven-repository"
+& $mvn -B -ntp -f app/tests/pom.xml $repo clean org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report
+
+Avant modification — sélection console et compteurs globaux du XML
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.598 s
+[INFO] Finished at: 2026-12-14T20:45:49+01:00
+<counter type="INSTRUCTION" missed="127" covered="2200"/><counter type="BRANCH" missed="40" covered="261"/><counter type="LINE" missed="27" covered="473"/><counter type="COMPLEXITY" missed="42" covered="192"/><counter type="METHOD" missed="2" covered="79"/><counter type="CLASS" missed="0" covered="17"/></report>
+
+Après 14 ajouts — 83 tests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.244 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 83, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.548 s
+[INFO] Finished at: 2026-12-14T20:47:47+01:00
+<counter type="INSTRUCTION" missed="86" covered="2241"/><counter type="BRANCH" missed="23" covered="278"/><counter type="LINE" missed="16" covered="484"/><counter type="COMPLEXITY" missed="24" covered="210"/><counter type="METHOD" missed="1" covered="80"/><counter type="CLASS" missed="0" covered="17"/></report>
+
+Après 17 ajouts — état livré
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.446 s
+[INFO] Finished at: 2026-12-14T20:48:38+01:00
+<counter type="INSTRUCTION" missed="68" covered="2259"/><counter type="BRANCH" missed="19" covered="282"/><counter type="LINE" missed="12" covered="488"/><counter type="COMPLEXITY" missed="20" covered="214"/><counter type="METHOD" missed="1" covered="80"/><counter type="CLASS" missed="0" covered="17"/></report>
+
+Seconde exécution de l’état livré — ordre des méthodes aléatoire reproductible
+& $mvn -B -ntp -f app/tests/pom.xml $repo '-Djunit.jupiter.testmethod.order.default=org.junit.jupiter.api.MethodOrderer$Random' '-Djunit.jupiter.execution.order.random.seed=602' clean org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle 'v0-unit-tests' with 17 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.378 s
+[INFO] Finished at: 2026-12-14T20:48:47+01:00
+<counter type="INSTRUCTION" missed="68" covered="2259"/><counter type="BRANCH" missed="19" covered="282"/><counter type="LINE" missed="12" covered="488"/><counter type="COMPLEXITY" missed="20" covered="214"/><counter type="METHOD" missed="1" covered="80"/><counter type="CLASS" missed="0" covered="17"/></report>
+
+Périmètre constant du pom Maven : application, model et infra/MetadataCacheFile.
+Exclus : autres adaptateurs, assemblage et UI Android, tests. Aucun cumul N2.
+Les boucles de données ne sont pas décomptées comme méthodes supplémentaires.
+Limites : ports distincts du suivi et des commandes, doubles de stockage et fichiers temporaires JVM.
+Aucune preuve de livraison Android, de rendu, d’ordonnancement interprocessus ou de migration réelle.
+Les clés M26–M34, F5–F6 et R41–R46 sont détaillées dans la matrice §4.
+
+Blobs Git des tests N1
+502f7a6fafc80e4883c56d72ba72a51e9d7519f2 app/tests/src/com/androidmediarouter/app/application/RelayTest.java
+6cf0b2a4f7a76e90b528628d92b2eb8dee6ff457 app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java
+b069b41b09f16b0cd8a4c9f7dd6dacc050165088 app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java
+
+Extrait XML Surefire, passage avec graine 602 par classe (méthode et secondes)
+MetadataCacheFileTest.unknownFormatAndTrailingBytesInvalidateTheWholeRecord 0.1
+MetadataCacheFileTest.corruptedOrTruncatedDataIsIgnoredAndCanBeReplaced 0.014
+MetadataCacheFileTest.firstWriteAndReplacementRestoreExactlyOneTrioAcrossInstances 0.012
+MetadataCacheFileTest.negativeStoredDurationIsRejectedEvenWithMatchingChecksum 0.009
+MetadataCacheFileTest.uncommittedStagingFileIsIgnoredAndWriteFailurePreservesPreviousRecord 0.017
+MetadataCacheFileTest.allTextCombinationsRoundTripWithAndWithoutDuration 0.033
+MetadataTrackerTest.failedPublicationRetriesWithoutRewritingDurableTrio 0.011
+MetadataTrackerTest.orderedWritesIncludeDurationOnlyAndItsRemovalAndDeduplicatePersistedValue 0.002
+MetadataTrackerTest.cacheRestoreAndPersistenceFailureDoNotAlterCommandConcurrency 0.01
+MetadataTrackerTest.absenceAndAmbiguityLeaveFallbackOrLatestAndAllowRecovery 0.001
+MetadataTrackerTest.positiveDurationIsPublishedInMillisecondsWithoutConversion 0.001
+MetadataTrackerTest.failedWriteDoesNotChangeTheLastActuallyPersistedValue 0.001
+MetadataTrackerTest.identicalPairsAndNullDataDoNotRepublish 0.001
+MetadataTrackerTest.cacheRestoresIntoARecreatedTrackerWithoutAnActiveSession 0.001
+MetadataTrackerTest.rapidOffBeforeDeferredStartNeverSubscribes 0.002
+MetadataTrackerTest.staleWatchCannotOverwriteNewTrioWhileDiskIsBehind 0.001
+MetadataTrackerTest.staleCallbackCannotPublishOldDataEvenBeforeTheListEventArrives 0.0
+MetadataTrackerTest.changedTrackCarriesItsOwnDurationInTheSamePublication 0.001
+MetadataTrackerTest.rejectedDiskWorkLeavesDurableValueAndAllowsRetry 0.002
+MetadataTrackerTest.metadataCannotPreventConfirmationTimeout 0.002
+MetadataTrackerTest.offDetachesAndOnRepublishesLatestToTheNewFallbackSession 0.001
+MetadataTrackerTest.lateRestoreCannotReplaceNewSpotifyDataOrAffectItsPersistence 0.001
+MetadataTrackerTest.unreadableCacheKeepsFallbackAndWriteFailureCanBeRetried 0.001
+MetadataTrackerTest.destroyedSessionIsIgnoredEvenIfSystemStillListsItsToken 0.0
+MetadataTrackerTest.failedSubscriptionStillAllowsCacheAndCleanReactivation 0.001
+MetadataTrackerTest.delayedRestoreAndFailedWriteCannotConfirmOrReleasePlayOrPause 0.001
+MetadataTrackerTest.normalizesEachMissingFieldWithoutBorrowingFromPreviousTrack 0.0
+MetadataTrackerTest.followsAnExistingSessionAtActivationWithoutAnyCommand 0.0
+MetadataTrackerTest.lateRestoreFromAStoppedWatchCannotPublishIntoNewSession 0.0
+MetadataTrackerTest.corruptFileFallsBackThenUnknownTrioSurvivesRecreation 0.012
+MetadataTrackerTest.eachSnapshotIsPublishedAndRestoredWithoutBorrowingFields 0.002
+MetadataTrackerTest.durationUpdatesNeitherConfirmPlayNorReleaseTheConcurrencyGuard 0.003
+MetadataTrackerTest.metadataAccessFailureCannotOverwriteTheCache 0.001
+MetadataTrackerTest.durationAloneTriggersPublicationButIdenticalTripletDoesNot 0.001
+MetadataTrackerTest.changedTrackWithoutDurationCannotInheritPreviousDuration 0.001
+MetadataTrackerTest.publicationAndCleanupFailuresDoNotInterruptCommandsOrExposePayload 0.002
+MetadataTrackerTest.storageFailureAcrossOffOnDoesNotLeakOrReplaceDurableData 0.001
+MetadataTrackerTest.missingZeroAndNegativeDurationsAreAbsentAndEquivalent 0.001
+MetadataTrackerTest.accessAndMetadataReadErrorsRetainLatestAndRecoverOnEvents 0.001
+MetadataTrackerTest.offOnAndSessionLossKeepPersistedTrioAndIgnoreLateEvent 0.0
+RelayTest.eachSkipSendsOnceInPlayAndPauseAndEndsWithoutConfirmation 0.002
+RelayTest.commandFailureRetainsOnAndLaterObservedSuccessRestoresNormal 0.007
+RelayTest.searchAtDeadlineCannotReplayAfterTimeoutWins 0.002
+RelayTest.activationRestorationAndOffNeverGenerateOrReplayCommands 0.003
+RelayTest.skipKeepsExistingAssociationEvenOnSendError 0.002
+RelayTest.deadlineAndStateAtSameInstantRespectDispatchOrder 0.001
+RelayTest.activationOnlyBecomesEffectiveAfterSuccessfulSaveAndSurvivesRecreation 0.001
+RelayTest.replacementDuringConfirmationRequiresFreshDemandAndRejectsOldCallbacks 0.001
+RelayTest.searchExpiryReleasesEveryCommandWithoutRetargeting 0.0
+RelayTest.ambiguityMasksSkipsOnStillLinkedSessionWithoutLosingPlayback 0.0
+RelayTest.unavailableTransportActionWaitsWithoutChangingDirection 0.001
+RelayTest.failedActivationKeepsIntentionAndRecoversWithoutImplicitPlay 0.001
+RelayTest.refusedLaunchEndsImmediatelyWithoutImplicitRetry 0.001
+RelayTest.transientPlayWaitsWithoutLaunchingAgain 0.0
+RelayTest.skipAmbiguityAndAccessFailureFailWithoutLaunchOrSend 0.0
+RelayTest.eachSkipIgnoresAbsenceAndChecksItsOwnActionFlag 0.001
+RelayTest.configurationChecksReadinessAndWaitsForDurableOn 0.0
+RelayTest.allSixteenConcurrentPairsAreIgnoredDuringAvailability 0.001
+RelayTest.missingPrerequisitesBlockConfigurationAndRevocationCancelsPendingCommand 0.0
+RelayTest.skipsDoNotInterruptPlayOrPauseConfirmation 0.0
+RelayTest.availabilityAndConfirmationExpiryAllowNewAttempts 0.001
+RelayTest.commandDuringSkipSendIsNotQueuedAndLaterPlayCanProceed 0.002
+RelayTest.allReentrantPairsAreDiscardedEvenWhenSendFails 0.003
+RelayTest.pendingOffBlocksDeliveryAndFailedSaveRestoresOnlyPriorIntention 0.001
+RelayTest.disappearanceDuringSendDoesNotRetryOrConfirm 0.0
+RelayTest.confirmedAbsenceConvertsPauseAndOnlySendsOnePlay 0.0
+RelayTest.persistedOffStaysOffAcrossReconnectAndStatesReflectPrerequisites 0.0
+RelayTest.stopCancelsAndLateCallbacksCannotReplay 0.001
+RelayTest.skipsUseLatestIndependentCapabilitiesWithoutWaitingForTrack 0.001
+RelayTest.skipWaitsForTransientSessionButTimesOutOrRejectsReplacement 0.001
+RelayTest.replacementDoesNotRetargetAndFallbackReturns 0.0
+RelayTest.accessLossDuringConfirmationCancelsObservationAndRejectsLateSuccess 0.001
+RelayTest.coldPlayWaitsForFirstUsableSessionAndNeverReplays 0.0
+RelayTest.failedWriteKeepsPreviousIntentionAndOffBlocksPendingCommand 0.001
+RelayTest.lateConfirmationCannotReviveFailureOrAcknowledgeOppositeRequest 0.0
+RelayTest.everyConcurrentCommandLeavesConfirmationAndPublicationIntact 0.0
+RelayTest.delayedInitialLoadBlocksConfigurationAndCommandsUntilRestored 0.001
+RelayTest.failedOrAmbiguousReadCannotStartSpotify 0.001
+RelayTest.allCommandsRejectFailedOrAmbiguousDiscoveryBeforeAndDuringSearch 0.0
+RelayTest.reconnectRejectsOldCallbacksAndDetachedViewStopsReceivingUpdates 0.001
+RelayTest.nativeLossAfterSuccessRestoresFallbackWithoutRelinking 0.001
+RelayTest.serviceKeepsOnAndReportsDistinctTimeoutReasonsUntilSuccess 0.001
+RelayTest.concurrentIgnoredThenSuccessiveAcceptedAndNativeUpdateOnlyPublishes 0.0
+RelayTest.transientPauseRetainsMeaningAndDoesNotLaunch 0.001
+RelayTest.disappearingTokenBetweenDiscoveryAndSendNeverReceivesAnOrder 0.001
+RelayTest.offCancelsSkipAndRejectsLateEvents 0.0

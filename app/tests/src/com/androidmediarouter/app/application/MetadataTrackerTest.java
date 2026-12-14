@@ -1,10 +1,16 @@
 package com.androidmediarouter.app.application;
 
+import com.androidmediarouter.app.infra.MetadataCacheFile;
+import com.androidmediarouter.app.model.FailureReason;
 import com.androidmediarouter.app.model.MediaCommand;
 import com.androidmediarouter.app.model.PlaybackState;
 import com.androidmediarouter.app.model.SessionSnapshot;
 import com.androidmediarouter.app.model.TrackMetadata;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -435,10 +441,11 @@ final class MetadataTrackerTest {
         boolean lookupFails;
         boolean publishFails;
         boolean cancelFails;
+        boolean subscriptionFails;
 
         Fixture() { this(null); }
 
-        Fixture(MemoryStorage storage) {
+        Fixture(MetadataCache.Storage storage) {
             MetadataCache cache = storage == null ? null
                     : new MetadataCache(storage, disk::add, events::add, diagnostic::add);
             tracker = new MetadataTracker(this, value -> {
@@ -463,6 +470,7 @@ final class MetadataTrackerTest {
         void signal() { changed.run(); }
 
         @Override public Runnable subscribe(Runnable sessionsChanged) {
+            if (subscriptionFails) throw new IllegalStateException("payload-secret");
             subscriptions++;
             changed = sessionsChanged;
             return () -> {
@@ -560,5 +568,256 @@ final class MetadataTrackerTest {
         @Override public void unsubscribe() { changed = null; }
         @Override public boolean launch() { throw new AssertionError("Lancement inattendu"); }
         @Override public void send(String token, MediaCommand command) { sent.add(command); }
+    }
+
+    @Test void eachSnapshotIsPublishedAndRestoredWithoutBorrowingFields() {
+        for (String title : new String[] { null, "  ", "Titre B" }) {
+            for (String artist : new String[] { null, "\t", "Artiste B" }) {
+                for (long duration : new long[] { -1, 0, 1, 245_678 }) {
+                    MemoryStorage storage = new MemoryStorage();
+                    Fixture f = new Fixture(storage);
+                    TrackMetadata old = new TrackMetadata("A", "X", 456);
+                    f.session = new Session("a", old);
+                    f.enable();
+                    TrackMetadata next = new TrackMetadata(title, artist, duration);
+                    f.session.update(next);
+                    f.session.update(new TrackMetadata(title, artist, duration));
+                    f.session.update(null);
+                    f.session = null;
+                    f.signal();
+                    f.drainDisk();
+                    f.drain();
+                    assertEquals(Arrays.asList(old, next), f.publications);
+                    assertEquals(f.publications, storage.history);
+                    assertEquals(2, storage.writes);
+
+                    Fixture recreated = new Fixture(storage);
+                    recreated.enable();
+                    recreated.drainDisk();
+                    recreated.drain();
+                    assertEquals(1, recreated.publications.size());
+                    TrackMetadata restored = recreated.publications.get(0);
+                    assertEquals("Titre B".equals(title) ? title : "Titre inconnu", restored.title);
+                    assertEquals("Artiste B".equals(artist) ? artist : "Artiste inconnu", restored.artist);
+                    assertEquals(duration > 0, restored.durationMs.isPresent());
+                    if (duration > 0) assertEquals(duration, restored.durationMs.getAsLong());
+                    assertEquals(2, storage.writes);
+                }
+            }
+        }
+    }
+
+    @Test void delayedRestoreAndFailedWriteCannotConfirmOrReleasePlayOrPause() {
+        for (MediaCommand command : new MediaCommand[] { MediaCommand.PLAY, MediaCommand.PAUSE }) {
+            MemoryStorage storage = new MemoryStorage();
+            storage.track = FIRST;
+            storage.writeFails = true;
+            Fixture f = new Fixture(storage);
+            f.enable();
+            f.drainDisk(); // FIRST is waiting on the event queue.
+            CommandPort port = new CommandPort();
+            boolean play = command == MediaCommand.PLAY;
+            port.phase = play ? PlaybackState.Phase.PAUSED : PlaybackState.Phase.PLAYING;
+            List<PlaybackState> states = new ArrayList<>();
+            List<FailureReason> results = new ArrayList<>();
+            List<Long> pending = new ArrayList<>();
+            PlaybackRelay relay = new PlaybackRelay(port, (delay, callback) -> {
+                pending.add(delay);
+                return () -> pending.remove(Long.valueOf(delay));
+            }, 30_000, 20_000, states::add, results::add, ignored -> {});
+            relay.request(command);
+            int before = states.size();
+            f.session = new Session("a", SECOND);
+            f.signal();
+            f.drain();
+            f.drainDisk();
+            assertEquals(Collections.singletonList(SECOND), f.publications);
+            assertEquals(FIRST, storage.track);
+            assertEquals(1, storage.writes);
+            storage.writeFails = false;
+            f.session.update(new TrackMetadata(null, null, 123));
+            f.drainDisk();
+            assertEquals(123, storage.track.durationMs.getAsLong());
+            for (MediaCommand concurrent : MediaCommand.values()) relay.request(concurrent);
+            assertEquals(Collections.singletonList(command), port.sent);
+            assertEquals(Collections.singletonList(20_000L), pending);
+            assertTrue(results.isEmpty());
+            assertEquals(before, states.size());
+            port.phase = play ? PlaybackState.Phase.PLAYING : PlaybackState.Phase.PAUSED;
+            port.changed.run();
+            assertEquals(Collections.singletonList(null), results);
+            assertTrue(pending.isEmpty());
+            relay.request(MediaCommand.NEXT);
+            assertEquals(Arrays.asList(command, MediaCommand.NEXT), port.sent);
+            assertEquals(2, f.publications.size());
+            assertEquals(2, storage.writes);
+        }
+    }
+
+    @Test void metadataCannotPreventConfirmationTimeout() {
+        Fixture f = new Fixture();
+        f.session = new Session("a", FIRST);
+        f.enable();
+        CommandPort port = new CommandPort();
+        port.phase = PlaybackState.Phase.PLAYING;
+        List<FailureReason> results = new ArrayList<>();
+        List<Runnable> timers = new ArrayList<>();
+        PlaybackRelay relay = new PlaybackRelay(port, (delay, task) -> {
+            timers.add(task);
+            return () -> timers.remove(task);
+        }, 30_000, 20_000, ignored -> {}, results::add, ignored -> {});
+        relay.request(MediaCommand.PAUSE);
+        Runnable expiry = timers.get(0);
+        f.session.update(SECOND);
+        f.session.destroyed.run();
+        assertEquals(Arrays.asList(FIRST, SECOND), f.publications);
+        assertEquals(Collections.singletonList(expiry), timers);
+        assertTrue(results.isEmpty());
+        expiry.run();
+        assertEquals(Collections.singletonList(FailureReason.CONFIRMATION_TIMEOUT), results);
+        assertEquals(Collections.singletonList(MediaCommand.PAUSE), port.sent);
+    }
+
+    @Test void staleWatchCannotOverwriteNewTrioWhileDiskIsBehind() {
+        MemoryStorage storage = new MemoryStorage();
+        storage.track = new TrackMetadata("Ancien", "Cache", 100);
+        Fixture f = new Fixture(storage);
+        Session old = new Session("a", FIRST);
+        f.session = old;
+        f.enable();
+        f.disk.removeFirst().run(); // Restore is queued, FIRST is not yet durable.
+        Runnable lateList = f.changed;
+        Runnable lateChange = old.changed;
+        Runnable lateDestruction = old.destroyed;
+        f.tracker.setEnabled(false);
+        f.session = new Session("b", SECOND);
+        f.enable();
+        old.data = new TrackMetadata("Obsolète", "X", 42);
+        lateChange.run();
+        lateDestruction.run();
+        lateList.run();
+        f.drainDisk();
+        f.drain();
+        assertEquals(Arrays.asList(FIRST, SECOND), f.publications);
+        assertEquals(f.publications, storage.history);
+        assertEquals(SECOND, storage.track);
+        assertEquals(1, old.unsubscriptions);
+        assertEquals(1, f.session.subscriptions);
+    }
+
+    @Test void failedPublicationRetriesWithoutRewritingDurableTrio() {
+        MemoryStorage storage = new MemoryStorage();
+        Fixture f = new Fixture(storage);
+        f.session = new Session("a", FIRST);
+        f.publishFails = true;
+        f.enable();
+        f.drainDisk();
+        f.drain();
+        assertTrue(f.publications.isEmpty());
+        assertEquals(FIRST, storage.track);
+        f.publishFails = false;
+        f.signal();
+        f.drainDisk();
+        assertEquals(Collections.singletonList(FIRST), f.publications);
+        assertEquals(1, storage.writes);
+        assertEquals(1, f.diagnostic.size());
+        assertFalse(f.diagnostic.get(0).contains("payload-secret"));
+    }
+
+    @Test void rejectedDiskWorkLeavesDurableValueAndAllowsRetry() {
+        MemoryStorage storage = new MemoryStorage();
+        storage.track = FIRST;
+        List<String> diagnostics = new ArrayList<>();
+        java.util.concurrent.Executor disk = new java.util.concurrent.Executor() {
+            int rejected;
+            @Override public void execute(Runnable task) {
+                if (rejected++ < 2) throw new java.util.concurrent.RejectedExecutionException("payload-secret");
+                task.run();
+            }
+        };
+        MetadataCache cache = new MetadataCache(storage, disk, Runnable::run, diagnostics::add);
+        cache.restore(value -> fail("No read was performed"));
+        cache.remember(SECOND);
+        assertEquals(FIRST, storage.track);
+        assertEquals(0, storage.writes);
+        assertEquals(2, diagnostics.size());
+        assertFalse(String.join(" ", diagnostics).contains("payload-secret"));
+        cache.remember(SECOND);
+        List<TrackMetadata> restored = new ArrayList<>();
+        cache.restore(restored::add);
+        assertEquals(Collections.singletonList(SECOND), restored);
+        assertEquals(SECOND, storage.track);
+        assertEquals(1, storage.writes);
+    }
+
+    @Test void failedSubscriptionStillAllowsCacheAndCleanReactivation() {
+        MemoryStorage storage = new MemoryStorage();
+        storage.track = FIRST;
+        Fixture f = new Fixture(storage);
+        f.subscriptionFails = true;
+        f.enable();
+        f.drainDisk();
+        f.drain();
+        assertEquals(Collections.singletonList(FIRST), f.publications);
+        assertEquals(1, f.diagnostic.size());
+        assertFalse(f.diagnostic.get(0).contains("payload-secret"));
+        f.tracker.setEnabled(false);
+        f.subscriptionFails = false;
+        f.session = new Session("b", SECOND);
+        f.enable();
+        f.drainDisk();
+        assertEquals(Arrays.asList(FIRST, SECOND), f.publications);
+        assertEquals(Collections.singletonList(SECOND), storage.history);
+    }
+
+    @Test void corruptFileFallsBackThenUnknownTrioSurvivesRecreation(@TempDir Path directory) throws IOException {
+        Path path = directory.resolve("track.bin");
+        Files.write(path, new byte[] { 1, 2, 3 });
+        Fixture f = new Fixture(new MetadataCacheFile(() -> path));
+        f.enable();
+        f.drainDisk();
+        f.drain();
+        assertTrue(f.publications.isEmpty());
+        f.session = new Session("a", null);
+        f.signal();
+        assertTrue(f.publications.isEmpty());
+        f.session.update(new TrackMetadata(" ", null, -1));
+        f.drainDisk();
+        f.tracker.setEnabled(false);
+        f.drain();
+        Fixture recreated = new Fixture(new MetadataCacheFile(() -> path));
+        recreated.enable();
+        recreated.drainDisk();
+        recreated.drain();
+        assertEquals(Collections.singletonList(new TrackMetadata("Titre inconnu", "Artiste inconnu")),
+                recreated.publications);
+        assertFalse(recreated.publications.get(0).durationMs.isPresent());
+    }
+
+    @Test void storageFailureAcrossOffOnDoesNotLeakOrReplaceDurableData() {
+        MemoryStorage storage = new MemoryStorage();
+        storage.track = FIRST;
+        storage.writeFails = true;
+        Fixture f = new Fixture(storage);
+        TrackMetadata fresh = new TrackMetadata("private-title", "private-artist", 987654);
+        f.session = new Session("a", fresh);
+        f.enable();
+        f.drainDisk();
+        f.tracker.setEnabled(false);
+        f.session = null;
+        f.enable();
+        assertEquals(Arrays.asList(fresh, fresh), f.publications);
+        assertEquals(FIRST, storage.track);
+        assertEquals(1, storage.writes);
+        storage.writeFails = false;
+        f.session = new Session("b", fresh);
+        f.signal();
+        f.drainDisk();
+        assertEquals(Collections.singletonList(fresh), storage.history);
+        assertEquals(2, storage.writes);
+        assertEquals(2, f.publications.size());
+        assertEquals(1, f.diagnostic.size());
+        for (String secret : new String[] { fresh.title, fresh.artist, "987654", "payload-secret" })
+            assertFalse(f.diagnostic.get(0).contains(secret));
     }
 }
