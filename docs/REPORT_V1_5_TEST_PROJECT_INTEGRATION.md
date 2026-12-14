@@ -16,7 +16,7 @@ Le produit et les tests N1 restent dans `app/`. Le projet Gradle autonome est da
 
 Le dépôt de tests était propre. L’import a utilisé `git subtree add --prefix=tests <ancien-dépôt-local> main` sans écrasement de l’historique, depuis un clone de travail du dépôt produit. La branche locale du produit a ensuite avancé avec `git merge --ff-only`. `git merge-base --is-ancestor e550a33 HEAD` confirme que le POC reste dans l’ascendance. `git ls-tree HEAD tests` renvoie un arbre Git ordinaire. Le dépôt d’origine est conservé. Aucune opération Git distante.
 
-L’index préexistant a été conservé pendant l’import. Le skill, dont l’entrée indexée était vide, et le document de stratégie non suivi ont ensuite été versionnés avec leur contenu local exact dans un commit dédié. Ce sont les deux références nécessaires à la découverte du skill et à son application depuis un clone. Les modifications locales de `AGENTS.md` et `PROJECT_INSTRUCTIONS.md`, ainsi que `docs/TECHNICAL_DEBT_V1_5.md` non suivi, sont restées dans leur état initial.
+L’index préexistant a été conservé pendant l’import. Le skill, dont l’entrée indexée était vide, et le document de stratégie non suivi ont ensuite été versionnés avec leur contenu local exact dans un commit dédié. Ce sont les deux références nécessaires à la découverte du skill et à son application depuis un clone. Les modifications locales de `AGENTS.md` et `PROJECT_INSTRUCTIONS.md`, ainsi que le [registre de dette](TECHNICAL_DEBT_V1_5.md) alors non suivi, sont restées dans leur état initial.
 
 ## Organisation et fichiers
 

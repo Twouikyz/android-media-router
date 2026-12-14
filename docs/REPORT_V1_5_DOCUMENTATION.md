@@ -38,4 +38,4 @@ La [première veille Android](TECHNICAL_WATCH.md#journal-android) recommande de 
 
 ## Vérification
 
-Contrôle documentaire par comparaison Git, présence des décisions et des sections, vérification des liens locaux et conservation du journal JUnit. N1 non déclenché en l’absence de modification du code. N2 sans interaction modifiée ni passage de jalon. N3 sans évolution fonctionnelle ni changement Android. N4 exclu par instruction. Aucun test ajouté, modifié, supprimé ou exécuté. Couverture non remesurée, les valeurs T-055 restent historiques. Le registre de dette non suivi préexistant est hors livraison.
+Contrôle documentaire par comparaison Git, présence des décisions et des sections, vérification des liens locaux et conservation du journal JUnit. N1 non déclenché en l’absence de modification du code. N2 sans interaction modifiée ni passage de jalon. N3 sans évolution fonctionnelle ni changement Android. N4 exclu par instruction. Aucun test ajouté, modifié, supprimé ou exécuté. Couverture non remesurée, les valeurs T-055 restent historiques. Le [registre de dette](TECHNICAL_DEBT_V1_5.md), alors non suivi, a été versionné séparément après cette livraison.

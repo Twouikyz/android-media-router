@@ -88,7 +88,7 @@ Le skill applique ce référentiel et les règles permanentes du projet. Les dé
 | DEC-V15-004 | Gradle est autorisé dans le projet de tests. La chaîne APK et les N1 restent en place. Robolectric est retenu pour les N2 dans le cadre de la pyramide définie ci-dessus. |
 | DEC-V15-005 | Les instructions et les skills communs ont une source unique à la racine Git. Les compléments de test restent propres à `tests/`. |
 | DEC-V15-006 | L’exécution du POC Robolectric a été autorisée pour établir la faisabilité. Cette autorisation ne déclenche pas la mise en œuvre de la suite N2 définitive. |
-| Séquencement de la dette | Achever la faisabilité, mettre en place et valider la stratégie de tests, puis traiter ARCH-001 à ARCH-008 au sein de la V1.5. Soumettre les corrections au périmètre d’approbation propre à chacune, puis effectuer la recette finale exhaustive. [Registre des écarts](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) |
+| Séquencement de la dette | Achever la faisabilité, mettre en place et valider la stratégie de tests, puis traiter ARCH-001 à ARCH-008 au sein de la V1.5. Soumettre les corrections au périmètre d’approbation propre à chacune, puis effectuer la recette finale exhaustive. [Constats de l'audit](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) · [Suivi de la dette](TECHNICAL_DEBT_V1_5.md) |
 
 Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix techniques complémentaires restent à arbitrer.
 
