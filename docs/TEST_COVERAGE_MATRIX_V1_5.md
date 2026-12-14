@@ -2,7 +2,7 @@
 
 **Révision après revue utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les affectations initiales, les assertions détaillées et les six regroupements du §8 sont proposés à validation. Aucune implémentation autorisée.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. ARB-MAT-008 valide définitivement MAT-F (§8). Les autres affectations et assertions proposées restent soumises à validation. Aucune implémentation autorisée.
 
 [Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-proposé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-mise-en-œuvre-proposée-et-arbitrages)
 
@@ -46,7 +46,7 @@ Les 19 chemins demandés sont présents. **TEST_PLAN.md est vide** (objet Git vi
 | Portées R, H ou O | Hors périmètre | NA | 32 |
 | DEC-027, DEC-043 | Contrôle documentaire seul, sans test de candidate | NA | 2 |
 | DEC-001, DEC-021, CFG-002, RG-V1-001, RG-V1-002, RG-V1-004, RG-V1-010, RG-V1-012, RG-V1-014, RG-V1-036 | Suffisant sur la propriété statique ou de ressource, voir les inspections et Q1 | NE | 10 |
-| CA-003, RG-021, CL-014, ENF-005, CA-028, CA-V1-005 | Contrôle dédié à construire, dont le casque historiquement différé | NE | 6 |
+| CA-003, RG-021, CL-014, ENF-005, CA-028, CA-V1-005 | Contrôles à construire, dont le volet casque au sein de MAT-F | NE | 6 |
 | Toutes les autres dispositions applicables | À compléter ou à qualifier, sans présumer la suffisance de l’existant | NE | 314 |
 
 **Bilan proposé.** Sur 332 dispositions applicables, 330 relèvent des contrôles de candidate. F compte 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. Les deux contrôles documentaires sont suivis séparément. C compte 330 NE, zéro OK, KO, INC ou MP et 34 NA sur l’inventaire complet. Pour les 33 CA bloquants ou mixtes, F compte 32 à compléter ou qualifier et CA-003 à construire. C compte 33 NE. Le report V0 et la priorité basse ne dispensent pas de preuve.
@@ -67,7 +67,7 @@ Exemples de mise à jour indépendante — SC-41 peut couvrir son contrat JVM sa
 | CA V1 bloquants ou mixtes | 14 | 0 | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
 | CA bloquants ou mixtes | 33 | 0 | 31 | 0 | 0 | 1 | 0 | 1 | 0 |
 
-Applicabilité par code exclusif — A **261**, V **52**, H **11**, L **14**, R **14**, D **2**, V·D **1**, A·? **1**, A·D **1**, O **7**. Les lignes portant D seul sont comptées dans les applicables à suivre. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
+Applicabilité par code exclusif — A **262**, V **52**, H **11**, L **14**, R **14**, D **1**, V·D **1**, A·? **1**, A·D **1**, O **7**. La ligne portant D seul reste applicable. CA-003 est applicable en V1.5 et conserve le report V0 dans la colonne historique. Les deux critères mixtes comptent chacun une seule fois dans B. Le caractère bloquant de FAI-V1-006 et ENF-V1-001 demeure indépendant de ce décompte de CA. Aucun critère B n’est soldé pour la candidate.
 
 **CA bloquants ou mixtes** — CA-001 (P), CA-002 (P), CA-003 (D), CA-004 (P), CA-005 (P), CA-006 (P), CA-007 (P), CA-008 (P), CA-010 (P), CA-011 (P), CA-012 (P), CA-020 (P), CA-022 (P), CA-026 (P), CA-030 (P), CA-031 (P), CA-032 (P), CA-033 (P), CA-035 (P), CA-V1-001 (P), CA-V1-002 (I), CA-V1-006 (P), CA-V1-007 (P), CA-V1-009 (P), CA-V1-010 (P), CA-V1-011 (P), CA-V1-012 (P), CA-V1-014 (P), CA-V1-015 (P), CA-V1-016 (P), CA-V1-017 (P), CA-V1-018 (P), CA-V1-020 (P).
 
@@ -82,7 +82,7 @@ Le catalogue propose 42 familles mutualisées. Le niveau pilote sert au décompt
 | Inspection | 0 | 2 | 0 | 2 |
 | Total | 2 | 36 | 4 | 42 |
 
-Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 propose six parcours pour ces 22 familles. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
+Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 répartit ces 22 familles entre MAT-F validé et cinq parcours proposés. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
 
 ## 3. Catalogue proposé
 
@@ -411,7 +411,7 @@ Fonctionnement en fond, sans ouverture récurrente ni perte native. Noter interr
 
 **Casque et coexistence** · **N4 · Créer** — Shokz et autres équipements de référence seuls puis avec montre → commandes, volume et reconnexions automatiques OFF/ON.
 
-Préserver Play/Pause, volume et connexion native sans exiger de relais casque. Observer audio et appareils réellement associés. R-008 différé, Garmin seule ne suffit pas. ARB-MAT-008 maintient cette vérification en priorité basse, avec sa criticité d’origine.
+Préserver Play/Pause, volume et connexion native sans exiger de relais casque. Observer audio et appareils réellement associés. Le report de R-008 en V0 ne vaut pas dispense. Vérifier la coexistence avec Garmin dans MAT-F, en commun avec SC-33.
 
 - Appuis — H8 H9 V18.
 - Dispositions — OBJ-003, DEC-018, DEC-020, EF-005, EF-014, UC-011, RG-008, ENF-014, CA-003, CA-007, CA-011, CA-030, FAI-004, CA-V1-017.
@@ -420,7 +420,7 @@ Préserver Play/Pause, volume et connexion native sans exiger de relais casque. 
 
 **Bluetooth montre** · **N4 · Compléter** — Garmin seule avec et sans Spotify → déconnexion puis reconnexion automatique.
 
-Intention stable, commandes et volume fonctionnels, aucune ouverture spontanée. Comparer états OFF/ON et Android, compléter par 32 pour coexistence.
+Intention stable, commandes et volume fonctionnels, aucune ouverture spontanée. Dans MAT-F, comparer OFF et ON côté Android et montre, puis partager le contrôle de coexistence avec SC-32.
 
 - Appuis — H9.
 - Dispositions — OBJ-003, DEC-018, EF-005, EF-014, UC-011, ENF-014, CA-011, CA-030, CA-V1-017.
@@ -957,7 +957,7 @@ La colonne de droite donne un premier appui ou une réserve. Les liens SC ouvren
 |---|---|---|---|---|---|---|
 | [CA-001](SPECIFICATIONS.md#L285) | Fonctionnement du scénario principal sur OxygenOS 15 de référence. | A | B | P | [SC-29](#sc-29) [SC-31](#sc-31) | H5 · V0 · Validé fonctionnel · R-001–015, environnement de référence ; identité APK à vérifier. |
 | [CA-002](SPECIFICATIONS.md#L286) | Garmin sans autre source détectée sélectionne le relais opérationnel ; Play déclenche Spotify ; Pause/Play fonctionnent ensuite directement ou via relais. | A | B | P | [SC-29](#sc-29) [SC-01](#sc-01) [SC-03](#sc-03) | H5 · V0 · Validé · R-005/006, secours Garmin. |
-| [CA-003](SPECIFICATIONS.md#L287) | Casque et autres matériels de référence : aucune régression Play/Pause/volume par rapport à OFF. Pas d'obligation de relais spécifique. | D | B | D | [SC-32](#sc-32) | H8 · R-008 différé à la demande utilisateur en V0, classe B conservée, aucun report automatique en V1.5. |
+| [CA-003](SPECIFICATIONS.md#L287) | Casque et autres matériels de référence : aucune régression Play/Pause/volume par rapport à OFF. Pas d'obligation de relais spécifique. | A | B | D | [SC-32](#sc-32) | H8 · R-008 différé à la demande utilisateur en V0, preuve N4 obligatoire dans MAT-F en V1.5 (ARB-MAT-008). |
 | [CA-004](SPECIFICATIONS.md#L288) | Play reçu sans session Spotify : démarrage si nécessaire puis Play unique ; exception Pause sans session conservée (validation différée). | V·D | B / D | P | [SC-01](#sc-01) [SC-02](#sc-02) | V15 · V0 · Play validé / Pause différée · R-005/010/015, exception Pause couverte par code et test unitaire déclaré ; T-015 maintenu. Report T-015 maintenu pour Pause seulement. |
 | [CA-005](SPECIFICATIONS.md#L289) | Garmin pilotant directement un lecteur réel : aucun détournement ; changements de source ultérieurs acceptés. | A | B | P | [SC-30](#sc-30) | V08 · V0 · Partiel · R-002 natif avant produit, R-011 natif OFF ; R-007 limitation Canal+ ON acceptée, sélection directe d'un lecteur réel en ON non démontrée ; pas d'interception globale au code. |
 | [CA-006](SPECIFICATIONS.md#L290) | Play/Pause explicites traités fidèlement hors exception RG-011 ; toggle distinct hors V0. | V | B | P | [SC-03](#sc-03) [SC-04](#sc-04) [SC-29](#sc-29) | H6 · V0 · Validé · R-006, Play/Pause explicites. |
@@ -1262,28 +1262,32 @@ Les quatre tables et leurs 26 lignes suivantes détaillent les mêmes dispositio
 | 2 · Moyen | Avec les doubles déterministes, compléter SC-12 à 16, 18 à 21, 26 et 39 en N1/N2 selon la propriété. | Garantir le trio, l’état ON/OFF et le rendu. Séparer assertions d’interface, intentions de réglage et transitions système. Limiter les Shadows à leurs observations réelles. |
 | 3 · Élevé | Avant toute preuve métier N3, qualifier SC-38 et le journal SC-11 sur banc isolé. Puis SC-01 à 10. | Vérifier indépendance par ordre et démarrages distincts, reprise après incident, comptage avant/après, expirations et silence tardif. Conserver la séparation des processus et la vérification d’identité. |
 | 4 · Moyen à élevé | Étendre aux frontières restantes SC-12 à 26 et 39 selon le niveau requis, en particulier persistance, révocations et reprise. | Diagnostiquer les écarts entre modèle, service, stockage et état publié. Prioriser les B, sans supprimer A ou I. Une injection fiable des erreurs de stockage ou d’envoi peut exiger une étude de testabilité. |
-| 5 · Élevé en temps humain | Préparer et faire valider les parcours N4 de SC-29 à 37 et 40 et les compléments des autres familles. Autorisation matérielle distincte avant exécution. | Préserver le témoin OFF, la sélection native et l’effet perceptible. Établir la non-régression physique Play/Pause et FAI-V1-006. L’intégration technique ne dispense pas de la recette finale. |
+| 5 · Élevé en temps humain | Préparer les parcours N4 et les compléments des autres familles. Faire valider les regroupements MAT-A à MAT-E. Autorisation matérielle distincte avant exécution. | Préserver le témoin OFF, la sélection native et l’effet perceptible. Établir la non-régression physique Play/Pause et FAI-V1-006. L’intégration technique ne dispense pas de la recette finale. |
 
 Le détail des lots reste proposé et leur exécution demande une instruction distincte. Suivre les jalons cumulatifs de la stratégie, corriger dans le périmètre approuvé et arrêter la progression au premier échec obligatoire. Aucune dépendance ou modification produit n’est justifiée à ce stade. Si l’observation publique est insuffisante, documenter d’abord le cas inaccessible et le coût d’une alternative. Soumettre toute modification du produit, tout nouvel outil ou dépendance et toute adaptation de compatibilité à étude et validation.
 
-### Parcours physiques mutualisés proposés
+### Parcours physiques mutualisés
 
-**Décisions validées.** Mutualiser les manipulations et conserver les obligations N4. ARB-MAT-008 maintient casque et coexistence Bluetooth à priorité d’exécution basse, sans déclassement. ARB-MAT-009 maintient Canal+ comme contrôle d’effet de bord. Les six regroupements ci-dessous restent à valider. Chaque famille conserve son verdict et ses preuves, même si plusieurs observations proviennent d’un seul geste. Les variantes conditionnelles peuvent nécessiter plusieurs sessions.
+**ARB-MAT-008 définitivement validé.** MAT-F réunit SC-32 et SC-33 dans un seul parcours manuel N4 court et représentatif. La priorité d’exécution basse et l’effort limité laissent intactes les exigences de non-régression Bluetooth. CA-003 reste bloquant. Une preuve absente ou non concluante empêche la validation finale. Chaque famille conserve son verdict et ses preuves.
 
-| Parcours proposé | Familles N4 | Propriétés à corroborer ensemble |
+**MAT-A à MAT-E restent proposés.** La mutualisation et le maintien des obligations N4 sont validés. ARB-MAT-009 conserve Canal+ comme contrôle d’effet de bord.
+
+| Parcours | Familles N4 | Propriétés à corroborer ensemble |
 |---|---|---|
 | MAT-A · Spotify, relais et Fenix E | SC-01, SC-02, SC-03, SC-10, SC-17, SC-22, SC-29, SC-35, SC-36 | Parcours court de référence détaillé ci-dessous. Conserver une concurrence représentative et identifier à part la branche T-015 si une vraie Pause sans session est obtenue. |
-| MAT-B · Sources natives | SC-29, SC-30, SC-33 | Même configuration Garmin seule, référence OFF puis ON, commandes natives, volume et reconnexion. Comparer Spotify et Canal+ selon ARB-MAT-009. |
+| MAT-B · Sources natives | SC-29, SC-30 | Même configuration Garmin seule, référence OFF puis ON, commandes natives et volume. Comparer Spotify et Canal+ selon ARB-MAT-009. |
 | MAT-C · Configuration et cycle de vie | SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26 | Regrouper identité, icône, réglages, droits, perte de service, reprise, redémarrage ON/OFF et migration autorisée. Réutiliser le témoin de cache quand compatible. Conserver des états de départ distincts pour installation propre et mise à jour. |
 | MAT-D · Usage réel et ressources | SC-01, SC-03, SC-31, SC-37 | Mutualiser lancement, latence, veille naturelle, verrouillage et usage prolongé. Séparer la période sans USB des mesures instrumentées pour ne pas altérer l’observation. |
 | MAT-E · Client hors connexion et incidents | SC-23, SC-34, SC-40 | Avec contenu local, regrouper les observations réseau et client. Distinguer une erreur interne effective, la mise à jour du client et le fonctionnement hors connexion. Un incident absent reste non évalué. |
-| MAT-F · Casque et coexistence | SC-32, SC-33 | En priorité basse, reprendre la référence montre seule de MAT-B puis comparer casque seul et équipements simultanés, volume, Play/Pause et reconnexions automatiques. |
+| MAT-F · Casque et coexistence (validé) | SC-32, SC-33 | À conditions comparables, établir le témoin OFF puis répéter en ON. Contrôler Play/Pause et le volume par leur effet audible, la reconnexion automatique après déconnexion et la coexistence casque–Garmin sans interférence. |
 
 **MAT-A, seul parcours court dédié au trio.** Avec Spotify réel et le relais sélectionné, lancer la lecture, identifier le trio témoin, changer de piste, observer la mise à jour sur la montre après réveil, puis mettre en pause. Corroborer le son et l’état à chaque transition utile. Après perte confirmée de session, contrôler la conservation du dernier trio et le retour au secours. Regrouper OFF, ON et reprise explicite, sans lancement spontané. Si la session ne disparaît pas ou si Garmin change de source, indiquer les propriétés non observées. Ne pas forcer une sélection ni transformer une attente indéterminée en condition du parcours court.
 
 Les transitions physiques complémentaires de MAT-C restent nécessaires pour le redémarrage et la migration. Les combinaisons de textes et durées, erreurs, cache corrompu, événements tardifs et frontières Android accessibles restent à couvrir exhaustivement en N1 à N3 (SC-12 à 17 et SC-41). Ne pas répéter à la main les variantes déjà suffisamment démontrées. Même principe pour les capacités SC-09 et les couples de concurrence SC-10. Aucun retrait d’obligation physique sans justification et validation explicite.
 
 **MAT-B, deux constats séparés.** Relever le lecteur choisi par Garmin avant chaque geste. Si Canal+ est choisi, comparer le comportement natif, les destinataires et l’effet audible ou visible entre OFF et ON. Si Garmin choisit une autre source, consigner ce choix et laisser le trajet direct Canal+ inconclusif. Rechercher un détournement ou un effet de bord attribuable au relais à conditions comparables. L’absence de sélection de Canal+ seule ne constitue pas un échec produit.
+
+**MAT-F, limite des vérifications.** Réutiliser les observations de la montre seule et du casque seul lors de leur mise en service commune. Consigner les écarts OFF/ON par famille. Aucune campagne exhaustive dédiée au casque. Approfondir uniquement en cas d’anomalie.
 
 ### Preuves préalables à la dette
 
@@ -1298,7 +1302,7 @@ Les transitions physiques complémentaires de MAT-C restent nécessaires pour le
 | ARCH-007 | SC-03, 04, 08, 09. Caractériser les deux lectures, variations entre lectures, coût et chemins d’erreur avant toute suppression. |
 | ARCH-008 | SC-01 à 40 selon la frontière. Croiser preuves de composition, Binder, rendu, isolation et matériel avec les lacunes restantes. Aucun POC ne clôt cette observation. |
 
-**Arbitrages restant ouverts.** Valider la répartition des six parcours et les affectations initiales de couverture, statuer sur la reprise matérielle de T-015 et les conditions du contrôle visuel de l’icône. Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
+**Arbitrages restant ouverts.** Valider les regroupements MAT-A à MAT-E et les affectations de couverture encore proposées, statuer sur la reprise matérielle de T-015 et les conditions du contrôle visuel de l’icône. Préciser les possibilités de provoquer des pannes sans toucher au produit, les fenêtres par propriété, les répétitions et la collecte à conserver. Ne pas présumer d’un accord pour connecter le téléphone. La compatibilité de la référence évolutive reste bloquante. Les écarts limités à un autre environnement Android sont documentés et soumis à arbitrage sans masquer une régression démontrée.
 
 **Traçabilité des campagnes.** Conserver chaque identifiant avec sa campagne, sa version, son environnement et son commit lorsqu’il est connu. Avant toute attribution, rechercher le numéro dans les traces, rapports, scripts et historiques de campagnes, y compris les variantes. En cas de doute, réserver la décision et ne créer aucun fichier. Appliquer [la convention commune](../PROJECT_INSTRUCTIONS.md#résultats-de-tests) `testXXX_[variante_]type.txt`, soit `testXXX_type.txt` sans variante. Ne jamais renommer ni écraser les preuves historiques. Aucun numéro attribué ici.
 
