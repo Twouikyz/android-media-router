@@ -27,7 +27,7 @@ Pour chaque régression détectée :
 3. Ajouter ou adapter un test unitaire ou d'intégration reproduisant le défaut.
 4. Vérifier que ce test échoue avant correction.
 5. Corriger la régression.
-6. Exécuter l'ensemble des tests automatisés V0 et V1.
+6. Exécuter l'ensemble des tests automatisés de non-régression applicables, conformément aux jalons de la stratégie de tests en vigueur.
 7. Rejouer le test manuel ayant révélé la régression.
    Si le comportement n'est pas reproductible automatiquement, cette limitation devra être justifiée et le scénario conservé dans la recette manuelle.
 

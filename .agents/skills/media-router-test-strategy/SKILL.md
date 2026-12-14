@@ -19,9 +19,9 @@ Lire `PROJECT_INSTRUCTIONS.md`, le référentiel de stratégie applicable dans `
 
 ## Jalons
 
-Suivre les déclencheurs N1 à N4 et le calendrier du référentiel de stratégie. Signaler les besoins anticipés dans le rapport et respecter les autorisations matérielles. Après réussite des N2, fournir les preuves de validation technique. En cas de correction, reprendre le cycle. Exécuter cumulativement les niveaux inférieurs et arrêter la progression au premier échec. Hors recette finale, réutiliser les résultats seulement si le code, les dépendances, la configuration et l’environnement concernés sont inchangés.
+Suivre les déclencheurs N1 à N4 et le calendrier du référentiel de stratégie. Signaler les besoins anticipés dans le rapport et respecter les autorisations matérielles. Après réussite des N2, fournir les preuves de validation technique. En cas de correction, reprendre le cycle. Exécuter cumulativement les niveaux inférieurs. Dès le premier échec d’un test obligatoire au jalon en cours, arrêter la progression vers les niveaux suivants selon la stratégie en vigueur. Hors recette finale, réutiliser les résultats seulement si le code, les dépendances, la configuration et l’environnement concernés sont inchangés.
 
-Pour chaque version finale, exécuter tous les tests applicables N1 à N4 sur la candidate à livrer. Ne pas déclarer la version validée si un test échoue, manque ou reste sans preuve. Play/Pause est bloquant.
+Pour chaque version finale, exécuter tous les tests applicables N1 à N4 sur la candidate à livrer. Tout test obligatoire en échec, manquant ou dépourvu de preuve bloque la validation finale. Play/Pause est bloquant.
 
 ## Conception et exécution
 
@@ -36,4 +36,4 @@ Pour chaque version finale, exécuter tous les tests applicables N1 à N4 sur la
 - DEC-V15-024 — Faire primer la fiabilité sur la vitesse. Refuser toute optimisation qui fragilise préparation, vérifications, indépendance ou détection des erreurs.
 - DEC-V15-025 — Justifier séparément attentes positives, fenêtres négatives et plafonds de sécurité selon les spécifications, délais métier, traitements asynchrones, IPC, charge et propriété visée. Observer les événements. Borner les conclusions négatives et distinguer incident technique et échec fonctionnel.
 - DEC-V15-026 — Vérifier l’état initial et l’indépendance d’ordre. Réinitialiser les ressources de test autorisées si nécessaire, sans toucher au matériel physique. Conserver seulement les états requis par le scénario, notamment cache et restauration.
-- Séparer prérequis du routage et tests de réaction aux autorisations manquantes. Conserver les preuves critiques sur le matériel de référence évolutif. Documenter les incompatibilités optionnelles révélées par les N3 portables et soumettre toute adaptation à étude et validation.
+- Séparer prérequis du routage et tests de réaction aux autorisations manquantes. Conserver les preuves critiques sur le matériel de référence évolutif. Documenter sans affaiblir les assertions toute incompatibilité constatée exclusivement sur des environnements Android optionnels et la soumettre à l’arbitrage de l’utilisateur. Elle ne bloque pas automatiquement la livraison. Cette exception ne couvre jamais un défaut affectant le matériel de référence ni une régression fonctionnelle avérée du produit. Toute adaptation de compatibilité supplémentaire exige une étude et une validation préalable de l’utilisateur.
