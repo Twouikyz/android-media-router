@@ -1,6 +1,6 @@
 # V1.5 — Reproduire l’environnement
 
-Depuis la racine du dépôt sous PowerShell. Conserver OpenJDK 21.0.2, la plateforme Android 35 et les Build Tools 35.0.0. La chaîne APK reste javac → D8 → AAPT2 → signature debug. Les N1 utilisent Maven et le projet N2 utilise son wrapper Gradle. Aucun changement de sécurité Windows ou de firmware n’est requis sur la machine auditée.
+Depuis la racine du dépôt sous PowerShell. Conserver OpenJDK 21.0.2, la plateforme Android 35 et les Build Tools 35.0.0. La chaîne APK reste javac → D8 → AAPT2 → signature debug. Les N1 utilisent Maven et le projet autonome N2/N3 utilise son wrapper Gradle. Aucun changement de sécurité Windows ou de firmware n’est requis sur la machine auditée.
 
 ```powershell
 $env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-21.0.2"
@@ -36,7 +36,7 @@ try {
 }
 ```
 
-Le wrapper résout Gradle et ses dépendances au premier passage. La commande `cacheRobolectricSdk` prépare la copie du SDK Robolectric utilisée par `--offline`. Refaire cette préparation après un nettoyage de `tests/n2/build`. Les résultats bruts sont sous `tests/n2/build/test-results/testDebugUnitTest/`, les rapports XML et HTML JaCoCo sous `tests/n2/build/reports/jacoco/n2Coverage/`. Les nouvelles traces versionnées sont centralisées dans `test-results/`. Les rapports N1 restent dans leur sortie Maven. L’option `-PproductDir=<chemin>` désigne la **racine** d’un autre checkout du produit, absolue ou relative à `tests/`. Relever son commit et vérifier l’état de son répertoire `app/`.
+Le wrapper résout Gradle et ses dépendances au premier passage. La commande `cacheRobolectricSdk` prépare la copie du SDK Robolectric utilisée par `--offline`. Refaire cette préparation après un nettoyage de `tests/n2/build`. Les résultats bruts sont sous `tests/n2/build/test-results/testDebugUnitTest/`, les rapports XML et HTML JaCoCo sous `tests/n2/build/reports/jacoco/n2Coverage/`. Pour les traces versionnées dans `test-results/`, suivre [la convention commune](../PROJECT_INSTRUCTIONS.md#résultats-de-tests). Les rapports N1 restent dans leur sortie Maven. L’option `-PproductDir=<chemin>` désigne la **racine** d’un autre checkout du produit, absolue ou relative à `tests/`. Relever son commit et vérifier l’état de son répertoire `app/`.
 
 Le skill canonique est dans `.agents/skills/` à la racine Git. Codex charge les instructions communes et complète leur portée avec `tests/AGENTS.md` lorsqu’il démarre depuis `tests/`. La configuration ne nécessite pas de jonction Windows.
 
@@ -79,4 +79,4 @@ powershell -NoProfile -File tests/n3/run.ps1 -Serial emulator-5556 -Refusals
 powershell -NoProfile -File tests/n3/run.ps1 -Serial emulator-5556
 ```
 
-Le fichier PowerShell de données `tests/n3/environments/api35.psd1` décrit la cible, le profil, les chemins relatifs à la racine et les options de lancement. Port serveur ADB dédié 5041, console 5556. Le script construit les APK, démarre une instance temporaire sans snapshot, contrôle les identités, prépare le relais et lance deux passages. Attendre deux N3_PASS et un code de sortie nul. Sur refus, vérifier le profil et les empreintes, ne jamais remplacer un paquet inconnu. Conserver les sorties brutes dans app/build et sélectionner uniquement les preuves utiles dans test-results.
+Le fichier PowerShell de données `tests/n3/environments/api35.psd1` décrit la cible, le profil, les chemins relatifs à la racine et les options de lancement. Port serveur ADB dédié 5041, console 5556. Le script construit les APK, copie uniquement la définition matérielle de T-052 et démarre une instance temporaire sans snapshot, contrôle les identités, prépare le relais et lance deux passages. Attendre deux N3_PASS et un code de sortie nul. Sur refus, vérifier le profil et les empreintes, ne jamais remplacer un paquet inconnu. Conserver les sorties brutes dans app/build et sélectionner uniquement les preuves utiles dans test-results.

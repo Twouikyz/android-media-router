@@ -28,5 +28,12 @@ Pour chaque version finale, exécuter tous les tests applicables N1 à N4 sur la
 - Tester au niveau le moins coûteux fournissant une preuve suffisante. Maximiser les TU, privilégier déterminisme et isolation ; automatiser N1 à N3 et N4 lorsque possible.
 - Distinguer couverture du code et couverture des exigences. Ne pas fixer de seuil arbitraire. Ne retirer aucun test du référentiel sans justification et approbation explicite.
 - Respecter les chaînes indépendantes et l’outillage de chaque niveau définis dans les référentiels. Garder les dépendances de test hors de l’APK de production. Suivre la procédure de reproduction applicable et vérifier la cible ADB avant toute opération autorisée.
-- Appliquer la convention des traces versionnées dans `AGENTS.md`. Reporter les vérifications récurrentes dans `docs/TECHNICAL_WATCH.md`.
+- Appliquer la section « Résultats de tests » de `PROJECT_INSTRUCTIONS.md`. Pour toute montée de version, après validation et publication du tag précédent, exécuter et dater toute la veille selon `docs/TECHNICAL_WATCH.md`. Soumettre le bilan avant les choix techniques et l’implémentation (DEC-V15-027 et DEC-V15-028).
 - Distinguer faits, hypothèses et propositions. Consigner les décisions permanentes validées dans leurs référentiels. Signaler les blocages et fournir un livrable exploitable à chaque étape.
+
+## Contrôle des preuves
+
+- DEC-V15-024 — Faire primer la fiabilité sur la vitesse. Refuser toute optimisation qui fragilise préparation, vérifications, indépendance ou détection des erreurs.
+- DEC-V15-025 — Justifier séparément attentes positives, fenêtres négatives et plafonds de sécurité selon les spécifications, délais métier, traitements asynchrones, IPC, charge et propriété visée. Observer les événements. Borner les conclusions négatives et distinguer incident technique et échec fonctionnel.
+- DEC-V15-026 — Vérifier l’état initial et l’indépendance d’ordre. Réinitialiser les ressources de test autorisées si nécessaire, sans toucher au matériel physique. Conserver seulement les états requis par le scénario, notamment cache et restauration.
+- Séparer prérequis du routage et tests de réaction aux autorisations manquantes. Conserver les preuves critiques sur le matériel de référence évolutif. Documenter les incompatibilités optionnelles révélées par les N3 portables et soumettre toute adaptation à étude et validation.

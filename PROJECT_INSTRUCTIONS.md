@@ -19,7 +19,7 @@ Dans le projet ChatGPT, ces documents sont accessibles depuis les sources du pro
 
 En cas d'incohérence entre les documents de référence, signaler le conflit et demander un arbitrage avant de modifier une décision validée.
 
-Règles de travail communes :
+## Règles de travail communes
 - Respecter le périmètre et le rôle de chaque conversation.
 - S'appuyer sur les documents de référence validés du projet.
 - Ne pas modifier une décision validée sans justification et approbation.
@@ -36,7 +36,7 @@ Règles de travail communes :
 ## Organisation du dépôt et des chaînes de compilation
 
 - `app/` contient le produit, sa chaîne de compilation APK et les N1 actuels sous Maven et JUnit Jupiter.
-- `tests/` est un projet Gradle autonome autorisé pour les intégrations N2 et l’accueil futur des N3. Il consomme le produit en lecture seule. La chaîne APK et les N1 restent indépendants de Gradle et des dépendances de test de ce projet. L’autorisation d’outillage ne déclenche aucun nouveau chantier.
+- `tests/` est un projet Gradle autonome autorisé pour les intégrations N2 et les composants N3 autorisés, dont le POC T-055. Il consomme le produit en lecture seule. La chaîne APK et les N1 restent indépendants de Gradle et des dépendances de test de ce projet. L’autorisation d’outillage ne déclenche aucun nouveau chantier.
 - Les instructions communes sont à la racine, les compléments de test dans `tests/AGENTS.md` et les skills communs dans `.agents/skills/`. Les références et rapports sont regroupés dans `docs/`. Les résultats bruts générés restent dans leurs sorties de build respectives, séparés par niveau.
 
 ## Workflow Git et validation
@@ -52,4 +52,20 @@ Pour chaque instruction qui entraîne des modifications versionnées, suivre cet
 
 Pour chaque version finale, après validation explicite de l’utilisateur, créer le tag Git correspondant sur le commit validé, pousser ce tag vers GitHub et vérifier la référence distante. Un commit, un push ou un tag ne vaut pas validation utilisateur.
 
-Les nouvelles preuves versionnées vont exclusivement dans `test-results/` à la racine. Conserver les traces historiques dans leur emplacement initial.
+## Résultats de tests
+
+Déposer les résultats versionnés exclusivement dans `test-results/` à la racine, jamais dans `docs/`. Conserver les anciennes traces à leur emplacement historique. Utiliser `testXXX_[variante_]type.txt` avec trois chiffres et un numéro disponible. Sans variante, omettre aussi son underscore (`test001_result.txt`, `test002_spotify_log.txt`).
+
+## Compatibilité et qualité des preuves
+
+Ces règles valent pour toutes les versions. La compatibilité avec le matériel de référence en vigueur conditionne la validation finale. Documenter son évolution lors de tout changement de téléphone, de système ou de périphériques. La stratégie applicable précise la configuration et les preuves N4. Les autres environnements Android sont optionnels. Documenter toute incompatibilité sans affaiblir les assertions. La correction est facultative. Toute adaptation ou refactorisation de compatibilité supplémentaire exige une étude et une validation utilisateur préalables.
+
+- **DEC-V15-024** — La fiabilité prime sur la durée. Optimiser uniquement à qualité de preuve et indépendance constantes.
+- **DEC-V15-025** — Justifier attentes positives, fenêtres négatives et plafonds de sécurité par le comportement attendu et les contraintes techniques. Distinguer défaillance produit et incident de test.
+- **DEC-V15-026** — Maîtriser l’état initial indépendamment de l’ordre. Réinitialiser au besoin dans le périmètre de test autorisé, protéger le matériel physique et préserver les états dont la persistance est vérifiée.
+
+## Veille permanente et changement de version
+
+**DEC-V15-027** — Exécuter la veille, consulter les sources officielles et conserver un historique daté exploitable, même en cas de maintien. Suivre les déclencheurs et le protocole de [veille technique](docs/TECHNICAL_WATCH.md).
+
+**DEC-V15-028** — Pour toute nouvelle montée de version du produit, après validation utilisateur et publication vérifiée du tag final précédent, revoir toutes les tâches de veille, y compris celles ajoutées ultérieurement, avant les choix techniques et toute implémentation. Soumettre le bilan à l’utilisateur et obtenir son accord avant les évolutions proposées. La revue est obligatoire. Aucune migration automatique.

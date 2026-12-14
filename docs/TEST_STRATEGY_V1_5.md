@@ -1,6 +1,6 @@
 # Media Routeur — Stratégie de tests V1.5
 
-Révision 1.1 — 13 décembre 2026
+Révision 1.2 — 14 décembre 2026
 
 ## 1. Périmètre et références
 
@@ -40,7 +40,7 @@ Pour chaque instruction, indiquer les modifications, le commit, la branche, le r
 - couverture avant et après modification, avec périmètre et exclusions ;
 - anomalies, limitations et conclusion de non-régression.
 
-Ne jamais présenter un test non exécuté comme réussi. Si aucune modification de code n'a eu lieu, indiquer explicitement les niveaux exécutés ou non et leur justification. Si une mesure est indisponible, l’indiquer. Pour les traces versionnées, appliquer la convention d’`AGENTS.md`.
+Ne jamais présenter un test non exécuté comme réussi. Si aucune modification de code n'a eu lieu, indiquer explicitement les niveaux exécutés ou non et leur justification. Si une mesure est indisponible, l’indiquer. Pour les traces versionnées, appliquer la section « Résultats de tests » de `PROJECT_INSTRUCTIONS.md`.
 
 ## 5. Conception et suivi
 
@@ -48,9 +48,31 @@ Privilégier les tests déterministes, isolés, reproductibles et indépendants 
 
 Suivre couverture lignes/branches/méthodes, couverture des exigences, scénarios automatisés, nombre de tests matériels, manipulations humaines et durées par niveau et de recette complète. Ajuster les fréquences intermédiaires selon les coûts mesurés après approbation ; aucun seuil numérique de couverture n'est fixé à ce stade.
 
-## 6. État initial et limites
+### DEC-V15-024 — Fiabilité avant performance
 
-La preuve de référence N1 comprend 50 TU réussis et la mesure JaCoCo du périmètre JVM. Pour N2, cinq expériences de faisabilité ont été rejouées après regroupement. La suite N2 définitive reste à définir et à autoriser. Avant T-055, N3 disposait d’un AVD API 35 et d’un smoke test d’instrumentation réussi sans preuve de routage. N4 reste partiellement couvert par la recette historique et l’usage quotidien. La coexistence téléphone/AVD reste à vérifier. [Audit des tests](AUDIT_V1_5_TESTS.md) · [Regroupement et résultats](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md)
+La durée est secondaire. Ne raccourcir ni préparation, ni vérifications, ni délais ou observations pour gagner du temps au risque de faux positifs, faux négatifs, intermittences, preuves incomplètes ou dépendances entre scénarios. Vérifier que toute optimisation conserve la qualité de preuve.
+
+### DEC-V15-025 — Délais et diagnostic
+
+Dimensionner chaque durée selon la propriété vérifiée, les spécifications et délais métier, les traitements asynchrones, les communications interprocessus et les variations raisonnables de charge. Favoriser les événements et les conditions observables.
+
+| Mécanisme | Règle de conclusion |
+|---|---|
+| Attente positive | Attendre l’événement attendu jusqu’à son échéance justifiée. |
+| Fenêtre négative | Surveiller pendant toute la période où l’événement interdit pourrait survenir. Ne jamais l’abréger arbitrairement. Une seconde sans doublon dans T-055 ne prouve rien au-delà. |
+| Plafond de sécurité | Borner une opération bloquée. Un dépassement impose un diagnostic du banc, des prérequis et du produit avant attribution. |
+
+Distinguer échec fonctionnel, incident technique et preuve insuffisante. Une absence d’événement sur une fenêtre insuffisante reste inconclusive.
+
+### DEC-V15-026 — État initial
+
+Établir et vérifier les préconditions de chaque scénario. Selon les besoins, réinitialiser les états applicatifs ou sessions, vider les caches, effacer les données applicatives de test, redémarrer les applications ou processus, ou réinitialiser l’émulateur. Limiter ces opérations aux ressources de test autorisées, après contrôle de la cible. Aucune opération N3 sur matériel physique.
+
+Ne pas partager d’état par gain de temps. Préserver les données utiles pendant un scénario de persistance, cache ou restauration. Rendre les scénarios indépendants de leur ordre autant que possible et documenter les dépendances résiduelles.
+
+## 6. État des preuves et limites
+
+La preuve de référence N1 comprend 50 TU réussis et la mesure JaCoCo du périmètre JVM. Pour N2, cinq expériences de faisabilité ont été rejouées après regroupement. La suite N2 définitive reste à définir et à autoriser. Avant T-055, N3 disposait d’un AVD API 35 et d’un smoke test d’instrumentation réussi sans preuve de routage. T-055 a ensuite démontré le routage sur deux passages dans un même démarrage API 35. Ces résultats complètent les simulations Robolectric sans valider une suite définitive ni la compatibilité constructeur. N4 reste partiellement couvert par la recette historique et l’usage quotidien. La coexistence téléphone/AVD reste à vérifier. [Audit des tests](AUDIT_V1_5_TESTS.md) · [Regroupement et résultats](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md)
 
 L’installation des outils de développement et de test nécessaires est autorisée dans les limites fixées par l’utilisateur. Les dépendances de test restent hors de l’APK de production. Les choix relatifs à la fixture MediaSession, au simulateur N3 et aux frameworks complémentaires restent à valider. OxygenOS et la Garmin nécessitent des preuves matérielles pour les comportements qui en dépendent.
 
@@ -61,7 +83,7 @@ Le skill applique ce référentiel et les règles permanentes du projet. Les dé
 | Décision | Portée actuelle |
 |---|---|
 | DEC-V15-001 | Pour les scénarios fonctionnels hors matériel physique, considérer l’accès aux MediaSession comme acquis. Les essais spécifiques aux autorisations gardent leurs propres preuves. |
-| DEC-V15-002 | Le projet de tests consomme le produit de façon indépendante. L’organisation en dépôt voisin a servi au POC. Le regroupement demandé conserve cette indépendance de compilation et place les deux projets dans un dépôt Git unique. |
+| DEC-V15-002 | Le projet de tests consomme le produit de façon indépendante. L’organisation en dépôt voisin a servi au POC. Le regroupement réalisé conserve cette indépendance de compilation et place les deux projets dans un dépôt Git unique. |
 | DEC-V15-003 | JUnit 4 est accepté temporairement pour Robolectric. Les N1 restent sous Maven et JUnit Jupiter. La [veille permanente](TECHNICAL_WATCH.md) suit les possibilités de migration. |
 | DEC-V15-004 | Gradle est autorisé dans le projet de tests. La chaîne APK et les N1 restent en place. Robolectric est retenu pour les N2 dans le cadre de la pyramide définie ci-dessus. |
 | DEC-V15-005 | Les instructions et les skills communs ont une source unique à la racine Git. Les compléments de test restent propres à `tests/`. |
@@ -74,7 +96,7 @@ Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix tec
 
 Le OnePlus sous OxygenOS 15 et les périphériques de l’utilisateur constituent la référence actuelle, révisable en cas de changement de matériel. Sa compatibilité bloque la livraison finale. L’émulation exacte reste facultative. L’automatisation réduit la recette manuelle et N4 conserve tout comportement critique insuffisamment reproduit. Aucun scénario supprimé.
 
-Découpler les scénarios N3 du profil Android pour faire apparaître les incompatibilités. Hors référence, documenter chaque écart sans affaiblir les assertions. Compatibilité et correction facultatives, étude et arbitrage utilisateur avant tout refactoring de compatibilité.
+Découpler les scénarios N3 du profil Android pour faire apparaître les incompatibilités. Hors référence, documenter chaque écart sans affaiblir les assertions. Compatibilité et correction facultatives, étude et arbitrage utilisateur avant toute adaptation ou refactorisation de compatibilité.
 
 | Preuve à maintenir ou compléter | Niveau privilégié | Limite |
 |---|---|---|
