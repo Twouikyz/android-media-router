@@ -1,6 +1,6 @@
 # Media Routeur — Stratégie de tests V1.5
 
-Révision 1.2 — 14 décembre 2026
+Révision 1.3 — 14 décembre 2026
 
 ## 1. Périmètre et références
 
@@ -88,9 +88,28 @@ Le skill applique ce référentiel et les règles permanentes du projet. Les dé
 | DEC-V15-004 | Gradle est autorisé dans le projet de tests. La chaîne APK et les N1 restent en place. Robolectric est retenu pour les N2 dans le cadre de la pyramide définie ci-dessus. |
 | DEC-V15-005 | Les instructions et les skills communs ont une source unique à la racine Git. Les compléments de test restent propres à `tests/`. |
 | DEC-V15-006 | L’exécution du POC Robolectric a été autorisée pour établir la faisabilité. Cette autorisation ne déclenche pas la mise en œuvre de la suite N2 définitive. |
-| Séquencement de la dette | Achever la faisabilité, mettre en place et valider la stratégie de tests, puis traiter ARCH-001 à ARCH-008 au sein de la V1.5. Soumettre les corrections au périmètre d’approbation propre à chacune, puis effectuer la recette finale exhaustive. [Constats de l'audit](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) · [Suivi de la dette](TECHNICAL_DEBT_V1_5.md) |
+| Dette V1.5 | Conserver les [constats de l’audit](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-observations) et les huit éléments ouverts du [registre](TECHNICAL_DEBT_V1_5.md). Chaque correction requiert son approbation propre. |
 
-Les objectifs chiffrés, la matrice détaillée exigences/tests et les choix techniques complémentaires restent à arbitrer.
+### Simulation multimédia validée
+
+Le 14 décembre 2026, l’utilisateur a validé la [synthèse de l’étape 03](FEASIBILITY_V1_5_MEDIA_SIMULATION.md) sur le périmètre démontré. Les décisions suivantes complètent DEC-V15-002 à 006.
+
+- **C en N2.** Conserver Robolectric, le runner JUnit 4 temporaire et le suivi VEILLE-JUNIT-001 dans la [veille technique](TECHNICAL_WATCH.md). Réserver les preuves de livraison effective des commandes aux niveaux capables de les observer.
+- **A en N3.** Réserver le simulateur `com.spotify.music` à un émulateur isolé sans Spotify réel. Utiliser le véritable APK de production non instrumenté. Seul le pilote indépendant s’auto-instrumente. Conserver ADB pour l’orchestration et le couple `MediaController.sendCommand` et `ResultReceiver` pour le contrôle du simulateur. Tout service de contrôle supplémentaire exige une nécessité démontrée.
+- **Alternatives.** B (package distinct) reste en réserve. D (Spotify réel sur émulateur) est un complément facultatif hors du socle obligatoire. Les preuves physiques N4 restent requises.
+- **Environnement et produit.** Android 15/API 35 constitue le profil N3 initial, révisable selon la veille et les validations applicables. Préserver l’indépendance des chaînes APK, Maven N1 et Gradle N2/N3. Toute modification du produit destinée à faciliter les tests exige une nécessité démontrée, une étude préalable et la validation de l’utilisateur.
+
+Les [limites de l’étude](FEASIBILITY_V1_5_MEDIA_SIMULATION.md#6-limites-classées-par-impact) sont acceptées pour la clôture uniquement. Appliquer DEC-V15-024 à 026 lors de la conception des suites, en particulier pour les délais, l’isolation des états et caches et la stabilité des répétitions. La fiabilité prime sur la durée. Préserver le matériel physique sans présumer la coexistence téléphone/AVD. Les lacunes fonctionnelles, la portabilité et les preuves N4 restent à couvrir selon leur périmètre.
+
+### Séquencement de la V1.5
+
+1. Étude de faisabilité de la simulation multimédia terminée et validée par l’utilisateur.
+2. Construire la matrice exhaustive des exigences V0/V1 et des preuves N1 à N4. Attendre une instruction distincte avant toute préparation ou conception de `docs/TEST_COVERAGE_MATRIX_V1_5.md`.
+3. Mettre en place et valider les suites définitives. Le détail des scénarios, les éventuels objectifs chiffrés et les choix complémentaires restent à arbitrer.
+4. Traiter la dette technique V1.5.
+5. Exécuter la recette finale exhaustive N1 à N4 sur la candidate.
+6. Obtenir la validation explicite de l’utilisateur pour la version finale.
+7. Créer le tag Git final sur le commit validé, le publier et vérifier la référence distante.
 
 ## Référence matérielle et portabilité N3
 

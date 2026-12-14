@@ -1,7 +1,7 @@
 # Media Routeur — Dette technique V1.5
 
 - Création le 13 décembre 2026
-- Révision 1.2 du 14 décembre 2026
+- Révision 1.3 du 14 décembre 2026
 - Statut : registre ouvert ; traitement différé au sein de la V1.5.
 - Référence de non-régression : V1.0, commit `f1aa06a`.
 - Base de l'audit architectural : `436ffbaf16323ff1b995c0dcea9cdd7e466989d5`.
@@ -12,8 +12,8 @@ La dette technique identifiée lors de l'audit architectural sera traitée dans 
 
 Ordre retenu :
 
-1. Clore l'étude de faisabilité de la simulation multimédia après examen des [résultats N2](FEASIBILITY_V1_5_ROBOLECTRIC.md) et [N3](FEASIBILITY_V1_5_N3.md).
-2. Mettre en place et valider la stratégie de tests V1.5, avec les moyens de simulation retenus et approuvés.
+1. [Étude de faisabilité](FEASIBILITY_V1_5_MEDIA_SIMULATION.md) terminée et validée par l’utilisateur sur le périmètre démontré.
+2. Suivre le [séquencement de la stratégie V1.5](TEST_STRATEGY_V1_5.md#séquencement-de-la-v15) en construisant, sur instruction distincte, la matrice de couverture avant la mise en place et la validation des suites définitives.
 3. Reprendre le présent registre et traiter la dette technique identifiée, toujours dans la V1.5, en s'appuyant sur les nouvelles preuves automatisées.
 4. Effectuer la recette finale exhaustive N1 à N4 de la candidate V1.5.
 5. Obtenir la validation explicite de l'utilisateur, puis créer le tag final sur le commit validé, le publier sur GitHub et vérifier la référence distante.
@@ -53,7 +53,7 @@ L'[audit architectural](AUDIT_V1_5_ARCHITECTURE.md#registre-des-écarts-et-obser
 - **N2** — Les cinq expériences [Robolectric T-053](FEASIBILITY_V1_5_ROBOLECTRIC.md) ont été [rejouées après regroupement T-054](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md). Elles couvrent notamment la découverte des sessions, des callbacks contrôlés et le temps logique. Les Shadows utilisés ne prouvent ni la propagation jusqu'au callback de la session, ni le nombre exact ou l'ordre réel des appels au transport.
 - **N3** — Le [POC hybride T-055](FEASIBILITY_V1_5_N3.md) a démontré le routage vers une cible simulée sur deux passages dans un même démarrage d'émulateur API 35. Il a notamment exercé Play/Pause, la publication du trio, le refus de Suivant en présence de plusieurs sessions et le renouvellement du token. La portabilité reste partiellement démontrée. Spotify réel, OxygenOS et les périphériques physiques restent hors de cette preuve.
 
-Ces observations réduisent la lacune de preuve ARCH-008. Elles ne suffisent pas à établir la couverture des cycles, transitions et délais dans tous les cas du registre. Elles ne valent ni validation des suites définitives, ni clôture de la faisabilité ou d'un élément ARCH.
+Ces observations réduisent la lacune de preuve ARCH-008. Elles ne suffisent pas à établir la couverture des cycles, transitions et délais dans tous les cas du registre. La clôture de la faisabilité ne valide aucune suite définitive et ne clôt aucun élément ARCH.
 
 ### Répartition proposée, à confirmer lors de la validation de la stratégie
 

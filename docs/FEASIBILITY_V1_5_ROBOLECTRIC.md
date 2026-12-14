@@ -6,7 +6,7 @@ Ce rapport décrit l’organisation historique du POC indépendant. Pour l’org
 
 Robolectric exécute des composants Android de Media Routeur dans une JVM JDK 21 avec Android 15/API 35. Cinq expériences passent, dont une exécution hors connexion dans l’ordre inverse. Les assertions portent sur le code produit et ses ressources. Les Shadows suffisent pour la découverte des sessions, les callbacks contrôlés et le temps logique. La propagation d’une commande jusqu’au callback d’une MediaSession, le nombre exact d’appels au transport et l’ordre réel des appels restent sans preuve avec les Shadows standards utilisés.
 
-Ce résultat autorise une décision sur la faisabilité. La suite N2 définitive, les arbitrages et la recette restent à valider. Play/Pause et FAI-V1-006 demeurent bloquants pour toute évolution du produit. Le registre ARCH-001 à ARCH-008 reste ouvert. [Architecture](ARCHITECTURE.md) · [Audit architectural](AUDIT_V1_5_ARCHITECTURE.md) · [Dette technique](TECHNICAL_DEBT_V1_5.md)
+À la clôture de l’[étape 03](FEASIBILITY_V1_5_MEDIA_SIMULATION.md), l’utilisateur a confirmé Robolectric en N2 et le maintien temporaire du runner JUnit 4. La suite N2 définitive et la recette restent à valider. Play/Pause et FAI-V1-006 demeurent bloquants pour toute évolution du produit. Le registre ARCH-001 à ARCH-008 reste ouvert. [Architecture](ARCHITECTURE.md) · [Audit architectural](AUDIT_V1_5_ARCHITECTURE.md) · [Dette technique](TECHNICAL_DEBT_V1_5.md)
 
 ## Références Git et périmètre
 
@@ -102,7 +102,7 @@ Au premier essai, la configuration par défaut de JaCoCo a produit un rapport à
 
 Le codec `MetadataCacheFile` reste principalement couvert en N1. Le chemin Android `getNoBackupFilesDir()`, le stockage de l’AVD et le comportement de mise à jour peuvent recevoir une preuve N3.
 
-## Coûts et décision proposée
+## Coûts et propositions historiques du POC
 
 - **Faible** pour conserver les montages de conversion, découverte, événement injecté et temps simulé. **Moyen** pour passer à des scénarios N2 de cycle ou d’intégration plus complets et maintenir le couple wrapper/AGP/Robolectric. L’usage d’une matrice de versions épinglées et d’un cache préchauffé limite les écarts entre postes.
 - **Élevé** pour reproduire des interactions Binder, l’arbitrage natif des sessions ou la réception de touches matérielles au niveau N2. Garder des preuves N3/N4 pour ces cas est proposé. Une fixture média N3 reste une décision distincte.

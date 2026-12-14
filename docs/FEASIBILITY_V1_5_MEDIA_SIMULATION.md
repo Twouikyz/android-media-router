@@ -1,14 +1,14 @@
 # Media Routeur V1.5 — Faisabilité de la simulation multimédia
 
-Étape 03 · 14 décembre 2026 · Synthèse sur la base de `95a6d77` · **Clôture proposée, en attente de validation utilisateur**
+**Étape 03 terminée et validée par l’utilisateur le 14 décembre 2026.** La validation porte sur le périmètre démontré dans la synthèse `c0590b3`, établie sur la base de `95a6d77`.
 
-## 1. Décision proposée
+## 1. Décision validée
 
 **Retenir ensemble C pour les intégrations JVM et A pour les échanges entre processus sur émulateur isolé.** Le premier niveau permet de contrôler les entrées et l’horloge des adaptateurs. Le second permet de compter les commandes effectivement reçues par une session Android et de distinguer leur réception de la confirmation de lecture. Les expériences ont utilisé le produit existant. Aucun changement de production nécessaire à cette combinaison n’a été identifié.
 
 Le point décisif est observable. Dans [F05.4](FEASIBILITY_V1_5_ROBOLECTRIC.md), la dernière action change mais le callback de session reçoit zéro commande. Dans [T-055](../test-results/test055_n3_result.txt), après remise à zéro, le journal de la cible contient Pause, Play, Suivant, Précédent, numérotés de 1 à 4, avec des temps strictement croissants. Cette différence justifie le coût du N3 pour les propriétés de livraison. Elle ne démontre ni l’équivalence avec Spotify ni la couverture complète de Play/Pause.
 
-La décision porte sur les moyens de preuve. Les POC restent exploratoires. La [stratégie](TEST_STRATEGY_V1_5.md) retient déjà Robolectric et autorise temporairement JUnit 4. Le maintien du dispositif N3 et le périmètre des suites définitives restent à arbitrer. La recette V0/V1 demeure ouverte.
+L’utilisateur accepte les limites de la section 6 pour clore l’étude. Elles restent à prendre en compte pendant la conception et la mise en place des suites définitives. Aucun POC supplémentaire n’est demandé. La [stratégie](TEST_STRATEGY_V1_5.md) consigne les choix validés. Les suites définitives restent à construire et à valider. La recette fonctionnelle V0/V1 demeure ouverte.
 
 ## 2. Comparaison des quatre solutions
 
@@ -38,7 +38,7 @@ Les coûts de mise en œuvre et d’entretien sont des estimations relatives. Po
 | F09 · Portabilité Android | Partiellement démontrée | [Profil externalisé](SETUP_V1_5.md#poc-n3-t-055) et [bilan F09](FEASIBILITY_V1_5_N3.md). Le pilote est indépendant du numéro de série. Seule l’image Android 15/API 35 a été exercée. |
 | F10 · Émulation exacte du constructeur | Non démontrée, optionnelle en N3 | [Limites de l’AVD](AUDIT_V1_5_ENVIRONMENT.md) et [référence matérielle](TEST_STRATEGY_V1_5.md#référence-matérielle-et-portabilité-n3). Aucune image constructeur équivalente évaluée. L’AVD standard ne reproduit ni OxygenOS ni la montre physique. La preuve N4 reste obligatoire. |
 
-## 4. Architecture recommandée et preuves disponibles
+## 4. Architecture retenue et preuves disponibles
 
 Dans le [dépôt Git unique](REPORT_V1_5_TEST_PROJECT_INTEGRATION.md), conserver les responsabilités de l’[architecture produit](ARCHITECTURE.md) et les chaînes indépendantes décrites dans la [procédure](SETUP_V1_5.md).
 
@@ -118,11 +118,13 @@ L’[audit architectural](AUDIT_V1_5_ARCHITECTURE.md) conserve les qualification
 | ARCH-007 | Décisions et erreurs N1, utilisation et coût des lectures d’état N2/N3 avant toute simplification. |
 | ARCH-008 | Inventaire des frontières réellement couvertes, notamment assemblage, Binder et affichage, complété par les preuves physiques N4 requises. Les POC réduisent la lacune sans la clore. |
 
-Maintenir l’ordre validé. Après clôture explicite de la faisabilité, mettre en place et valider la stratégie de tests. Traiter ensuite la dette V1.5 avec les approbations propres à chaque élément et conserver son historique selon DEC-V15-029. Puis effectuer la recette exhaustive N1 à N4 de la candidate, obtenir la validation utilisateur et publier et vérifier le tag final.
+Le [séquencement validé](TEST_STRATEGY_V1_5.md#séquencement-de-la-v15) réserve le traitement de la dette à la période suivant la validation des suites définitives. Chaque intervention reste soumise à son approbation propre et à la conservation de son historique selon DEC-V15-029.
 
-## 8. Arbitrages et préparation de la prochaine étape
+## 8. Clôture et prochaine étape
 
-**Décisions demandées** — Valider la clôture de la faisabilité sur le périmètre démontré, confirmer A avec pilote auto-instrumenté et protocole hybride en complément de C, conserver B en réserve et D hors du socle obligatoire. Autoriser ensuite la préparation de la matrice de couverture. Les choix détaillés de scénarios, d’outillage complémentaire et d’éventuels objectifs chiffrés restent à soumettre avant mise en œuvre.
+**Arbitrages validés.** A et C constituent le socle retenu. B reste en réserve et D demeure une possibilité complémentaire optionnelle. L’utilisateur confirme le pilote indépendant auto-instrumenté et le protocole hybride de la section 4. Aucun service de contrôle supplémentaire sans nécessité démontrée.
+
+La prochaine étape portera sur la matrice exhaustive des exigences et des preuves N1 à N4. Le livrable envisagé est `docs/TEST_COVERAGE_MATRIX_V1_5.md`. Sa préparation et sa conception attendent une instruction distincte. Les choix détaillés de scénarios, d’outillage complémentaire et d’éventuels objectifs chiffrés restent à soumettre avant mise en œuvre.
 
 La prochaine étape devra rapprocher les exigences, règles, cas d’utilisation, cas limites et critères d’acceptation classés des [spécifications V0](SPECIFICATIONS.md) et [V1](SPECIFICATIONS_V1.md) avec le [plan de tests](TEST_PLAN.md), le [bilan manuel](recette000_bilan.md), les trois audits, le registre, les rapports et les traces cités ici. Examiner les assertions de [RelayTest](../app/tests/src/com/androidmediarouter/app/application/RelayTest.java), [MetadataTrackerTest](../app/tests/src/com/androidmediarouter/app/application/MetadataTrackerTest.java), [MetadataCacheFileTest](../app/tests/src/com/androidmediarouter/app/application/MetadataCacheFileTest.java), [Robolectric053Test](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java) et du pilote N3. Distinguer les exigences applicables des observations et dispenses limitées à une version.
 

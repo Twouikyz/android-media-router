@@ -1,6 +1,6 @@
 # Étape 03 — POC N3 T-055
 
-**Conclusion proposée** — retenir le mécanisme hybride sur API 35. Deux exécutions réussies dans un même démarrage vierge. Validation utilisateur en attente.
+**Décision à la clôture de l’[étape 03](FEASIBILITY_V1_5_MEDIA_SIMULATION.md)** — mécanisme hybride validé par l’utilisateur, API 35 retenue comme profil initial. Deux exécutions réussies dans un même démarrage vierge.
 
 ## Cadre expérimental
 
@@ -47,4 +47,4 @@ L’effort principal est la préparation système (clé ADB, démarrage vierge, 
 
 Durées en secondes sur le passage final, caches Gradle chauds. Compilation 7,061, vérification 1,083, démarrage 64,717, préparation 10,064. Réinitialisation et écran 3,833 puis 2,667. Instrumentation 10,020 puis 11,391. Collecte 2,334 puis 0,206. Aucun essai de stabilité prolongé.
 
-Arbitrage demandé avant toute suite définitive sur le maintien du pilote auto-instrumenté et du simulateur de même package, puis sur la portée des scénarios à industrialiser. Spotify réel, Garmin, Bluetooth et autres images hors étude. Aucun besoin de modifier le produit identifié. Toute adaptation de compatibilité supplémentaire reste soumise à étude et décision utilisateur.
+Le maintien du pilote auto-instrumenté et du simulateur de même package sur émulateur isolé a été validé après le POC. La portée des scénarios à industrialiser reste à arbitrer. Spotify réel, Garmin, Bluetooth et autres images hors étude. Aucun besoin de modifier le produit identifié. Toute adaptation de compatibilité supplémentaire reste soumise à étude et décision utilisateur.
