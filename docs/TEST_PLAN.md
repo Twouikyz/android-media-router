@@ -1,6 +1,6 @@
 # Media Routeur — Plan de tests V1.5
 
-**Plan soumis à validation · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Ce plan propose les opérations et les critères de sortie des lots. Leur mise en œuvre demande une instruction distincte. Aucune candidate désignée.
+**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. La préparation documentaire est terminée. Le lot 1 est engagé. Les jalons intermédiaires et les instructions distinctes pour les lots suivants restent nécessaires. Aucune candidate désignée.
 
 [Préparation](#préparation) · [Lot 1](#lot-1) · [Lot 2](#lot-2) · [Lot 3](#lot-3) · [Lot 4](#lot-4) · [Lot 5](#lot-5) · [Livraison](#livraison)
 
