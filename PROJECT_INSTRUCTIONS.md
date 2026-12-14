@@ -4,7 +4,7 @@ L'utilisateur est un ingénieur développeur expérimenté. Il maîtrise la prog
 
 ## Organisation des documents de référence
 
-Dans le dépôt Git, les documents de référence du projet sont stockés dans le répertoire `docs/`, situé à la racine du dépôt.
+Ces instructions permanentes s’appliquent à toutes les versions du produit. Les identifiants de décision indiquent leur origine. Les référentiels propres à chaque version et les documents techniques sont regroupés dans `docs/`.
 
 - `docs/ARCHITECTURE.md` : architecture technique, organisation des composants, responsabilités, interfaces et décisions architecturales.
 - `docs/SPECIFICATIONS.md` : spécifications fonctionnelles initiales.
@@ -12,6 +12,7 @@ Dans le dépôt Git, les documents de référence du projet sont stockés dans l
 - `docs/TEST_STRATEGY_Vx.md` : stratégie de tests applicable à la version concernée.
 - `docs/FEASIBILITY_*.md` : études et rapports de faisabilité.
 - `docs/TECHNICAL_WATCH.md` : veille technique permanente et journal des vérifications.
+- `docs/TECHNICAL_DEBT_Vx.md` : registres de dette technique par version, dont le [registre V1.5](docs/TECHNICAL_DEBT_V1_5.md).
 
 Avant toute intervention, identifier et consulter les documents de référence applicables à la version et au périmètre concernés.
 
@@ -27,26 +28,27 @@ En cas d'incohérence entre les documents de référence, signaler le conflit et
 - Vérifier les contraintes des API Android dans la documentation officielle.
 - Privilégier la maintenabilité, la fiabilité et la simplicité.
 - Éviter la surarchitecture et les dépendances inutiles.
-- Ne pas commencer une implémentation sans validation de sa faisabilité.
+- Avant toute implémentation, présenter les conclusions de l’étude de faisabilité, ses limites et les choix proposés, puis obtenir la validation explicite de l’utilisateur. La réussite d’un prototype ne vaut pas autorisation de mise en œuvre.
 - Identifier les risques, les limitations et les décisions restant à prendre.
-- Consigner toute décision utilisateur de portée permanente dans le référentiel qui en a la responsabilité. Les rapports conservent les preuves et les décisions propres à une étape. Une proposition reste en attente d’approbation explicite.
+- Intégrer chaque décision utilisateur validée de portée permanente au référentiel responsable et vérifier sa présence dans le commit publié. Les rapports conservent les preuves et les décisions propres à une étape. Une proposition reste en attente d’approbation explicite.
 
 À la fin de chaque étape, produire un livrable exploitable par l'agent chargé de l'étape suivante.
 
 ## Organisation du dépôt et des chaînes de compilation
 
 - `app/` contient le produit, sa chaîne de compilation APK et les N1 actuels sous Maven et JUnit Jupiter.
-- `tests/` est un projet Gradle autonome autorisé pour les intégrations N2 et les composants N3 autorisés, dont le POC T-055. Il consomme le produit en lecture seule. La chaîne APK et les N1 restent indépendants de Gradle et des dépendances de test de ce projet. L’autorisation d’outillage ne déclenche aucun nouveau chantier.
-- Les instructions communes sont à la racine, les compléments de test dans `tests/AGENTS.md` et les skills communs dans `.agents/skills/`. Les références et rapports sont regroupés dans `docs/`. Les résultats bruts générés restent dans leurs sorties de build respectives, séparés par niveau.
+- `tests/` est le projet Gradle autonome des intégrations N2 et des composants N3 autorisés. Il consomme le produit en lecture seule. La chaîne APK et les N1 restent indépendants de Gradle et des dépendances de ce projet. L’autorisation d’outillage ne déclenche aucun nouveau chantier.
+- Mutualiser les instructions à la racine dans ce fichier et [AGENTS.md](AGENTS.md), et les skills dans `.agents/skills/`. Réserver [tests/AGENTS.md](tests/AGENTS.md) aux compléments du projet autonome. Appliquer le [skill commun de stratégie de tests](.agents/skills/media-router-test-strategy/SKILL.md) et la stratégie de la version concernée.
+- Conserver les résultats bruts de compilation et de test dans les sorties propres à chaque niveau. Pour les preuves versionnées, appliquer la [règle de stockage et de nommage](#résultats-de-tests).
 
 ## Workflow Git et validation
 
-Pour chaque instruction qui entraîne des modifications versionnées, suivre cet ordre :
+Le commit et le push sont obligatoires pour chaque instruction entraînant des modifications versionnées. Respecter l’ordre suivant.
 
 1. Réaliser les modifications autorisées et préserver les changements préexistants hors périmètre.
 2. Exécuter les vérifications et les tests requis par la stratégie applicable.
 3. Créer le commit sur la branche de travail.
-4. Pousser le commit vers le dépôt GitHub configuré, puis vérifier que la branche distante contient le commit livré.
+4. Pousser le commit vers le dépôt GitHub configuré, puis vérifier que la branche distante contient le commit livré et que son arbre Git contient les fichiers attendus.
 5. Présenter le rapport avec le commit, la branche, le résultat du push et les preuves disponibles. En cas d’échec du push, signaler le blocage et son motif. Tout push forcé ou toute réécriture de l’historique distant exige une autorisation explicite.
 6. Attendre la validation explicite de l’utilisateur avant de franchir le jalon suivant.
 
@@ -58,14 +60,22 @@ Déposer les résultats versionnés exclusivement dans `test-results/` à la rac
 
 ## Compatibilité et qualité des preuves
 
-Ces règles valent pour toutes les versions. La compatibilité avec le matériel de référence en vigueur conditionne la validation finale. Documenter son évolution lors de tout changement de téléphone, de système ou de périphériques. La stratégie applicable précise la configuration et les preuves N4. Les autres environnements Android sont optionnels. Documenter toute incompatibilité sans affaiblir les assertions. La correction est facultative. Toute adaptation ou refactorisation de compatibilité supplémentaire exige une étude et une validation utilisateur préalables.
+Documenter tout changement de téléphone, de système ou de périphériques dans la stratégie applicable, avec la configuration de référence en vigueur et les preuves N4 requises. Toute incompatibilité avec cet environnement bloque la validation finale.
+
+Documenter toute incompatibilité détectée sans affaiblir les assertions. Pour les autres environnements Android, la compatibilité et la correction des écarts sont facultatives. Toute adaptation ou refactorisation supplémentaire de compatibilité exige une étude et une validation utilisateur préalables.
 
 - **DEC-V15-024** — La fiabilité prime sur la durée. Optimiser uniquement à qualité de preuve et indépendance constantes.
-- **DEC-V15-025** — Justifier attentes positives, fenêtres négatives et plafonds de sécurité par le comportement attendu et les contraintes techniques. Distinguer défaillance produit et incident de test.
-- **DEC-V15-026** — Maîtriser l’état initial indépendamment de l’ordre. Réinitialiser au besoin dans le périmètre de test autorisé, protéger le matériel physique et préserver les états dont la persistance est vérifiée.
+- **DEC-V15-025** — Dimensionner et justifier séparément les attentes positives, les fenêtres d’observation négatives et les plafonds de sécurité selon les délais métier, les traitements asynchrones, les communications entre processus et la charge. Observer les événements pendant toute la fenêtre négative et borner les conclusions à cette période. Distinguer défaillance produit et incident de test.
+- **DEC-V15-026** — Vérifier l’état initial de chaque scénario et son indépendance vis-à-vis de l’ordre d’exécution. Réinitialiser si nécessaire les ressources de test autorisées, sans toucher au matériel physique. Préserver les états nécessaires aux contrôles de persistance, de cache et de restauration.
 
 ## Veille permanente et changement de version
 
 **DEC-V15-027** — Exécuter la veille, consulter les sources officielles et conserver un historique daté exploitable, même en cas de maintien. Suivre les déclencheurs et le protocole de [veille technique](docs/TECHNICAL_WATCH.md).
 
 **DEC-V15-028** — Pour toute nouvelle montée de version du produit, après validation utilisateur et publication vérifiée du tag final précédent, revoir toutes les tâches de veille, y compris celles ajoutées ultérieurement, avant les choix techniques et toute implémentation. Soumettre le bilan à l’utilisateur et obtenir son accord avant les évolutions proposées. La revue est obligatoire. Aucune migration automatique.
+
+## Historique de la dette technique
+
+**DEC-V15-029** — Dans tout registre actuel ou futur, conserver chaque élément, même après traitement ou clôture. Ne jamais le supprimer, le renuméroter ou remplacer son constat et sa qualification initiaux. Seul le statut évolue. Compléter la fiche par ajouts successifs en conservant les entrées antérieures.
+
+Pour chaque identifiant, consigner chronologiquement les décisions, la solution retenue ou la justification de l’absence de correction, le commit correspondant lorsqu’il existe, les preuves de validation et les risques résiduels éventuels. Pour clore un élément, enregistrer la décision explicite de l’utilisateur et la date de clôture.

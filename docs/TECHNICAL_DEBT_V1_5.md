@@ -1,7 +1,7 @@
 # Media Routeur — Dette technique V1.5
 
 - Création le 13 décembre 2026
-- Révision 1.1 du 14 décembre 2026
+- Révision 1.2 du 14 décembre 2026
 - Statut : registre ouvert ; traitement différé au sein de la V1.5.
 - Référence de non-régression : V1.0, commit `f1aa06a`.
 - Base de l'audit architectural : `436ffbaf16323ff1b995c0dcea9cdd7e466989d5`.
@@ -76,7 +76,7 @@ Utiliser le niveau le moins coûteux offrant une preuve suffisante. Ne pas impos
 
 Après clôture de la faisabilité, mise en place et validation de la stratégie de tests, ouvrir une étape dédiée au traitement de la dette technique V1.5. Pour chaque ARCH-XXX :
 
-1. Relire le code alors en vigueur et les preuves nouvelles ; actualiser la qualification et l'impact.
+1. Relire le code alors en vigueur et les preuves nouvelles. Consigner toute réévaluation datée de la qualification et de l’impact dans l’historique, en conservant la qualification initiale de la section 3.
 2. Définir la correction minimale, son périmètre, les exigences affectées et les tests nécessaires ; obtenir l'approbation avant modification.
 3. En cas de défaut reproduit, appliquer AGENTS.md : test échouant avant correction, correction, rejeu des suites et du scénario manuel applicable.
 4. Exécuter tous les N1 après chaque modification du code. Après les vérifications requises, créer le commit, le pousser sur GitHub et vérifier sa présence sur la branche distante. Présenter le rapport avec le SHA, la branche, le résultat du push et les preuves. Attendre la validation explicite du rapport avant le passage nominal aux N2. Appliquer les jalons N3 et N4 selon la stratégie et les impacts. Arrêter au premier niveau en échec.
@@ -89,7 +89,9 @@ Play/Pause et FAI-V1-006 restent absolument bloquants. Préserver la Clean Archi
 
 ## 6. Statut du registre
 
-| Élément | Statut actuel | Commit de correction / preuves / décision de clôture |
+Appliquer [DEC-V15-029](../PROJECT_INSTRUCTIONS.md#historique-de-la-dette-technique) à chaque fiche. Conserver les huit lignes après clôture. Mettre à jour le statut et compléter la dernière colonne avec un renvoi aux entrées correspondantes de la section 7.
+
+| Élément | Statut actuel | Historique du traitement et de la clôture |
 |---|---|---|
 | ARCH-001 | Ouvert — après stratégie de tests | À renseigner |
 | ARCH-002 | Ouvert — après stratégie de tests | À renseigner |
@@ -101,3 +103,10 @@ Play/Pause et FAI-V1-006 restent absolument bloquants. Préserver la Clean Archi
 | ARCH-008 | Ouvert — chantier stratégie de tests | À renseigner |
 
 La révision 1.1 versionne le registre et précise la portée des preuves historiques. Aucun traitement de dette n'est engagé. Les huit éléments restent ouverts jusqu'à examen des preuves et validation explicite de chaque clôture par l'utilisateur.
+
+## 7. Historique par élément
+
+La révision 1.2 introduit le suivi permanent des décisions. Ajouter une entrée datée par décision ou étape de traitement, sous l’identifiant concerné. Conserver les entrées précédentes et les constats de la section 3, y compris en cas de décision de ne pas corriger.
+
+| Date et identifiant | Décision et justification | Solution ou motif d’absence de correction | Commit éventuel | Preuves de validation | Risques résiduels | Décision explicite de l’utilisateur et date de clôture |
+|---|---|---|---|---|---|---|
