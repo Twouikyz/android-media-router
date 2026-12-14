@@ -1,0 +1,81 @@
+Media Routeur V1.5 — T-061 — Lot 1 — 14 décembre 2026
+Base main 44781f9a4fafb0256263bb1110398ef484d41cb3, V1.0 code 6.
+N1 acceptés (T-060, 69/69). Rectification documentaire préalable de R36 à R40.
+Vérification R22–R40 par nom, ligne Java, preuve T-060 et renvois dans les deux sens (50 associations SC).
+git diff 44781f9 -- app tests : vide. Arbre app/src b39d394e22fbb969505b947131904bcd19b59305 inchangé depuis f147c1c.
+Arbre tests 64677ddc0f7034660b4ff187858c94ae5380c4d8.
+Windows, JDK 21.0.2, Gradle 8.14.4, Robolectric 4.18.1, JUnit 4.13.2, API 35, JaCoCo 0.8.13.
+Depuis la racine PowerShell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+Set-Location tests
+$env:GRADLE_USER_HOME = "$((Get-Location).Path)\.gradle"
+
+Extraits de console et XML capturés avant le passage suivant. Nom de machine omis.
+Chaque SHA-256 concerne le fichier XML brut local avant extraction.
+
+Passage 1 — préparation
+.\gradlew.bat --console=plain :n2:cacheRobolectricSdk :n2:n2Coverage
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+BUILD SUCCESSFUL in 18s
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T19:29:53.177Z" time="3.352">
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="3.255"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.031"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.021"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.022"/>
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.022"/>
+SHA-256 JUnit XML 2CA069AC3B792B8F15326765AE1BF6E11DBC371B8082DF4A84E15216BF7C0C97
+<counter type="INSTRUCTION" missed="2943" covered="1409"/><counter type="BRANCH" missed="375" covered="93"/><counter type="LINE" missed="629" covered="279"/><counter type="COMPLEXITY" missed="326" covered="101"/><counter type="METHOD" missed="114" covered="70"/><counter type="CLASS" missed="8" covered="25"/></report>
+SHA-256 JaCoCo XML 40041D074E55C8E32BC0A87DC1EEB58973F64A3822EE22C79CBA60B6903C8A04
+
+Passage 2 — hors ligne, ordre normal
+.\gradlew.bat --console=plain --offline --rerun-tasks :n2:n2Coverage
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+BUILD SUCCESSFUL in 9s
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T19:30:09.193Z" time="3.162">
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="3.066"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.03"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.022"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.022"/>
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.021"/>
+SHA-256 JUnit XML 31177126A646B2E98F8F02A707DF73E293EDC8AAD6EB884E51B499D3B00CA953
+<counter type="INSTRUCTION" missed="2943" covered="1409"/><counter type="BRANCH" missed="375" covered="93"/><counter type="LINE" missed="629" covered="279"/><counter type="COMPLEXITY" missed="326" covered="101"/><counter type="METHOD" missed="114" covered="70"/><counter type="CLASS" missed="8" covered="25"/></report>
+SHA-256 JaCoCo XML 38EA72C173492B37B2B9FA326515D6EAB838F1F2E9885018E5668C8F90E60278
+
+Passage 3 — hors ligne, ordre inverse
+.\gradlew.bat --console=plain --offline --rerun-tasks -PreverseOrder :n2:n2Coverage
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > frameworkAndProductResources PASSED
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+BUILD SUCCESSFUL in 7s
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T19:30:21.267Z" time="2.802">
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="2.655"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.046"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.04"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.024"/>
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.037"/>
+SHA-256 JUnit XML ED065D77966F74AC85BC22CDB2EA06939CE43E64B63E70462DF8D390CB063672
+<counter type="INSTRUCTION" missed="2943" covered="1409"/><counter type="BRANCH" missed="375" covered="93"/><counter type="LINE" missed="629" covered="279"/><counter type="COMPLEXITY" missed="326" covered="101"/><counter type="METHOD" missed="114" covered="70"/><counter type="CLASS" missed="8" covered="25"/></report>
+SHA-256 JaCoCo XML 8154C82F06FD79B34317DB20BE84EDA092349060E750F10E0ECD32417A6B3331
+
+Les cinq méthodes réussissent dans les deux ordres, sans dépendance d’ordre observée sur ces deux permutations.
+Les trois passages donnent les mêmes compteurs agrégés. Périmètre produit N2 hors R et BuildConfig.
+Q5 vérifie l’ordonnanceur simulé. Q4 laisse la liste des réceptions vide, sans preuve de livraison Binder.
+Ni nouvelle qualification N3/N4 ni recette candidate.
