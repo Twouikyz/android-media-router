@@ -1,0 +1,107 @@
+Media Routeur V1.5 · Lot 3 · T-065 · Jalon N2 du 15 décembre 2026
+Base main 607464d6cd2c2c39ff423b6af502c5017d9c8ceb, arbre initial propre.
+Produit V1.0 code 6, arbre app c4185d5b35650b4a7f4365aa81abdc0278971d64
+Arbre tests/n2 41897d1a771704a68e5e39bbb5a41a5b8ac4d477
+Robolectric053Test.java c90db7f35e709aa5451494aa8e38f1288ac9bf91
+Windows, JDK 21.0.2, Gradle 8.14.4, Robolectric 4.18.1, JUnit 4.13.2, API 35.
+N1 réutilisés hors recette finale sur la base validée T-064, mêmes sources, configuration,
+dépendances et environnement. 86/86, SHA-256 du XML JaCoCo local revérifié
+0624F60F4FC7937F2D696E12981DA91A725889A4599FFAEA25161A1266E09D70
+
+Non-régression avant SC-38 et SC-11. Attendu Q1 à Q10 de docs/TEST_COVERAGE_MATRIX_V1_5.md
+une fois chacun par passage, sans omission, échec ni erreur, inversion exacte des rejeux.
+Aucun test ajouté, modifié ou retiré. Aucune manipulation d'appareil.
+PowerShell depuis la racine pour chaque passage, avec les variables suivantes
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+
+Archives locales par passage dans tests/n2/build/test065/{1,2,3}/
+Extraits Gradle, XML JUnit et JaCoCo. Temps XML en secondes, horodatage UTC.
+JUnit et JaCoCo indiquent les SHA-256 des XML bruts. Codes de sortie 0.
+
+Passage 1
+Set-Location tests
+.\gradlew.bat --console=plain :n2:cacheRobolectricSdk :n2:n2Coverage
+> Task :n2:testDebugUnitTest
+BUILD SUCCESSFUL in 8s
+29 actionable tasks: 2 executed, 27 up-to-date
+tests=10 skipped=0 failures=0 errors=0 time=4.739 timestamp=2026-12-15T13:12:01.771Z
+CASE cancellationAtBoundaryLeavesNoLateTask 2.613
+CASE changingCapabilitiesAndReplacementDetachOldController 0.106
+CASE commandsAndControlledCallbacks 0.038
+CASE frameworkAndProductResources 0.019
+CASE menuRefreshesOnReturnFromSettingsAndDetachesOldView 1.847
+CASE metadataLifecycleFailureLogsNoPayloadAndAllowsRelease 0.025
+CASE productionStateConversion 0.022
+CASE publicTrioReplacesFallbackWithoutChangingPlayback 0.027
+CASE schedulerUsesControlledClockAndCancellation 0.02
+CASE sessionDiscoveryThroughBothProductionAdapters 0.02
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+JUnit 58C5BC910926F5005FB4579FDF8D6021A20D7485DC9E3CFC4EFD4FBE97A58C6E
+JaCoCo CF25C4B2F594B1B8ED7C068ABA6BA37E9DA889ADC677D41BD31EA6AD1EF3BABD
+
+Passage 2
+Set-Location tests
+.\gradlew.bat --console=plain --offline --rerun-tasks :n2:n2Coverage
+> Task :n2:testDebugUnitTest
+BUILD SUCCESSFUL in 9s
+28 actionable tasks: 28 executed
+tests=10 skipped=0 failures=0 errors=0 time=4.961 timestamp=2026-12-15T13:12:16.026Z
+CASE cancellationAtBoundaryLeavesNoLateTask 2.779
+CASE changingCapabilitiesAndReplacementDetachOldController 0.097
+CASE commandsAndControlledCallbacks 0.034
+CASE frameworkAndProductResources 0.019
+CASE menuRefreshesOnReturnFromSettingsAndDetachesOldView 1.92
+CASE metadataLifecycleFailureLogsNoPayloadAndAllowsRelease 0.022
+CASE productionStateConversion 0.019
+CASE publicTrioReplacesFallbackWithoutChangingPlayback 0.027
+CASE schedulerUsesControlledClockAndCancellation 0.022
+CASE sessionDiscoveryThroughBothProductionAdapters 0.02
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+JUnit 7B9F5F46783E63BCDF45BA695C3EBFDCE06F609CAAD5CF8536620564999A3CEF
+JaCoCo 1F056072429AB40AF78A0B741973E57B36F0998385B8D1091E8BC5442405A43B
+
+Passage 3
+Set-Location tests
+.\gradlew.bat --console=plain --offline --rerun-tasks -PreverseOrder :n2:n2Coverage
+> Task :n2:testDebugUnitTest
+BUILD SUCCESSFUL in 9s
+28 actionable tasks: 28 executed
+tests=10 skipped=0 failures=0 errors=0 time=4.957 timestamp=2026-12-15T13:12:29.097Z
+CASE sessionDiscoveryThroughBothProductionAdapters 2.526
+CASE schedulerUsesControlledClockAndCancellation 0.039
+CASE publicTrioReplacesFallbackWithoutChangingPlayback 0.052
+CASE productionStateConversion 0.022
+CASE metadataLifecycleFailureLogsNoPayloadAndAllowsRelease 0.023
+CASE menuRefreshesOnReturnFromSettingsAndDetachesOldView 2.202
+CASE frameworkAndProductResources 0.023
+CASE commandsAndControlledCallbacks 0.029
+CASE changingCapabilitiesAndReplacementDetachOldController 0.022
+CASE cancellationAtBoundaryLeavesNoLateTask 0.019
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+JUnit F5D8EC1C39E2468C7D06F346E7C7D428A0E45FB9F59B22EB18CEC875FF099311
+JaCoCo 403C2C096AD92514679082DC49A23454D246A5E88BC8C23D19D643E028D0BC78
+
+Ordre observé Q7 Q6 Q4 Q1 Q10 Q9 Q2 Q8 Q5 Q3 puis identique puis inverse.
+30 exécutions réussies pour 10 tests distincts. Aucune différence de verdict observée.
+JaCoCo N2 sur les classes produit hors R, R$* et BuildConfig, suite exclue.
+T-063 → T-065, lignes 459 → 459 / 908, branches 193 → 193 / 468,
+méthodes 106 → 106 / 184. Avertissement de fonctions Gradle dépréciées.
+Aucune preuve Binder ou de démarrage indépendant par Robolectric.
+N3 en attente de validation utilisateur de T-065. N4 hors périmètre.
