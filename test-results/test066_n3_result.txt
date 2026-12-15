@@ -1,0 +1,215 @@
+Media Routeur V1.5 · T-066 · 15 décembre 2026 · Lot 3 · N3 SC-38 et SC-11
+main 1d55df6a78ddf25b4bfbecf0948fddc8fc1c33d5, arbre initial propre.
+T-064 N1 et T-065 N2 validés et réutilisés à périmètre inchangé, hors recette.
+Windows, JDK 21.0.2, Gradle 8.14.4, Android Emulator 37.3.10, profil api35.psd1.
+Android 15 API 35 x86_64 Google Play rév. 9, utilisateur 0. Produit V1.0 code 6.
+Compilateur avertissant que l'API 35 dépasse l'API 34 prise en charge.
+Aucune modification de code ou de dépendance. Aucune opération sur téléphone.
+
+Depuis la racine, environnement de docs/SETUP_V1_5.md.
+powershell -NoProfile -File tests/n3/run.ps1 -Serial emulator-5556 -Refusals
+Sortie 0, témoins valides et 13 refus synthétiques. Les six de T-055 (série physique,
+virtualisation, AVD, API, démarrage, empreinte), autre émulateur, cible déjà présente,
+intrus hors ligne, cible hors ligne, marqueur absent, code nul et marqueur double.
+Deux invocations PowerShell distinctes de la même commande, une par profil temporaire
+& .\tests\n3\run.ps1 -Serial emulator-5556
+Script inchangé. Aucun paquet du trio dans les inventaires initiaux. ADB dédié 5041.
+Contrôles préalables par l'orchestrateur, puis installation sans remplacement et comparaison
+des SHA-256 locaux/installés. Les lignes verified identifient les trois paires.
+Certificats dans l'ordre construction produit, simulateur, produit, pilote.
+Les empreintes d'APK ne valent que pour la construction correspondante.
+
+Captures auxiliaires depuis PowerShell (Set-PSBreakpoint -Action sans arrêt sur run.ps1).
+L169 après inventaire, profil temporaire et cat /proc/sys/kernel/random/boot_id.
+L221 juste avant instrumentation, adb -P 5041 -s emulator-5556 logcat -b events -v monotonic
+en continu, /proc/uptime, PID du relais et lecture de shared_prefs/relay.xml via run-as.
+L223 après instrumentation, contrôle du lecteur actif et des PID. Empreintes calculées après arrêt.
+Contrôles de sortie hors script, profil disparu, lecteur terminé et arrêt du serveur
+dédié après inventaire vide. Fichiers bruts locaux dans app/build/test066_1 et test066_2.
+Les empreintes ci-dessous sont celles des fichiers bruts. Extraits et calculs hors ligne.
+Les temps de logcat sont indicatifs. Les durées précises proviennent du pilote et
+du simulateur (elapsedRealtimeNanos). Contenu de chaque ligne de phase
+action | départ ns | fin ns | stimulus → réception ms | stimulus → verdict ms | taille finale
+J0 initial vide conditionné par ps -A sans simulateur, absence de session et profil neuf.
+Les J0 suivants sont les préfixes du journal final de taille indiquée à la ligne précédente.
+Relecture des 13 phases par passage, comparaison exacte de chaque J0 au journal précédent,
+ordre, génération, unicité, temps croissants et deux fenêtres >= 33 s et < 65 s.
+Attendu play, pause, play, next, previous. Aucun ajout sur NEXT ambigu ni après remplacement.
+
+pass 1 2026-12-15T14:22:14.6221706+01:00 ports free
+40b3bf62-ed33-4419-b0f4-9554fa2e7dd4 packages=241 matching=0
+boot_id bf83a859-13ed-4a95-ab4b-556aba239dbf
+live=True
+uptime 142.79 90.44
+PID simulateur final 3524
+PID produit final 2996
+events: ring buffer is 256 KiB (111 KiB consumed, 229 KiB readable), max entry is 5120 B, max payload is 4068 B
+profile remains=False
+logcat exited=True
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+build ms=6871
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Production DEX OK
+verification ms=922
+T052 emulator-5556 MediaRouteur_API35 google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys
+boot ms=69804
+verified com.spotify.music 9244006C9D8DED0FBC59F6DC7CFBA4160C3D5BD122B160AC117117E6A304ADED
+verified com.androidmediarouter.app 06FD5C95A17A3ECA2F6DE285B3C828FD67A5CC1C1A2B7D4D40D035B1FE311D2C
+verified com.androidmediarouter.testdriver DF5F81101973D53C9B9F1E69981096EB0BFBCA3A9E121BE71B91AAC554C7AB1E
+preparation ms=9852
+topResumedActivity=ActivityRecord{d1d0dbf u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reset no simulator process ms=3738
+INSTRUMENTATION_RESULT: stream=01 shell access, unique relay, no simulator
+08 pause -> play
+04 Orbit74467 N3 42000 callback + getter
+02 03 05 manual confirmed
+06 two tokens, no extra callback
+07 destroyed + new token
+N3_PASS
+INSTRUMENTATION_CODE: -1
+scenarios ms=72722
+evidence ms=375
+    63.869   592   638 I am_proc_start: [0,2996,10210,com.androidmediarouter.app,next-top-activity,{com.androidmediarouter.app/com.androidmediarouter.app.exposition.MainActivity}]
+    71.604   592   638 I am_proc_start: [0,3430,10211,com.androidmediarouter.testdriver,added application,com.androidmediarouter.testdriver]
+    73.315   592   638 I am_proc_start: [0,3524,10209,com.spotify.music,next-top-activity,{com.spotify.music/com.spotify.music.Fixture}]
+events (s) 0.440 - 143.443
+stream 3524/8f8ab95d-2037-4049-9b53-504e723e271b/0
+journal 1:play:N3-1:74436556000, 2:pause:N3-1:75304535200, 3:play:N3-1:75593988300, 4:next:N3-1:75894335000, 5:previous:N3-1:76227597100
+cold pause | 72627765100 | 74461943800 | 1808.791 | 1834.179 | 1
+metadata | 74628256200 | 75065400800 | - | 437.145 | 1
+manual | 75101477500 | 75212697100 | - | 111.220 | 1
+pause | 75255037900 | 75407961300 | 49.497 | 152.923 | 2
+confirm | 75421386000 | 75442872900 | - | 21.487 | 2
+play | 75509130600 | 75635837900 | 84.858 | 126.707 | 3
+confirm | 75649354800 | 75707554600 | - | 58.200 | 3
+next | 75779037700 | 76040141000 | 115.297 | 261.103 | 4
+previous | 76069602900 | 76295011200 | 157.994 | 225.408 | 5
+add | 76298577900 | 76341673000 | - | 43.095 | 5
+ambiguous next | 76361623400 | 109409899000 | - | 33048.276 | 5
+disable | 109413405800 | 109426681100 | - | 13.275 | 5
+replace | 109439472200 | 142497862400 | - | 33058.390 | 5
+run.txt 55d34cebd8580687efd74ad648daadfa6c4a758f9361ad830f67f7e204dc3666
+events.txt 2e50401fbb220970059b612c36b0b2b87d26d107896c64e6f1ef4196ce8c76c9
+binder.txt a67459dba1f721f1f2a6ec08f496b4748ecd9df9dc73af1540b2070fc769a6d8
+host.txt 6c18a1e892bebd142a86896c072130d272ca504e1621290019193ab34a084c60
+
+pass 2 2026-12-15T14:25:34.7026897+01:00 ports free
+6e0125ba-c007-444b-977f-4b2ccc2a650d packages=241 matching=0
+boot_id c0b9ae87-5227-42db-b9bd-33bdf5d7ed65
+live=True
+uptime 158.92 92.25
+PID simulateur final 3551
+PID produit final 3117
+events: ring buffer is 256 KiB (111 KiB consumed, 246 KiB readable), max entry is 5120 B, max payload is 4068 B
+profile remains=False
+logcat exited=True
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+build ms=6592
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Signer #1 certificate SHA-256 digest: 190124652cbc0ebd9be51f7856b0704fe9eb0f4cb3b96548bd252f1175d20ea0
+Signer #1 certificate SHA-256 digest: 00e2de999908da088034565e23b6cbbfdf5b454203b3e3c2148aa00c763abcfc
+Production DEX OK
+verification ms=906
+T052 emulator-5556 MediaRouteur_API35 google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys
+boot ms=66561
+verified com.spotify.music 9244006C9D8DED0FBC59F6DC7CFBA4160C3D5BD122B160AC117117E6A304ADED
+verified com.androidmediarouter.app D3EB6B2CB0D979F7570B1B1FFC7065E83BEA4A58AAAD20E32F54443DA32871C3
+verified com.androidmediarouter.testdriver DF5F81101973D53C9B9F1E69981096EB0BFBCA3A9E121BE71B91AAC554C7AB1E
+preparation ms=12008
+topResumedActivity=ActivityRecord{d395085 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+reset no simulator process ms=4674
+INSTRUMENTATION_RESULT: stream=01 shell access, unique relay, no simulator
+08 pause -> play
+04 Orbit74307 N3 42000 callback + getter
+02 03 05 manual confirmed
+06 two tokens, no extra callback
+07 destroyed + new token
+N3_PASS
+INSTRUMENTATION_CODE: -1
+scenarios ms=88631
+evidence ms=339
+    63.614   591   626 I am_proc_start: [0,3117,10210,com.androidmediarouter.app,next-top-activity,{com.androidmediarouter.app/com.androidmediarouter.app.exposition.MainActivity}]
+    71.748   591   626 I am_proc_start: [0,3478,10211,com.androidmediarouter.testdriver,added application,com.androidmediarouter.testdriver]
+    72.989   591   626 I am_proc_start: [0,3551,10209,com.spotify.music,next-top-activity,{com.spotify.music/com.spotify.music.Fixture}]
+events (s) 3.727 - 159.777
+stream 3551/4ade88f6-a68c-4a20-9912-d9d114b774eb/0
+journal 1:play:N3-1:74077484300, 2:pause:N3-1:75036917400, 3:play:N3-1:75677957800, 4:next:N3-1:76008700400, 5:previous:N3-1:76673956500
+cold pause | 72126952300 | 74301315400 | 1950.532 | 2174.363 | 1
+metadata | 74616363600 | 74689149600 | - | 72.786 | 1
+manual | 74794347500 | 74974253600 | - | 179.906 | 1
+pause | 75001262200 | 75244562200 | 35.655 | 243.300 | 2
+confirm | 75264258200 | 75298147900 | - | 33.890 | 2
+play | 75399489200 | 75724513200 | 278.469 | 325.024 | 3
+confirm | 75727966800 | 75754926000 | - | 26.959 | 3
+next | 75892939500 | 76064961600 | 115.761 | 172.022 | 4
+previous | 76082871900 | 76732519400 | 591.085 | 649.648 | 5
+add | 76740763400 | 76895686100 | - | 154.923 | 5
+ambiguous next | 76910812200 | 109992449600 | - | 33081.637 | 5
+disable | 109997608900 | 110016277200 | - | 18.668 | 5
+replace | 110029952100 | 143158311200 | - | 33128.359 | 5
+run.txt 5deda69334ccc9f60fff1a45b9f059211de27aecc78af5e75c7ec0f9eca3c983
+events.txt 42a68f5271a40256497bc6c8d46a1298981acd0e8ce64704441c21f75e9d003e
+binder.txt ab21e6c68b2bdef173ffe1ea7a36079e159a38504a588ce5e47e4df90da19ff6
+host.txt e10fac9e315413a51dfbd087111a32c7917a13545e52cfc34531334039221c26
+
+Interprétation et limites
+Deux sorties PowerShell 0, un N3_PASS et un code -1 par passage. Ports 5041/5556/5557 libres
+avant chaque passage et au contrôle final, aucun processus adb, emulator ou qemu résiduel.
+Deux répertoires temporaires neufs (copie de config.ini seule, -read-only -no-snapshot),
+profils disparus, identifiants de boot distincts. Aucune hypothèse de coexistence avec un téléphone.
+Aucun paquet des trois cibles au départ sur les 241. Listener lié (proxy), superposition allow,
+bouton activé, HOME, intention enabled=true et session unique du relais aux deux passages.
+Cache initial non contrôlé directement au premier passage (répertoire no_backup vu, contenu
+non listé). Répertoire absent au second relevé. Pas de preuve de restauration du cache.
+Même certificat du produit que T-055. APK produit reconstruit par app/build.ps1 à chaque passage.
+Les SHA-256 produit diffèrent. ZIP du second avec classes.dex daté du 15/12 à 14:25:38.
+Pas de comparaison binaire interpassage du DEX, le fichier de travail est réutilisé.
+Les deux autres APK ont chacun une empreinte stable. Aucun écart local/installé.
+
+À froid, un seul am_proc_start du simulateur après le stimulus dans chaque trace, avant
+le premier Play reçu. Aucune mort ni relance du simulateur observée. Le PID final concorde.
+am_kill du pilote à 142,553 s et 143,216 s après fin d'instrumentation. Pas de signal de perte
+explicite dans events. Lecteur actif avant et après le témoin. Avertissement de logcat
+« dmesg: klogctl: Permission denied » aux deux passages, aucun accès au journal noyau.
+La chronologie ActivityManager est une observation Android, pas une preuve d'exhaustivité
+des processus brefs. Au second passage les événements de processus concordent avec la
+relecture finale du tampon. Pas de seconde copie exploitable du tampon au premier passage.
+
+Binder
+Sur les deux passages, les trois processus sont distincts. Les retours ResultReceiver
+valident le flux sans purge, y compris les lectures N3-3 après destruction et remplacement
+du token. Les cinq événements restent sur N3-1. Aucun timeout IPC observé.
+Passage 1, atrace 0/0. Acquisition auxiliaire inexploitable, cause non établie.
+Latence de chaque lecture et cadence non mesurables sur ce passage. Les temps de phase
+ci-dessus incluent toute la chaîne, y compris attente et sondages.
+Passage 2, démarrage de capture séparé des autres diagnostics, avant am instrument
+adb -P 5041 -s emulator-5556 shell atrace --async_start -b 16384 binder_driver
+adb -P 5041 -s emulator-5556 shell atrace --async_stop
+739099/739099 entrées. Le temps scenarios de l'orchestrateur inclut ici l'extraction
+après instrumentation. Ne pas l'utiliser comme durée métier.
+Rapprochement temporel des binder_transaction code=0x1 reply=0 par TGID et nœud
+3478 → 591 (132510 puis 271794), 591 → 3551 (132461 puis 271735), 3551 → 3478,
+puis binder_transaction_received du dernier ID côté pilote. 624 chaînes ordonnées
+sans chevauchement. Pas de décodage de charge utile. La latence inclut système et
+simulateur jusqu'à réception noyau côté pilote, hors exécution du Handler Java.
+Dans les fenêtres négatives, exclure la commande replace et ne garder que les lectures.
+Intervalle entre départs consécutifs, sommeil de 100 ms auquel s'ajoute le traitement.
+Mesure | effectif | minimum ms | médiane inférieure | p95 rang supérieur | maximum ms
+Exemples bruts sous les statistiques, trois ID puis quatre instants en secondes.
+latence totale | 624 | 1.083 | 5.319 | 39.696 | 459.557
+ambigu latence | 285 | 1.314 | 5.987 | 43.552 | 158.768
+ambigu intervalle | 284 | 102.569 | 109.079 | 154.427 | 260.219
+ambigu première et dernière lectures
+142462 142476 142481 76.91205 76.912852 76.91324 76.913374
+271539 271545 271548 109.989146 109.990734 109.991182 109.991652
+remplacement latence | 300 | 1.083 | 4.564 | 20.514 | 136.764
+remplacement intervalle | 299 | 101.956 | 107.304 | 126.843 | 238.011
+remplacement première et dernière lectures
+271954 271967 271972 110.095879 110.098274 110.098991 110.099046
+341821 341979 341981 143.119896 143.151771 143.152121 143.157595
+aller-retour maximal
+133401 134483 134492 73.839114 74.285059 74.287892 74.298671
+Ces mesures sont compatibles avec les marges du témoin au passage 2. Aucune généralisation.
+Aucun défaut produit identifié. Qualification partielle, sans extension des scénarios.

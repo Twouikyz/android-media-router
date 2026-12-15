@@ -105,14 +105,25 @@ Q8 et Q9 enregistrent les arguments des setters de MediaSession. Q10 exerce la v
 
 [T-064](../test-results/test064_n1_result.txt) · 86/86 N1 inchangés. [Procédure et limites](TEST_PLAN.md#lot-3). Les entrées P01 à P09 restent les preuves historiques de T-055.
 
-- **SC-38** — [Orchestrateur](../tests/n3/run.ps1). Témoins synthétiques valides et 13 refus attendus. La vérification sur deux démarrages indépendants, les identités installées, le nettoyage et la répétabilité restent à établir.
+- **SC-38** — [Orchestrateur](../tests/n3/run.ps1). Témoins synthétiques valides et 13 refus attendus. À ce stade, les contrôles sur émulateur restaient à établir. Voir T-066 ci-dessous.
 - **SC-11** — [JournalCheck](../tests/n3/JournalCheck.java) exerce le [même observateur](../tests/n3/driver/src/main/java/com/androidmediarouter/testdriver/Journal.java) que le pilote. 18 contrôles déterministes dont réception dès la première lecture, doublon immédiat et différé, mauvaise génération, rejeu après clôture simulée et rupture de preuve. Aucune livraison Binder, annulation réelle ou absence de commande du produit démontrée ici.
 
 T-064 validé par l’utilisateur. Les [paramètres du témoin](TEST_PLAN.md#journal-et-fenêtres) et les deux démarrages indépendants sont acceptés pour cette seule qualification.
 
 ### Lot 3 · Jalon N2
 
-[T-065](../test-results/test065_n2_result.txt) · Q1 à Q10 réussis aux trois passages sur la base `607464d`. Les XML confirment l’inversion exacte des deux ordres forcés. Mêmes compteurs JaCoCo N2 que T-063. Aucun écart observé entre ces ordres. Les contrôles JVM ne vérifient ni l’isolation des démarrages ni la continuité du journal via Binder. SC-38 et SC-11 restent à qualifier sur Android après validation utilisateur de T-065. Axes F et C inchangés.
+[T-065](../test-results/test065_n2_result.txt) · Q1 à Q10 réussis aux trois passages sur la base `607464d`. Les XML confirment l’inversion exacte des deux ordres forcés. Mêmes compteurs JaCoCo N2 que T-063. Aucun écart observé entre ces ordres. Les contrôles JVM ne vérifient ni l’isolation des démarrages ni la continuité du journal via Binder. T-065 validé par l’utilisateur.
+
+### Lot 3 · Qualification Android du témoin
+
+[T-066](../test-results/test066_n3_result.txt) · Base `1d55df6`, Android 15/API 35. Deux exécutions du même cas intégré sur deux démarrages indépendants. Deux N3_PASS, codes −1, sorties 0. [Procédure et limites](TEST_PLAN.md#lot-3).
+
+| Famille | Preuve obtenue | Limite |
+|---|---|---|
+| [SC-38](#sc-38) | 13 refus synthétiques, inventaires initiaux sans les trois paquets, profils et boot_id distincts, signatures vérifiées, SHA-256 locaux/installés concordants par passage, profils supprimés et ports libérés. | Pas de comparaison binaire des deux reconstructions produit. Cache initial du premier profil non inventorié directement. Un seul cas lié, aucun ordre entre scénarios distincts éprouvé. |
+| [SC-11](#sc-11) | Chaque flux conserve ses cinq entrées et ses préfixes sur 13 phases. Aucun ajout après NEXT ambigu (33,048 et 33,082 s) ni remplacement (33,058 et 33,128 s). Retours du simulateur observés sur Android. | Trace Binder détaillée disponible au seul second passage, 624 échanges corrélés. Pas d’injection de défauts Binder. Les diagnostics synthétiques relèvent de T-064. L’absence d’effet au-delà des fenêtres et les autres variantes de rejeu restent à démontrer. |
+
+Qualification partielle soumise à validation. Aucun changement des axes F et C, aucun critère de recette soldé.
 
 ### Historique des preuves au premier audit
 
@@ -285,7 +296,7 @@ Conserver tentative et échéance, aucune préemption, file ou répétition. Acc
 
 Séquence exacte à chaque génération, silence jusqu’au terme justifié, pas de rejeu sur autre token. Conserver historique cumulatif même après erreur. Couvrir tout l’intervalle avant purge, pas seulement 1 s.
 
-- Appuis — P03 P06 P09 R8 H14 R22 R26 R27 R29 R32 R33 R36 R38.
+- Appuis — P03 P06 P09 R8 H14 R22 R26 R27 R29 R32 R33 R36 R38 et [T-066](../test-results/test066_n3_result.txt).
 - Dispositions — RG-015, RG-019, RG-027, CL-005, CA-017, CA-021, FAI-015, RG-V1-043, CA-V1-014.
 
 ### SC-12
@@ -528,7 +539,7 @@ Documenter mémoire, CPU, énergie, latences et limites. Pas de seuil éliminato
 
 Refuser cible ou APK inattendu, aucune action physique. Répétitions indépendantes et diagnostic par étape. Contrôler empreintes, état préalable, journaux et code final. Pas d’extrapolation à un téléphone connecté.
 
-- Appuis — P00 P01 P10 P52 H1 H18.
+- Appuis — P00 P01 P10 P52 H1 H18 et [T-066](../test-results/test066_n3_result.txt).
 - Dispositions — Contrôle transversal de tous les N3, F04 et F07 de la synthèse, ARCH-008. Aucun critère fonctionnel ajouté.
 
 ### SC-39

@@ -1,6 +1,6 @@
 # Media Routeur — Plan de tests V1.5
 
-**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Lot 1 clos après validation de T-060, de T-061 et des corrections R36 à R40. Lot 2 clos après validation de T-062 et T-063. Lot 3 au jalon N2 après validation de T-064. Aucune candidate désignée.
+**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Lot 1 clos après validation de T-060, de T-061 et des corrections R36 à R40. Lot 2 clos après validation de T-062 et T-063. Lot 3 au jalon N3 après validation de T-064 et T-065. Qualification partielle du témoin soumise à validation. Aucune candidate désignée.
 
 [Préparation](#préparation) · [Lot 1](#lot-1) · [Lot 2](#lot-2) · [Lot 3](#lot-3) · [Lot 4](#lot-4) · [Lot 5](#lot-5) · [Livraison](#livraison)
 
@@ -97,7 +97,11 @@ T-063 validé par l’utilisateur. Conserver les 86 N1 et 10 N2.
 3. **Isolation à qualifier.** Un seul témoin intégré par profil temporaire neuf. Les phases liées de T-055 constituent un seul cas. Vérifier l’absence de reprise des données du passage précédent. Rejouer chaque cas seul depuis un démarrage indépendant puis en ordre inversé. Vérifier droits, listener connecté, superposition, bouton réellement activé et HOME, PID, intention, sessions, tokens, cache et journal avant stimulus. Recréer le profil temporaire en cas de doute. Conserver seulement les données témoins du scénario de restauration. Refaire le contrôle de cible avant toute réinitialisation. Capturer l’état en échec avant nettoyage. Après interruption vérifier libération du port et reprise propre.
 4. **Éprouver les observateurs.** Sur séquences synthétiques connues, vérifier qu’un ajout interdit dès le stimulus, un second ajout immédiat ou tardif, un mauvais token, un rejeu, une purge ou une rupture IPC empêchent tous un verdict OK. Passer aussi une séquence vide valide et un envoi unique. Rapprocher chronologie attendue et diagnostic obtenu. Cette qualification et la répétabilité sur démarrages distincts conditionnent l’utilisation des résultats.
 
-[T-064](../test-results/test064_n1_result.txt) détaille les commandes hôte et les verdicts de [JournalCheck](../tests/n3/JournalCheck.java). T-064 validé. [T-065](../test-results/test065_n2_result.txt) consigne les trois passages N2 réussis. Attendre la validation explicite de ce bilan avant les deux démarrages Android indépendants autorisés pour le témoin. Soumettre le bilan du banc avant toute extension du routage.
+[T-064](../test-results/test064_n1_result.txt) détaille les commandes hôte et les verdicts de [JournalCheck](../tests/n3/JournalCheck.java). T-064 validé. [T-065](../test-results/test065_n2_result.txt) consigne les trois passages N2 réussis. T-065 validé. Les deux démarrages indépendants autorisés ont été exécutés. Attendre la validation explicite du bilan du banc avant toute extension du routage.
+
+**[T-066 · qualification du 15 décembre 2026](../test-results/test066_n3_result.txt).** Les deux témoins ont abouti. Profils et identifiants de démarrage distincts, installations contrôlées, cinq réceptions par journal, aucune entrée supplémentaire sur les quatre fenêtres et nettoyage vérifié. Les SHA-256 du produit reconstruit diffèrent entre passages. Chacun correspond à l’APK installé lors de son passage. Les chronologies ActivityManager encadrent les stimuli à froid et concordent avec les PID observés. Elles ne garantissent pas la détection de tout processus éphémère.
+
+**Limites à soumettre.** La première capture Binder auxiliaire est vide. Seul le second passage fournit les cadences et les latences par échange. Le contenu initial du cache du premier profil n’a pas été relevé. Pour toute reprise autorisée, vérifier séparément le démarrage effectif de la capture avant instrumentation et relever la présence de `no_backup/spotify-track.bin` avant stimulus. Conserver l’empreinte du DEX par construction si une comparaison binaire est requise. Aucun troisième passage automatique.
 
 ### Journal et fenêtres
 
