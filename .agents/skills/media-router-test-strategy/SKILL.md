@@ -26,7 +26,7 @@ Pour chaque version finale, exécuter tous les tests applicables N1 à N4 sur la
 ## Conception et exécution
 
 - Tester au niveau le moins coûteux fournissant une preuve suffisante. Maximiser les TU, privilégier déterminisme et isolation ; automatiser N1 à N3 et N4 lorsque possible.
-- Distinguer couverture du code et couverture des exigences. Ne pas fixer de seuil arbitraire. Ne retirer aucun test du référentiel sans justification et approbation explicite.
+- Distinguer couverture du code et couverture des exigences. Appliquer ARB-MAT-012 de la stratégie. Utiliser JaCoCo pour l’analyse, sans seuil numérique ni recherche artificielle de 100 %. Justifier chaque ajout par une propriété fonctionnelle, un risque réduit, une régression prévenue ou un contrat utile. Privilégier les assertions pertinentes et les tests simples, fiables et maintenables. Ne retirer aucun test du référentiel sans justification et approbation explicite.
 - Respecter les chaînes indépendantes et l’outillage de chaque niveau définis dans les référentiels. Garder les dépendances de test hors de l’APK de production. Suivre la procédure de reproduction applicable et vérifier la cible ADB avant toute opération autorisée.
 - Appliquer la section « Résultats de tests » de `PROJECT_INSTRUCTIONS.md`. Pour toute montée de version, après validation et publication du tag précédent, exécuter et dater toute la veille selon `docs/TECHNICAL_WATCH.md`. Soumettre le bilan avant les choix techniques et l’implémentation (DEC-V15-027 et DEC-V15-028).
 - Distinguer faits, hypothèses et propositions. Consigner les décisions permanentes validées dans leurs référentiels. Signaler les blocages et fournir un livrable exploitable à chaque étape.

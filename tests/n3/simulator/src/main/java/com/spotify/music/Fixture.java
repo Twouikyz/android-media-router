@@ -10,7 +10,8 @@ import static android.media.MediaMetadata.*;
 
 public final class Fixture extends Activity {
     private static final ArrayList<String> events = new ArrayList<>();
-    private static int generation;
+    private static final String run = java.util.UUID.randomUUID().toString();
+    private static int generation, epoch;
     private static Track current;
 
     @Override public void onCreate(Bundle saved) {
@@ -52,7 +53,7 @@ public final class Fixture extends Activity {
             if (reply == null) return;
             switch (command) {
                 case "read": break;
-                case "clear": events.clear(); break;
+                case "clear": events.clear(); epoch++; break;
                 case "manual": manual = true; break;
                 case "confirm": publish(args.getInt("value")); break;
                 case "actions": actions = args.getInt("value"); publish(state); break;
@@ -72,6 +73,8 @@ public final class Fixture extends Activity {
                 default: reply.send(1, null); return;
             }
             Bundle result = new Bundle();
+            result.putString("stream", android.os.Process.myPid() + "/" + run + "/" + epoch);
+            result.putString("generation", "N3-" + id);
             result.putStringArrayList("events", new ArrayList<>(events));
             reply.send(0, result);
         }

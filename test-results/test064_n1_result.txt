@@ -1,0 +1,100 @@
+T-064 · Lot 3 · SC-38 et SC-11 · Jalon N1 du 15 décembre 2026
+Base main 2619e337a7179762459be4f237217ab7519aef37, arbre initial propre.
+Windows PowerShell, JDK 21.0.2. Extraits des sorties avec fins de lignes normalisées.
+Aucune opération ADB, aucune installation. Produit, suites N1 et N2 et dépendances inchangés.
+
+Contrôles hôte du banc (hors total Maven)
+Premier essai interrompu avant exécution par une erreur de syntaxe PowerShell
+dans Assert-Result. Syntaxe corrigée, reprise intégrale des contrôles, puis N1.
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+powershell -NoProfile -File tests/n3/run.ps1 -Serial emulator-5556 -Refusals
+if ($LASTEXITCODE) {exit $LASTEXITCODE}
+& "$env:JAVA_HOME/bin/javac.exe" -encoding UTF-8 --release 8 -d app/build/test064 tests/n3/driver/src/main/java/com/androidmediarouter/testdriver/Journal.java tests/n3/JournalCheck.java
+if ($LASTEXITCODE) {exit $LASTEXITCODE}
+& "$env:JAVA_HOME/bin/java.exe" -cp app/build/test064 com.androidmediarouter.testdriver.JournalCheck
+exit $LASTEXITCODE
+VALID controls
+REFUSED  Assert-Target phone 1 $c.Avd $c.Api 1
+REFUSED  Assert-Target $Serial 0 $c.Avd $c.Api 1
+REFUSED  Assert-Target $Serial 1 other $c.Api 1
+REFUSED  Assert-Target $Serial 1 $c.Avd 34 1
+REFUSED  Assert-Target $Serial 1 $c.Avd $c.Api 0
+REFUSED  Assert-Identity ('A'*64) ('B'*64)
+REFUSED  Assert-Target emulator-5558 1 $c.Avd $c.Api 1
+REFUSED  Assert-Inventory @($header,'phone device') $false
+REFUSED  Assert-Inventory @($header,$active,'phone offline') $true
+REFUSED  Assert-Inventory @($header,"$Serial offline") $true
+REFUSED  Assert-Result @('INSTRUMENTATION_CODE: -1')
+REFUSED  Assert-Result @('N3_PASS','INSTRUMENTATION_CODE: 0')
+REFUSED  Assert-Result @('N3_PASS','N3_PASS','INSTRUMENTATION_CODE: -1')
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+silence OK
+unique OK
+forbidden-first-read FORBIDDEN
+immediate DUPLICATE
+not-finished WAIT
+delayed DUPLICATE
+sticky DUPLICATE
+wrong-session WRONG_TARGET
+wrong-command WRONG_COMMAND
+after-cancel REPLAY
+purge LOST
+reset-even-if-identical LOST
+restart LOST
+prefix LOST
+index LOST
+before-stimulus LOST
+missing MISSING
+ipc IPC
+
+Sortie 0. Témoins positifs, 13 refus et 18 verdicts attendus.
+J0 = [1:pause:N3-1:10], stimulus 20 ns. Envoi à 30 ns, doublons à 31 ns
+ou 20 000 000 030 ns (temps synthétique). Le contrôle sticky conserve le défaut.
+after-cancel utilise une fenêtre marquée close avec une nouvelle entrée.
+ipc simule un journal indisponible. Aucune panne Binder réelle injectée.
+Les inventaires sont fictifs. L'indépendance sur AVD reste à vérifier.
+
+N1 · 86 tests conservés, aucun ajout, retrait ou changement Maven
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+$mvn='L:\IntelliJ IDEA 2026.3.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd'
+& $mvn -B -ntp -f app/tests/pom.xml "-Dmaven.repo.local=$pwd\app\build\maven-repository" clean org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.571 s
+[INFO] Finished at: 2026-12-15T14:04:50+01:00
+INSTRUCTION missed=68 covered=2259
+BRANCH missed=19 covered=282
+LINE missed=12 covered=488
+COMPLEXITY missed=20 covered=214
+METHOD missed=1 covered=80
+CLASS missed=0 covered=17
+0624F60F4FC7937F2D696E12981DA91A725889A4599FFAEA25161A1266E09D70
+Dernière ligne hexadécimale = SHA-256 de app/tests/target/site/jacoco/jacoco.xml.
+JaCoCo T-063 → T-064, 17 classes JVM (application, modèle et MetadataCacheFile,
+hors intégrations Android et banc). Lignes 488 → 488 / 500, branches 282 → 282 / 301,
+méthodes 80 → 80 / 81. Aucune régression observée sur ce périmètre.
+
+Compilation hors ligne des deux APK de test uniquement
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+& tests/gradlew.bat -p tests --console=plain --offline :n3:driver:assembleDebug :n3:simulator:assembleDebug
+exit $LASTEXITCODE
+> Task :n3:driver:assembleDebug
+> Task :n3:simulator:assembleDebug
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+BUILD SUCCESSFUL in 9s
+66 actionable tasks: 8 executed, 58 up-to-date
+Sortie 0. Ni test N2 ni instrumentation Android. Les 10 N2 restent au prochain jalon.
+Pas de mesure JaCoCo N2 nouvelle. N3 conditionné aux validations préalables.
+N4 hors périmètre. Aucun crédit de recette. Voir docs/TEST_PLAN.md, lot 3.

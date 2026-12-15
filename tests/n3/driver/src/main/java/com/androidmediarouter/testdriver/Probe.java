@@ -74,35 +74,60 @@ public final class Probe extends Instrumentation {
                 else response.completeExceptionally(new IllegalArgumentException(name));
             }
         });
-        return response.get(3, TimeUnit.SECONDS).getStringArrayList("events");
+        Bundle data = response.get(3, TimeUnit.SECONDS);
+        String id = data.getString("stream");
+        assertNotNull(id);
+        if (stream == null) stream = id;
+        assertEquals("journal lost", stream, id);
+        assertEquals(generation, data.getString("generation"));
+        List<String> events = data.getStringArrayList("events");
+        assertNotNull(events);
+        return events;
     }
 
-    private void check(String... names) throws Exception {
-        await(Arrays.toString(names), () -> {
-            try { return call("read", 0).size() >= names.length; }
-            catch (Exception e) { throw new AssertionError("IPC journal", e); }
-        });
-        List<String> events = call("read", 0);
-        trace.append(events).append('\n');
-        assertEquals(names.length, events.size());
-        long previous = 0;
-        for (int i = 0; i < names.length; i++) {
-            String prefix = (i+1) + ":" + names[i] + ":N3-1:";
-            assertTrue(events.get(i).startsWith(prefix));
-            long time = Long.parseLong(events.get(i).substring(prefix.length()));
-            assertTrue(time > previous);
-            previous = time;
+    private String stream, generation = "N3-1";
+    private List<String> accepted = Collections.emptyList();
+
+    private long before(String action) throws Exception {
+        if (target != null) {
+            assertEquals("between phases", accepted, call("read", 0));
+            trace.append(stream).append(' ').append(generation).append(" token=")
+                    .append(target.getSessionToken()).append(" state=")
+                    .append(target.getPlaybackState().getState());
+        }
+        long start = SystemClock.elapsedRealtimeNanos();
+        trace.append(" J0=").append(accepted).append(" action=").append(action)
+                .append(" start=").append(start).append('\n');
+        return start;
+    }
+
+    private void observe(long start, String expected, long minimumMs, boolean replay) throws Exception {
+        List<String> first = stream == null ? call("read", 0) : null;
+        Journal journal = new Journal(stream, accepted, start, expected, generation, replay);
+        long end = start + TimeUnit.MILLISECONDS.toNanos(minimumMs);
+        long limit = end + TimeUnit.SECONDS.toNanos(32);
+        while (true) {
+            boolean elapsed = SystemClock.elapsedRealtimeNanos() >= end;
+            List<String> events = first == null ? call("read", 0) : first;
+            first = null;
+            long now = SystemClock.elapsedRealtimeNanos();
+            boolean last = elapsed && (expected == null || events.size() > accepted.size());
+            Journal.Verdict verdict = journal.sample(stream, events, now, last || now >= limit);
+            if (verdict != Journal.Verdict.WAIT) {
+                trace.append(events).append(" at=").append(now).append(' ').append(verdict).append('\n');
+                assertEquals(Journal.Verdict.OK, verdict);
+                assertTrue("observation timeout", now < limit);
+                accepted = events;
+                return;
+            }
+            TimeUnit.MILLISECONDS.sleep(100);
         }
     }
 
-    private void quiet() throws Exception {
-        List<String> start = call("read", 0);
-        long end = SystemClock.elapsedRealtime() + 1000;
-        do {
-            TimeUnit.MILLISECONDS.sleep(100);
-            assertEquals(start, call("read", 0));
-        } while (SystemClock.elapsedRealtime() < end);
-        trace.append("stable 1s\n");
+    private void configure(String action, int value) throws Exception {
+        long start = before(action);
+        assertEquals(accepted, call(action, value));
+        observe(start, null, 0, false);
     }
 
     private String title;
@@ -123,53 +148,59 @@ public final class Probe extends Instrumentation {
             @Override public void onMetadataChanged(MediaMetadata m) { metadataChanged = trio(m); }
         }, main);
         MediaController.TransportControls controls = relay.getTransportControls();
+        long start = before("cold pause");
         controls.pause();
         await("cold launch", () -> !sessions(SIM).isEmpty());
         target = unique(SIM);
-        check("play");
-        quiet();
+        observe(start, "play", 0, false);
         trace.append("08 pause -> play\n");
         await("playing", () -> relay.getPlaybackState().getState() == STATE_PLAYING);
         int nonce = (int) SystemClock.elapsedRealtime();
         title = "Orbit" + nonce;
-        call("metadata", nonce);
+        configure("metadata", nonce);
         await("trio", () -> metadataChanged && trio(relay.getMetadata()));
         trace.append("04 ").append(title).append(" N3 42000 callback + getter\n");
-        assertTrue(call("clear", 0).isEmpty());
-        call("manual", 0);
+        configure("manual", 0);
+        start = before("pause");
         controls.pause();
-        check("pause");
-        quiet();
+        observe(start, "pause", 0, false);
         assertEquals(STATE_PLAYING, target.getPlaybackState().getState());
-        call("confirm", STATE_PAUSED);
+        configure("confirm", STATE_PAUSED);
         await("paused", () -> relay.getPlaybackState().getState() == STATE_PAUSED);
+        start = before("play");
         controls.play();
-        check("pause", "play");
-        call("confirm", STATE_PLAYING);
+        observe(start, "play", 0, false);
+        configure("confirm", STATE_PLAYING);
         await("resumed", () -> relay.getPlaybackState().getState() == STATE_PLAYING);
+        start = before("next");
         controls.skipToNext();
-        check("pause", "play", "next");
+        observe(start, "next", 0, false);
+        start = before("previous");
         controls.skipToPrevious();
-        check("pause", "play", "next", "previous");
-        quiet();
+        observe(start, "previous", 0, false);
         trace.append("02 03 05 manual confirmed\n");
-        call("add", 0);
+        configure("add", 0);
         await("two", () -> sessions(SIM).size() == 2);
         List<MediaController> pair = sessions(SIM);
         assertEquals(2, pair.size());
         assertNotEquals(pair.get(0).getSessionToken(), pair.get(1).getSessionToken());
+        start = before("ambiguous next");
         controls.skipToNext();
-        quiet();
+        observe(start, null, 33000, false);
         trace.append("06 two tokens, no extra callback\n");
-        call("disable", 0);
+        configure("disable", 0);
         await("one", () -> sessions(SIM).size() == 1);
         assertEquals(target.getSessionToken(), unique(SIM).getSessionToken());
         target.registerCallback(new MediaController.Callback() {
             @Override public void onSessionDestroyed() { destroyed = true; }
         }, main);
-        call("replace", 0);
+        start = before("replace");
+        assertEquals(accepted, call("replace", 0));
         await("replacement", () -> destroyed && sessions(SIM).size() == 1
                 && !target.getSessionToken().equals(unique(SIM).getSessionToken()));
+        target = unique(SIM);
+        generation = "N3-3";
+        observe(start, null, 33000, true);
         trace.append("07 destroyed + new token\n");
     }
 }

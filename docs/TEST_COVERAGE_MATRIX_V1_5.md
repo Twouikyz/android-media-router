@@ -2,7 +2,7 @@
 
 **Matrice validée par l’utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le lot 1 est clos. T-062 est validé. Le bilan du lot 2 attend la validation utilisateur.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le lot 1 est clos. Le lot 2 est clos après validation utilisateur de T-062 et T-063. Le lot 3 commence par SC-38 et SC-11.
 
 [Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-validé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-ordre-validé-et-arbitrages)
 
@@ -99,7 +99,16 @@ Le §4 indexe les assertions par méthode. Aucune propriété Android supplémen
 
 Aucun écart observé entre ces deux ordres. JaCoCo N2 hors R et BuildConfig, T-061 → T-063 sur les mêmes classes produit, lignes 279 → 459 sur 908, branches 93 → 193 sur 468, méthodes 70 → 106 sur 184. Les trois mesures T-063 concordent. Les 12 lignes N1 restantes touchent les exceptions, cas par défaut et TrackMetadata.hashCode (seule méthode non exercée). Les 19 branches concernent surtout les gardes de RelayService, les états, l’accès et le cache.
 
-Q8 et Q9 enregistrent les arguments des setters de MediaSession. Q10 exerce la vue et le retour des réglages sur JVM avec les droits simulés. Les observations ne couvrent ni Binder, ni la persistance Android, ni les écrans système réels, ni la totalité des diagnostics. SC-39 passe à compléter. Aucune disposition composée supplémentaire soldée, axes F et C inchangés. Validation du lot en attente.
+Q8 et Q9 enregistrent les arguments des setters de MediaSession. Q10 exerce la vue et le retour des réglages sur JVM avec les droits simulés. Les observations ne couvrent ni Binder, ni la persistance Android, ni les écrans système réels, ni la totalité des diagnostics. SC-39 passe à compléter. Aucune disposition composée supplémentaire soldée, axes F et C inchangés. T-063 accepté par l’utilisateur.
+
+### Lot 3 · Préqualification sur hôte
+
+[T-064](../test-results/test064_n1_result.txt) · 86/86 N1 inchangés. [Procédure et limites](TEST_PLAN.md#lot-3). Les entrées P01 à P09 restent les preuves historiques de T-055.
+
+- **SC-38** — [Orchestrateur](../tests/n3/run.ps1). Témoins synthétiques valides et 13 refus attendus. La vérification sur deux démarrages indépendants, les identités installées, le nettoyage et la répétabilité restent à établir.
+- **SC-11** — [JournalCheck](../tests/n3/JournalCheck.java) exerce le [même observateur](../tests/n3/driver/src/main/java/com/androidmediarouter/testdriver/Journal.java) que le pilote. 18 contrôles déterministes dont réception dès la première lecture, doublon immédiat et différé, mauvaise génération, rejeu après clôture simulée et rupture de preuve. Aucune livraison Binder, annulation réelle ou absence de commande du produit démontrée ici.
+
+Aucun changement des axes F et C. Qualification N3 en attente des jalons et de la validation des horizons.
 
 ### Historique des preuves au premier audit
 

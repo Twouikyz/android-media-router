@@ -46,7 +46,9 @@ Ne jamais présenter un test non exécuté comme réussi. Si aucune modification
 
 Privilégier les tests déterministes, isolés, reproductibles et indépendants de leur ordre. Associer si possible chaque correction de bug à un test automatisé. Rendre N1 à N3 exécutables sans intervention humaine ; automatiser N4 lorsque possible. Un test matériel ne peut être retiré du référentiel qu'après justification de la preuve de remplacement et validation explicite.
 
-Suivre couverture lignes/branches/méthodes, couverture des exigences, scénarios automatisés, nombre de tests matériels, manipulations humaines et durées par niveau et de recette complète. Ajuster les fréquences intermédiaires selon les coûts mesurés après approbation ; aucun seuil numérique de couverture n'est fixé à ce stade.
+Suivre couverture lignes/branches/méthodes, couverture des exigences, scénarios automatisés, nombre de tests matériels, manipulations humaines et durées par niveau et de recette complète. Ajuster les fréquences intermédiaires selon les coûts mesurés après approbation.
+
+**ARB-MAT-012 — Décision utilisateur confirmée à la clôture du lot 2.** La couverture de code sert à l’analyse. Aucun seuil numérique n’est imposé. Ne pas rechercher artificiellement 100 %. Chaque test supplémentaire doit améliorer la couverture fonctionnelle, réduire un risque, prévenir une régression ou vérifier un contrat utile. Privilégier la pertinence des assertions, la simplicité, la fiabilité et la maintenabilité. Les portions N1 non couvertes ne justifient pas à elles seules une campagne supplémentaire.
 
 ### DEC-V15-024 — Fiabilité avant performance
 

@@ -21,17 +21,43 @@ function Assert-Target($id,$virtual,$name,$api,$boot) {
 function Assert-Identity([string]$expected,[string]$actual) {
     if ($expected -notmatch '^[A-F0-9]{64}$' -or $expected -cne $actual) { throw 'Unknown APK' }
 }
+function Assert-Inventory($lines, [bool]$running) {
+    $rows = @($lines | Where-Object { $_ -match '\S' })
+    if ($rows[0] -cne 'List of devices attached' -or
+        $rows.Count -ne (1 + [int]$running) -or
+        ($running -and $rows[1] -cnotmatch "^$Serial\s+device$")) { throw 'Unsafe inventory' }
+}
+function Assert-Result($lines) {
+    if (@($lines -cmatch '^N3_PASS$').Count -ne 1 -or
+        @($lines -cmatch '^INSTRUMENTATION_CODE:').Count -ne 1 -or
+        !($lines -cmatch '^INSTRUMENTATION_CODE: -1$') -or
+        ($lines -match 'INSTRUMENTATION_FAILED|INSTRUMENTATION_ABORTED')) { throw 'Probe failed' }
+}
+Assert-Target $Serial 1 $c.Avd $c.Api 1
 if ($Refusals) {
+    $header = 'List of devices attached'
+    $active = "$Serial device"
+    Assert-Inventory @($header) $false
+    Assert-Inventory @($header,$active) $true
+    Assert-Result @('N3_PASS','INSTRUMENTATION_CODE: -1')
+    'VALID controls'
     foreach ($case in @(
         { Assert-Target phone 1 $c.Avd $c.Api 1 },
         { Assert-Target $Serial 0 $c.Avd $c.Api 1 },
         { Assert-Target $Serial 1 other $c.Api 1 },
         { Assert-Target $Serial 1 $c.Avd 34 1 },
         { Assert-Target $Serial 1 $c.Avd $c.Api 0 },
-        { Assert-Identity ('A'*64) ('B'*64) }
+        { Assert-Identity ('A'*64) ('B'*64) },
+        { Assert-Target emulator-5558 1 $c.Avd $c.Api 1 },
+        { Assert-Inventory @($header,'phone device') $false },
+        { Assert-Inventory @($header,$active,'phone offline') $true },
+        { Assert-Inventory @($header,"$Serial offline") $true },
+        { Assert-Result @('INSTRUMENTATION_CODE: -1') },
+        { Assert-Result @('N3_PASS','INSTRUMENTATION_CODE: 0') },
+        { Assert-Result @('N3_PASS','N3_PASS','INSTRUMENTATION_CODE: -1') }
     )) {
         try { & $case } catch {
-            if ($_.Exception.Message -notin 'Unauthorized target','Unknown APK') { throw }
+            if ($_.Exception.Message -notin 'Unauthorized target','Unknown APK','Unsafe inventory','Probe failed') { throw }
             "REFUSED $case"
             continue
         }
@@ -39,7 +65,6 @@ if ($Refusals) {
     }
     return
 }
-Assert-Target $Serial 1 $c.Avd $c.Api 1
 if ($c.Avd -cne 'MediaRouteur_API35' -or $c.Reset -cne 'force-stop' -or
     $c.Options -match 'wipe|writable') { throw 'Unexpected profile' }
 function Invoke-Target {
@@ -48,6 +73,9 @@ function Invoke-Target {
     $out
 }
 function Confirm-Target {
+    $devices = & $adb devices
+    if ($LASTEXITCODE) { throw 'ADB inventory' }
+    Assert-Inventory $devices $true
     $name = @(Invoke-Target emu avd name | Where-Object { $_ })
     if ($name.Count -ne 2 -or $name[1] -cne 'OK') { throw "Ambiguous AVD $name" }
     Assert-Target $Serial (Invoke-Target shell getprop ro.kernel.qemu) $name[0] `
@@ -107,7 +135,8 @@ try {
     } finally { $archive.Dispose() }
     Show-Time verification
     $devices = & $adb devices
-    if ($LASTEXITCODE -or ($devices -match "^$Serial\s") -or
+    Assert-Inventory $devices $false
+    if ($LASTEXITCODE -or
         ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains [int]$Serial.Split('-')[1])) {
         throw 'Port already in use'
     }
@@ -165,45 +194,46 @@ try {
         throw 'Prerequisites'
     }
     Show-Time preparation
-    foreach ($round in 1,2) {
-        Confirm-Target
-        Assert-Identity $hashes[$sim] (Get-InstalledHash $sim)
-        Invoke-Target shell am $c.Reset $sim
-        Invoke-Target shell am start -W -n "$app/.exposition.MainActivity"
-        if ($round -eq 1) {
-            do {
-                if ($timer.Elapsed.TotalSeconds -gt 40) { throw 'Setup timeout' }
-                Invoke-Target shell uiautomator dump /sdcard/n3.xml
-                [xml]$ui = Invoke-Target shell cat /sdcard/n3.xml
-                $button = $ui.SelectSingleNode("//node[@package='$app' and @enabled='true' and @class='android.widget.Button' and (@text='TERMINER LA CONFIGURATION' or @text='Terminer la configuration')]")
-                if (!$button) { $ui.SelectNodes("//node[@package='$app']").text }
-            } until ($button)
-            if ($button.bounds -notmatch '^\[(\d+),(\d+)\]\[(\d+),(\d+)\]$') { throw 'Button bounds' }
-            Invoke-Target shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))
-        }
-        Invoke-Target shell input keyevent HOME
-        $deadline = (Get-Date).AddSeconds(10)
-        do {
-            $front = Invoke-Target shell dumpsys activity activities | Select-String 'mResumedActivity:|topResumedActivity='
-        } until ("$front" -match 'nexuslauncher' -or (Get-Date) -gt $deadline)
-        if ("$front" -notmatch 'nexuslauncher') { throw 'HOME not confirmed' }
-        "$front"
-        $running = Invoke-Target shell ps -A
-        if (!$running -or ($running -match 'com\.spotify\.music')) { throw 'Simulator running' }
-        Show-Time "reset $round no simulator process"
-        $result = Invoke-Target shell am instrument -w -r "$driver/.Probe"
-        $result
-        Show-Time scenarios
-        Invoke-Target logcat -d MediaRouter:I AndroidRuntime:E '*:S' | Select-Object -Last 40
-        Show-Time evidence
-        if (!($result -match 'N3_PASS')) { throw 'Probe failed' }
-    }
+    # One witness per disposable AVD. Repeat by invoking this script again.
+    Confirm-Target
+    Assert-Identity $hashes[$sim] (Get-InstalledHash $sim)
+    Invoke-Target shell am $c.Reset $sim
+    Invoke-Target shell am start -W -n "$app/.exposition.MainActivity"
+    do {
+        if ($timer.Elapsed.TotalSeconds -gt 40) { throw 'Setup timeout' }
+        Invoke-Target shell uiautomator dump /sdcard/n3.xml
+        [xml]$ui = Invoke-Target shell cat /sdcard/n3.xml
+        $button = $ui.SelectSingleNode("//node[@package='$app' and @enabled='true' and @class='android.widget.Button' and (@text='TERMINER LA CONFIGURATION' or @text='Terminer la configuration')]")
+        if (!$button) { $ui.SelectNodes("//node[@package='$app']").text }
+    } until ($button)
+    if ($button.bounds -notmatch '^\[(\d+),(\d+)\]\[(\d+),(\d+)\]$') { throw 'Button bounds' }
+    Invoke-Target shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))
+    Invoke-Target shell input keyevent HOME
+    $deadline = (Get-Date).AddSeconds(10)
+    do {
+        $front = Invoke-Target shell dumpsys activity activities | Select-String 'mResumedActivity:|topResumedActivity='
+    } until ("$front" -match 'nexuslauncher' -or (Get-Date) -gt $deadline)
+    if ("$front" -notmatch 'nexuslauncher') { throw 'HOME not confirmed' }
+    "$front"
+    $running = Invoke-Target shell ps -A
+    if (!$running -or ($running -match 'com\.spotify\.music')) { throw 'Simulator running' }
+    Show-Time "reset no simulator process"
+    $result = Invoke-Target shell am instrument -w -r "$driver/.Probe"
+    $result
+    Show-Time scenarios
+    Invoke-Target logcat -d MediaRouter:I AndroidRuntime:E '*:S' | Select-Object -Last 40
+    Show-Time evidence
+    Assert-Result $result
 } finally {
     Pop-Location
     if ($process -and !$process.HasExited) {
         Confirm-Target
         Invoke-Target emu kill
-        if ($process.WaitForExit(20000) -and (Get-Item $scratch).Parent.FullName -eq "$root\app\build" -and
+        if (!$process.WaitForExit(20000)) { throw 'Emulator shutdown timeout' }
+        if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains [int]$port) {
+            throw 'Emulator port still in use'
+        }
+        if ((Get-Item $scratch).Parent.FullName -eq "$root\app\build" -and
             (Split-Path $scratch -Leaf) -match '^[a-f0-9-]{36}$') {
             Remove-Item -LiteralPath $scratch -Recurse -Force
         }
