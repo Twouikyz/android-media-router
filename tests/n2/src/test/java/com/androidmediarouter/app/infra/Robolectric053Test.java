@@ -32,6 +32,30 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.LooperMode;
 import org.robolectric.shadows.ShadowMediaSessionManager;
+import android.app.NotificationManager;
+import android.content.ComponentName;
+import android.content.pm.PackageInfo;
+import android.graphics.Color;
+import android.provider.Settings;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Switch;
+import android.widget.TextView;
+import com.androidmediarouter.app.application.Ports;
+import com.androidmediarouter.app.application.RelayService;
+import com.androidmediarouter.app.exposition.MainActivity;
+import com.androidmediarouter.app.model.TrackMetadata;
+import java.util.function.Consumer;
+import org.robolectric.Robolectric;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+import org.robolectric.shadow.api.Shadow;
+import org.robolectric.shadows.ShadowLog;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowMediaSession;
+import org.robolectric.shadows.ShadowSettings;
+import org.robolectric.util.ReflectionHelpers;
 
 @Config(sdk = 35)
 @LooperMode(LooperMode.Mode.PAUSED)
@@ -210,5 +234,267 @@ public class Robolectric053Test {
         assertEquals(Arrays.asList("now"), delivered);
         looper.idleFor(Duration.ofMillis(1));
         assertEquals(Arrays.asList("now", "first", "second"), delivered);
+    }
+
+    @Test public void changingCapabilitiesAndReplacementDetachOldController() {
+        SpotifyAdapter commands = new SpotifyAdapter(context());
+        SpotifyMetadataSource tracks = new SpotifyMetadataSource(context(), new Handler(Looper.getMainLooper()));
+        MediaController a = controller("com.spotify.music");
+        MediaController b = controller("com.spotify.music");
+        manager().addController(controller("org.example.other"));
+        manager().addController(a);
+        String token = commands.snapshot().token;
+        assertEquals(a.getSessionToken(), tracks.uniqueSession().token());
+        List<SessionSnapshot.Result> events = new ArrayList<>();
+        commands.subscribe(() -> events.add(commands.snapshot().result));
+        try {
+            commands.observe(token);
+            MediaController.Callback old = shadowOf(a).getCallbacks().get(0);
+            for (int phase : new int[] { PlaybackState.STATE_CONNECTING, PlaybackState.STATE_BUFFERING,
+                    PlaybackState.STATE_PAUSED, PlaybackState.STATE_PLAYING }) {
+                for (long mask : new long[] { 0, PlaybackState.ACTION_SKIP_TO_NEXT,
+                        PlaybackState.ACTION_SKIP_TO_PREVIOUS,
+                        PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS }) {
+                    PlaybackState state = new PlaybackState.Builder().setState(phase, 1, 1, 10)
+                            .setActions(mask).build();
+                    shadowOf(a).setPlaybackState(state);
+                    shadowOf(a).executeOnPlaybackStateChanged(state);
+                    shadowOf(Looper.getMainLooper()).idle();
+                    long expected = phase == PlaybackState.STATE_PAUSED || phase == PlaybackState.STATE_PLAYING
+                            ? mask : 0;
+                    assertEquals(expected, AndroidPlayback.write(commands.activeState(token)).getActions());
+                }
+            }
+            assertEquals(java.util.Collections.nCopies(16, SessionSnapshot.Result.UNIQUE), events);
+            events.clear();
+            manager().addController(b);
+            assertNull(tracks.uniqueSession());
+            commands.observe(null);
+            manager().clearControllers();
+            manager().addController(b);
+            String replacement = commands.snapshot().token;
+            assertNotEquals(token, replacement);
+            assertEquals(b.getSessionToken(), tracks.uniqueSession().token());
+            commands.observe(replacement);
+            old.onSessionDestroyed();
+            old.onPlaybackStateChanged(null);
+            shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(Arrays.asList(SessionSnapshot.Result.AMBIGUOUS, SessionSnapshot.Result.ABSENT,
+                    SessionSnapshot.Result.UNIQUE), events);
+            assertEquals(replacement, commands.snapshot().token);
+        } finally {
+            commands.unsubscribe();
+            manager().clearControllers();
+        }
+    }
+
+    @Test public void cancellationAtBoundaryLeavesNoLateTask() {
+        AndroidScheduler scheduler = new AndroidScheduler();
+        ShadowLooper clock = shadowOf(Looper.getMainLooper());
+        List<String> events = new ArrayList<>();
+        Runnable cancel = scheduler.after(30, () -> events.add("old"));
+        clock.idleFor(Duration.ofMillis(29));
+        assertTrue(events.isEmpty());
+        cancel.run();
+        scheduler.after(1, () -> events.add("new"));
+        clock.idleFor(Duration.ofMillis(1));
+        assertEquals(Arrays.asList("new"), events);
+        clock.idleFor(Duration.ofMillis(30));
+        assertEquals(Arrays.asList("new"), events);
+    }
+
+    // Capture arguments at the public API boundary. No simulated delivery to a client.
+    @Implements(MediaSession.class)
+    public static class RecordingSession extends ShadowMediaSession {
+        MediaMetadata metadata;
+        PlaybackState playback;
+        int writes;
+
+        @Implementation protected void setMetadata(MediaMetadata value) {
+            metadata = value;
+            writes++;
+        }
+
+        @Implementation protected void setPlaybackState(PlaybackState value) {
+            playback = value;
+        }
+    }
+
+    @Test @Config(shadows = RecordingSession.class)
+    public void publicTrioReplacesFallbackWithoutChangingPlayback() {
+        MediaController target = controller("com.spotify.music");
+        manager().addController(target);
+        SpotifyMetadataSource source = new SpotifyMetadataSource(context(), new Handler(Looper.getMainLooper()));
+        MetadataTracker.Session input = source.uniqueSession();
+        assertNull(input.read());
+        List<MediaSession> created = new ArrayList<>();
+        FallbackSession relay = new FallbackSession(context(), session -> {
+            created.add(session);
+            return new MediaSession.Callback() {};
+        }, ignored -> {});
+        relay.activate();
+        try {
+            RecordingSession out = Shadow.extract(created.get(0));
+            String titleKey = MediaMetadata.METADATA_KEY_TITLE;
+            String artistKey = MediaMetadata.METADATA_KEY_ARTIST;
+            String durationKey = MediaMetadata.METADATA_KEY_DURATION;
+            assertEquals("Media Routeur", out.metadata.getString(titleKey));
+            assertNull(out.metadata.getString(artistKey));
+            assertFalse(out.metadata.containsKey(durationKey));
+            PlaybackState initial = out.playback;
+            assertEquals(PlaybackState.STATE_PAUSED, initial.getState());
+            for (String title : new String[] { null, " ", "Private title" }) {
+                for (String artist : new String[] { null, "\t", "Private artist" }) {
+                    for (Long duration : new Long[] { null, 245678L, 0L, 1L, -1L }) {
+                        MediaMetadata.Builder data = new MediaMetadata.Builder();
+                        if (title != null) data.putString(titleKey, title);
+                        if (artist != null) data.putString(artistKey, artist);
+                        if (duration != null) data.putLong(durationKey, duration);
+                        shadowOf(target).setMetadata(data.build());
+                        int before = out.writes;
+                        relay.publishMetadata(input.read());
+                        assertEquals(before + 1, out.writes);
+                        assertEquals("Private title".equals(title) ? title : "Titre inconnu",
+                                out.metadata.getString(titleKey));
+                        assertEquals("Private artist".equals(artist) ? artist : "Artiste inconnu",
+                                out.metadata.getString(artistKey));
+                        assertEquals(duration != null && duration > 0, out.metadata.containsKey(durationKey));
+                        if (duration != null && duration > 0)
+                            assertEquals(duration.longValue(), out.metadata.getLong(durationKey));
+                        assertSame(initial, out.playback);
+                    }
+                }
+            }
+        } finally {
+            relay.release();
+            manager().clearControllers();
+        }
+    }
+
+    @Test @Config(shadows = RecordingSession.class)
+    public void metadataLifecycleFailureLogsNoPayloadAndAllowsRelease() {
+        ShadowLog.clear();
+        List<MediaSession> created = new ArrayList<>();
+        FallbackSession relay = new FallbackSession(context(), session -> {
+            created.add(session);
+            return new MediaSession.Callback() {};
+        }, enabled -> {
+            if (enabled) throw new IllegalStateException("private-title private-artist 987654");
+        });
+        relay.activate();
+        try {
+            assertTrue(relay.owns(created.get(0)));
+            relay.publishMetadata(new TrackMetadata("private-title", "private-artist", 987654));
+            RecordingSession out = Shadow.extract(created.get(0));
+            assertEquals("private-title", out.metadata.getString(MediaMetadata.METADATA_KEY_TITLE));
+            boolean warned = false;
+            for (ShadowLog.LogItem item : ShadowLog.getLogsForTag("MediaRouter")) {
+                warned |= item.msg.contains("suivi des métadonnées");
+                assertNull(item.throwable);
+                for (String secret : new String[] { "private-title", "private-artist", "987654" })
+                    assertFalse(item.msg.contains(secret));
+            }
+            assertTrue(warned);
+        } finally {
+            relay.release();
+        }
+        assertFalse(relay.owns(created.get(0)));
+    }
+
+    private static final class MemoryActivation implements Ports.ActivationStorePort {
+        boolean on;
+        @Override public void load(Consumer<Boolean> loaded) { loaded.accept(on); }
+        @Override public void write(boolean value, Consumer<Boolean> saved) {
+            on = value;
+            saved.accept(true);
+        }
+    }
+
+    private void grantNotifications(boolean granted) {
+        shadowOf(context().getSystemService(NotificationManager.class))
+                .setNotificationListenerAccessGranted(new ComponentName(context(), SessionAccessService.class), granted);
+    }
+
+    private void installSpotify() {
+        PackageInfo info = new PackageInfo();
+        info.packageName = "com.spotify.music";
+        shadowOf(context().getPackageManager()).installPackage(info);
+    }
+
+    private static void checkMenu(MainActivity activity, boolean on, int color, String label, String reason) {
+        Switch toggle = ReflectionHelpers.getField(activity, "enabled");
+        TextView status = ReflectionHelpers.getField(activity, "status");
+        assertEquals(on, toggle.isChecked());
+        assertTrue(toggle.isEnabled());
+        assertEquals(color, toggle.getThumbTintList().getDefaultColor());
+        assertEquals(color, status.getCurrentTextColor());
+        assertTrue(status.getText().toString(), status.getText().toString().startsWith(label + " · "));
+        assertTrue(status.getText().toString(), status.getText().toString().contains(reason));
+    }
+
+    private static void normal(MainActivity activity) {
+        checkMenu(activity, true, Color.rgb(27, 105, 57), "Normal", "Relais opérationnel");
+    }
+
+    @Test public void menuRefreshesOnReturnFromSettingsAndDetachesOldView() {
+        RelayApplication app = (RelayApplication) context();
+        RelayService original = app.relay();
+        installSpotify();
+        grantNotifications(true);
+        ShadowSettings.setCanDrawOverlays(true);
+        // Keep disk I/O out of the Activity lifecycle under test.
+        RelayService service = new RelayService(new AndroidEnvironment(app), new MemoryActivation(),
+                new FallbackSession(app, session -> new MediaSession.Callback() {}, ignored -> {}),
+                new SpotifyAdapter(app), new AndroidScheduler(), 30_000, 20_000, ignored -> {});
+        ReflectionHelpers.setField(app, "relay", service);
+        service.connectionChanged(true);
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+        try {
+            MainActivity activity = screen.get();
+            checkMenu(activity, false, Color.DKGRAY, "Désactivé", "Relais désactivé");
+            Switch toggle = ReflectionHelpers.getField(activity, "enabled");
+            toggle.performClick();
+            normal(activity);
+            service.connectionChanged(false);
+            checkMenu(activity, true, Color.rgb(154, 77, 0), "Indisponible", "déconnecté");
+            service.connectionChanged(true);
+            normal(activity);
+            for (boolean notifications : new boolean[] { true, false }) {
+                if (notifications) grantNotifications(false);
+                else ShadowSettings.setCanDrawOverlays(false);
+                screen.pause().resume();
+                checkMenu(activity, true, Color.rgb(168, 34, 34), "Erreur",
+                        notifications ? "notifications" : "superposition");
+                Button button = ReflectionHelpers.getField(activity,
+                        notifications ? "notificationSettings" : "overlaySettings");
+                assertEquals(View.VISIBLE, button.getVisibility());
+                button.performClick();
+                assertEquals(notifications ? Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS
+                                : Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        shadowOf(activity).getNextStartedActivity().getAction());
+                screen.pause();
+                if (notifications) grantNotifications(true);
+                else ShadowSettings.setCanDrawOverlays(true);
+                screen.resume();
+                normal(activity);
+                assertEquals(View.GONE, button.getVisibility());
+            }
+            shadowOf(app.getPackageManager()).removePackage("com.spotify.music");
+            screen.pause().resume();
+            checkMenu(activity, true, Color.rgb(168, 34, 34), "Erreur", "Spotify est absent");
+            screen.recreate();
+            assertNotSame(activity, screen.get());
+            installSpotify();
+            screen.pause().resume();
+            normal(screen.get());
+            checkMenu(activity, true, Color.rgb(168, 34, 34), "Erreur", "Spotify est absent");
+        } finally {
+            screen.pause().stop().destroy();
+            service.connectionChanged(false);
+            ReflectionHelpers.setField(app, "relay", original);
+            grantNotifications(false);
+            ShadowSettings.setCanDrawOverlays(false);
+            shadowOf(app.getPackageManager()).removePackage("com.spotify.music");
+        }
     }
 }

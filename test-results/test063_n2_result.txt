@@ -1,0 +1,148 @@
+Media Routeur V1.5 — lot 2 — T-063 — 15 décembre 2026
+Base main a7eeb7f61c13c2e6569d49f2378d6a53ec0eb662. Produit V1.0 code 6.
+Blob Git Robolectric053Test.java c90db7f35e709aa5451494aa8e38f1288ac9bf91
+Arbre Git app inchangé c4185d5b35650b4a7f4365aa81abdc0278971d64.
+Windows, JDK 21.0.2, Maven/Jupiter, Gradle 8.14.4, Robolectric 4.18.1, JUnit 4.13.2, API 35, JaCoCo 0.8.13.
+Premier cycle : N1 86/86 puis échec de compilation du nouveau test UI, avant toute exécution N2.
+error: incompatible types: Application cannot be converted to RelayApplication
+Conversion explicite vers RelayApplication dans le test. Reprise intégrale ci-dessous.
+Avertissements de cible Java 8 et fonctions Gradle dépréciées. Aucun changement de dépendance.
+
+Commandes PowerShell depuis la racine pour chaque passage. Extraits console et XML sans nom d’hôte.
+Compteurs globaux du XML JaCoCo avec empreinte SHA-256 du rapport brut de chaque passage.
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+
+$mvn='L:\IntelliJ IDEA 2026.3.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd'
+& $mvn -B -ntp -f app/tests/pom.xml "-Dmaven.repo.local=$pwd\app\build\maven-repository" clean org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in com.androidmediarouter.app.application.MetadataCacheFileTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.androidmediarouter.app.application.MetadataTrackerTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.androidmediarouter.app.application.RelayTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.810 s
+[INFO] Finished at: 2026-12-15T12:48:44+01:00
+INSTRUCTION missed=68 covered=2259
+BRANCH missed=19 covered=282
+LINE missed=12 covered=488
+COMPLEXITY missed=20 covered=214
+METHOD missed=1 covered=80
+CLASS missed=0 covered=17
+F3040A7ADB13AE31B295FC384FB0670EAB254A223D7347ED69990CACF3737976
+
+Set-Location tests
+.\gradlew.bat --console=plain :n2:cacheRobolectricSdk :n2:n2Coverage
+Robolectric053Test > cancellationAtBoundaryLeavesNoLateTask PASSED
+Robolectric053Test > changingCapabilitiesAndReplacementDetachOldController PASSED
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+    API=35 JVM=21.0.2+13-58
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > menuRefreshesOnReturnFromSettingsAndDetachesOldView PASSED
+Robolectric053Test > metadataLifecycleFailureLogsNoPayloadAndAllowsRelease PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > publicTrioReplacesFallbackWithoutChangingPlayback PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+BUILD SUCCESSFUL in 10s
+29 actionable tasks: 3 executed, 26 up-to-date
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-15T11:48:53.083Z" time="5.031">
+  <testcase name="cancellationAtBoundaryLeavesNoLateTask" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="2.828"/>
+  <testcase name="changingCapabilitiesAndReplacementDetachOldController" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.094"/>
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.034"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.019"/>
+  <testcase name="menuRefreshesOnReturnFromSettingsAndDetachesOldView" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="1.952"/>
+  <testcase name="metadataLifecycleFailureLogsNoPayloadAndAllowsRelease" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.024"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.021"/>
+  <testcase name="publicTrioReplacesFallbackWithoutChangingPlayback" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.024"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.016"/>
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.018"/>
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+583BAF65CEBFE046F94E5C3A69A1D771E54D091330509274499A635ACADE003D
+
+Set-Location tests
+.\gradlew.bat --console=plain --offline --rerun-tasks :n2:n2Coverage
+Robolectric053Test > cancellationAtBoundaryLeavesNoLateTask PASSED
+Robolectric053Test > changingCapabilitiesAndReplacementDetachOldController PASSED
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+    API=35 JVM=21.0.2+13-58
+Robolectric053Test > frameworkAndProductResources PASSED
+Robolectric053Test > menuRefreshesOnReturnFromSettingsAndDetachesOldView PASSED
+Robolectric053Test > metadataLifecycleFailureLogsNoPayloadAndAllowsRelease PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > publicTrioReplacesFallbackWithoutChangingPlayback PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+BUILD SUCCESSFUL in 10s
+28 actionable tasks: 28 executed
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-15T11:49:08.864Z" time="4.987">
+  <testcase name="cancellationAtBoundaryLeavesNoLateTask" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="2.875"/>
+  <testcase name="changingCapabilitiesAndReplacementDetachOldController" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.1"/>
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.032"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.018"/>
+  <testcase name="menuRefreshesOnReturnFromSettingsAndDetachesOldView" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="1.857"/>
+  <testcase name="metadataLifecycleFailureLogsNoPayloadAndAllowsRelease" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.023"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.021"/>
+  <testcase name="publicTrioReplacesFallbackWithoutChangingPlayback" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.026"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.017"/>
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.018"/>
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+7569BC6DBAE8F93163E48CFA8E8A926ED83E4040D60A3EE68DBAD8601980F21B
+
+Set-Location tests
+.\gradlew.bat --console=plain --offline --rerun-tasks -PreverseOrder :n2:n2Coverage
+Robolectric053Test > sessionDiscoveryThroughBothProductionAdapters PASSED
+Robolectric053Test > schedulerUsesControlledClockAndCancellation PASSED
+Robolectric053Test > publicTrioReplacesFallbackWithoutChangingPlayback PASSED
+Robolectric053Test > productionStateConversion PASSED
+Robolectric053Test > metadataLifecycleFailureLogsNoPayloadAndAllowsRelease PASSED
+Robolectric053Test > menuRefreshesOnReturnFromSettingsAndDetachesOldView PASSED
+    API=35 JVM=21.0.2+13-58
+Robolectric053Test > frameworkAndProductResources PASSED
+    MediaSession.Callback deliveries after TransportControls: []
+Robolectric053Test > commandsAndControlledCallbacks PASSED
+Robolectric053Test > changingCapabilitiesAndReplacementDetachOldController PASSED
+Robolectric053Test > cancellationAtBoundaryLeavesNoLateTask PASSED
+BUILD SUCCESSFUL in 9s
+28 actionable tasks: 28 executed
+<testsuite name="com.androidmediarouter.app.infra.Robolectric053Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-15T11:49:22.295Z" time="4.469">
+  <testcase name="sessionDiscoveryThroughBothProductionAdapters" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="2.453"/>
+  <testcase name="schedulerUsesControlledClockAndCancellation" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.038"/>
+  <testcase name="publicTrioReplacesFallbackWithoutChangingPlayback" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.046"/>
+  <testcase name="productionStateConversion" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.023"/>
+  <testcase name="metadataLifecycleFailureLogsNoPayloadAndAllowsRelease" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.02"/>
+  <testcase name="menuRefreshesOnReturnFromSettingsAndDetachesOldView" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="1.795"/>
+  <testcase name="frameworkAndProductResources" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.021"/>
+  <testcase name="commandsAndControlledCallbacks" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.026"/>
+  <testcase name="changingCapabilitiesAndReplacementDetachOldController" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.023"/>
+  <testcase name="cancellationAtBoundaryLeavesNoLateTask" classname="com.androidmediarouter.app.infra.Robolectric053Test" time="0.023"/>
+INSTRUCTION missed=2098 covered=2254
+BRANCH missed=275 covered=193
+LINE missed=449 covered=459
+COMPLEXITY missed=240 covered=187
+METHOD missed=78 covered=106
+CLASS missed=7 covered=26
+D5D8F9907B6E00A488304A70DB4FD096C8E69F67CC117F27ED8863809F51C4DB
+
+N1 application, model et infra/MetadataCacheFile, hors autres adaptateurs et UI. Même résultat que T-062.
+Lignes absentes (12) : PlaybackRelay 53–54,85–86,150–152,159 (exceptions et défaut), PlaybackState 41 (défaut), MetadataCacheFile 62–63 (échec du nettoyage), TrackMetadata 31 (hashCode, seule méthode non couverte).
+Branches manquantes (19, numéros de lignes puis nombre par classe) :
+PlaybackRelay 67,77,136,212 (4), MetadataCache 40 (1), MetadataTracker 125 (1),
+RelayService 84,88,111,129,149 (9), PlaybackState 36,46,50 (3), SessionSnapshot 20 (1).
+N2 classes produit hors R et BuildConfig. T-061 → T-063 : 279 → 459/908 lignes, 93 → 193/468 branches, 70 → 106/184 méthodes.
+Les deux passages forcés inversent exactement les dix méthodes. Aucune divergence de verdict ou de compteurs.
+Une classe, dix méthodes distinctes. Les passages et combinaisons internes ne majorent pas l’effectif.
+Shadow RecordingSession limité à Q8 et Q9 : arguments des setters publics, aucune réception Binder établie.
+Q10 emploie RelayService et AndroidEnvironment avec activation en mémoire. Aucun contrôle du disque ou du système physique.

@@ -1,6 +1,6 @@
 # Media Routeur — Plan de tests V1.5
 
-**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Lot 1 clos après validation de T-060, de T-061 et des corrections R36 à R40. Lot 2 engagé au jalon N1. Attendre la validation explicite du bilan avant N2. Aucune candidate désignée.
+**Plan validé par l’utilisateur · 14 décembre 2026 · Base Git `4600ed1`.** La [matrice validée](TEST_COVERAGE_MATRIX_V1_5.md) fixe le périmètre et les niveaux. Lot 1 clos après validation de T-060, de T-061 et des corrections R36 à R40. Lot 2 au jalon N2 après validation de T-062. Bilan T-063 soumis à validation. Aucune candidate désignée.
 
 [Préparation](#préparation) · [Lot 1](#lot-1) · [Lot 2](#lot-2) · [Lot 3](#lot-3) · [Lot 4](#lot-4) · [Lot 5](#lot-5) · [Livraison](#livraison)
 
@@ -21,7 +21,7 @@
 
 ### Réemploi et unités
 
-Conserver les **50 N1** et les assertions utiles des **5 expériences N2**. Les clés ci-dessous renvoient aux méthodes, assertions et traces exactes de l’[index inverse](TEST_COVERAGE_MATRIX_V1_5.md#4-index-inverse-des-tests-et-preuves). Compléter par variantes indépendantes, sans remplacer un cas historique par une version moins exigeante.
+Conserver les **86 N1** et les **10 N2**. Les lignes ci-dessous indiquent les appuis initiaux, le §4 de la matrice recense les extensions. Les clés ci-dessous renvoient aux méthodes, assertions et traces exactes de l’[index inverse](TEST_COVERAGE_MATRIX_V1_5.md#4-index-inverse-des-tests-et-preuves). Compléter par variantes indépendantes, sans remplacer un cas historique par une version moins exigeante.
 
 | Support | Traitement proposé |
 |---|---|
@@ -32,7 +32,7 @@ Conserver les **50 N1** et les assertions utiles des **5 expériences N2**. Les 
 | [Smoke T-052](../tools/test052_smoke.ps1) et [T-055](FEASIBILITY_V1_5_N3.md) | Garder P52 comme diagnostic historique de version et d’instrumentation, distinct du banc isolé. Son attente du code 6 ne valide pas une nouvelle candidate. Réutiliser P00–P10 selon le lot 3. |
 | [Recette V0](recette000_bilan.md) et observations V1 | Conserver les appuis H et V. Transférer les interdictions observables selon le §3 de la matrice et garder les effets physiques au lot 5. |
 
-Sur 42 familles, **2 à conserver** ([SC-41](TEST_COVERAGE_MATRIX_V1_5.md#sc-41), [SC-42](TEST_COVERAGE_MATRIX_V1_5.md#sc-42)), **4 à créer** ([SC-01](TEST_COVERAGE_MATRIX_V1_5.md#sc-01), [SC-32](TEST_COVERAGE_MATRIX_V1_5.md#sc-32), [SC-39](TEST_COVERAGE_MATRIX_V1_5.md#sc-39), [SC-40](TEST_COVERAGE_MATRIX_V1_5.md#sc-40)) et **36 à compléter**. Ces nombres comptent les familles une seule fois indépendamment des méthodes et des passages. Les intitulés SC ci-dessous renvoient au contrat détaillé. Les lots répartissent les travaux, les niveaux complémentaires restent cumulatifs.
+Sur 42 familles, **2 à conserver** ([SC-41](TEST_COVERAGE_MATRIX_V1_5.md#sc-41), [SC-42](TEST_COVERAGE_MATRIX_V1_5.md#sc-42)), **3 à créer** ([SC-01](TEST_COVERAGE_MATRIX_V1_5.md#sc-01), [SC-32](TEST_COVERAGE_MATRIX_V1_5.md#sc-32), [SC-40](TEST_COVERAGE_MATRIX_V1_5.md#sc-40)) et **37 à compléter**, dont SC-39. Ces nombres comptent les familles une seule fois indépendamment des méthodes et des passages. Les intitulés SC ci-dessous renvoient au contrat détaillé. Les lots répartissent les travaux, les niveaux complémentaires restent cumulatifs.
 
 ## Lot 1
 
@@ -65,7 +65,7 @@ Sur 42 familles, **2 à conserver** ([SC-41](TEST_COVERAGE_MATRIX_V1_5.md#sc-41)
 
 ### Préparation Robolectric du lot 2
 
-Compléments proposés pour le prochain jalon, sans exécution ni crédit de preuve à ce stade. Garder Q1 à Q5. Réutiliser les contrôleurs et le nettoyage de [Robolectric053Test](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java). Relever le niveau de chaque assertion dans la matrice avant de compléter l’index.
+Exécution du 15 décembre 2026 documentée dans [T-063](../test-results/test063_n2_result.txt). Garder Q1 à Q10 dans la même classe avec inversion par nom. Réutiliser les contrôleurs et le nettoyage de [Robolectric053Test](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java). Relever le niveau de chaque assertion dans la matrice avant de compléter l’index.
 
 | Point de départ | Préparation et stimulus | Comparaisons à effectuer |
 |---|---|---|
@@ -75,6 +75,16 @@ Compléments proposés pour le prochain jalon, sans exécution ni crédit de pre
 | M30 à M34 et inspection | Utiliser des champs synthétiques identifiables, provoquer une erreur accessible et isoler les diagnostics produit des logs du banc. | Rechercher chaque témoin dans les messages, vérifier la reprise et consigner les erreurs impossibles à injecter. La lecture des logs JVM ne qualifie pas les journaux d’un appareil. |
 
 Isoler préférences, droits simulés, sessions et files par cas. Conserver l’état utile à une recréation dans le seul scénario concerné. Vérifier la liste et l’ordre effectifs des méthodes dans les XML des deux passages forcés. Si une nouvelle classe est nécessaire, vérifier que le mécanisme d’inversion la couvre aussi. Documenter toute limite avant de proposer une dépendance ou une adaptation du produit.
+
+### Rejeu et limites du lot 2
+
+Après les N1 et au jalon N2 autorisé, appliquer les trois commandes de préparation et de rejeu indiquées en tête du plan. Capturer les XML avant le passage suivant. Vérifier dix noms distincts, mêmes verdicts et inversion exacte des deux listes forcées. Conserver le nettoyage par cas des sessions, de l’Activity et des réglages simulés.
+
+- Q6 et Q7 complètent les changements de capacités et l’annulation aux frontières logiques. Le Shadow impose de vider puis repeupler la liste pour isoler B.
+- Q8 traverse les 36 combinaisons de M26 et neuf variantes avec clé de durée absente. Q9 injecte une erreur de cycle du suivi. Le Shadow local relève les arguments de publication, sans client distant. La confidentialité des autres chemins d’erreur reste à vérifier.
+- Q10 remplace temporairement le service de l’application par un RelayService utilisant AndroidEnvironment et une intention en mémoire. Rejouer les quatre états, le retrait puis le retour de chaque droit, la disparition du paquet et la recréation de la vue. Ne pas en déduire une preuve de reprise système ou de durabilité sur téléphone.
+
+Attendre la validation du bilan avant de poursuivre. Aucun travail du lot 3 engagé.
 
 ## Lot 3
 

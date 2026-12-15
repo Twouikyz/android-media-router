@@ -2,7 +2,7 @@
 
 **Matrice validée par l’utilisateur · 14 décembre 2026** · Proposition initiale `1383c74` · Base de l’audit `822fd32` · Produit examiné V1.0, code 6.
 
-**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le lot 1 est clos. Le lot 2 est engagé au jalon N1.
+**Décisions validées.** Protéger Play/Pause en premier, consolider les tests métier et les frontières Android, puis qualifier le banc N3 avant son extension. Transférer les contrôles négatifs observables vers N3 et mutualiser les parcours physiques. Le §2 sépare couverture fonctionnelle et validation de la candidate. Les arbitrages du §8 fixent le périmètre du [plan opérationnel](TEST_PLAN.md). Le [plan](TEST_PLAN.md) est validé. Le lot 1 est clos. T-062 est validé. Le bilan du lot 2 attend la validation utilisateur.
 
 [Bilan](#2-bilan-quantitatif) · [Catalogue](#3-catalogue-validé) · [Tests et preuves](#4-index-inverse-des-tests-et-preuves) · [Lacunes](#5-lecture-critique-des-acquis-et-des-lacunes) · [Matrice](#6-matrice-des-dispositions-identifiées) · [Tables de décision](#7-tables-sans-identifiant-et-contraintes-de-prose) · [Plan et dette](#8-ordre-validé-et-arbitrages)
 
@@ -83,9 +83,23 @@ JaCoCo global N1 à périmètre constant de 17 classes JVM, avant → après : l
 |---|---|---|
 | M26, M29, M33–M34, F5–F6 | 36 combinaisons de champs sur stockage simulé, écritures et publications ordonnées, recréation, rejet de fichiers invalides et restauration d’un trio inconnu sur fichier JVM. | Clés et repli Android, persistance sur appareil et mise à jour. F2 complète le codec réel. |
 | M27–M28, M30–M32 | Play et Pause restent protégés malgré les métadonnées et une panne d’écriture. Expiration de Pause déclenchée manuellement. Reprise après refus de publication, de travail disque ou d’abonnement. | Ports distincts. Aucune conclusion sur la livraison Binder, les échéances physiques ou la confidentialité de tous les diagnostics. |
-| R41–R46 | Décisions du modèle pendant chargement, sauvegarde, perte des prérequis, reconnexion et erreur d’activation. Les motifs et intentions sont observés sans interface. | Vues, couleurs, Intent, retour des réglages et listener Android. SC-39 reste à construire au niveau pilote. |
+| R41–R46 | Décisions du modèle pendant chargement, sauvegarde, perte des prérequis, reconnexion et erreur d’activation. Les motifs et intentions sont observés sans interface. | Vues, couleurs, Intent, retour des réglages et listener Android. SC-39 était à construire au jalon N1. |
 
-Le §4 indexe les assertions par méthode. Aucune propriété Android supplémentaire créditée. F reste à 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. C reste à 330 NE et 34 NA. [Préparation du prochain jalon](TEST_PLAN.md#préparation-robolectric-du-lot-2). Le passage N2 nécessite la validation explicite du bilan N1.
+Le §4 indexe les assertions par méthode. Aucune propriété Android supplémentaire créditée. F reste à 10 suffisantes, 314 à compléter ou qualifier et 6 à construire. C reste à 330 NE et 34 NA. [Préparation du prochain jalon](TEST_PLAN.md#préparation-robolectric-du-lot-2). Le bilan T-062 et le passage N2 ont été validés par l’utilisateur.
+
+### Lot 2 — jalon N2 du 15 décembre 2026
+
+**[T-063 · commandes, résultats et écarts N1](../test-results/test063_n2_result.txt)** sur la base `a7eeb7f`. Une erreur de typage dans le nouveau test d’interface a interrompu la première compilation N2. Après correction du test, reprise depuis N1. Les 86 N1 et les cinq N2 historiques sont conservés. Une seule classe N2, cinq ajouts Q6 à Q10. Aucun changement de produit ni de dépendance.
+
+| Passage | Résultat et ordre constaté dans la console et les XML |
+|---|---|
+| N1 | 86/86 comme T-062. Lignes 488/500, branches 282/301, méthodes 80/81. |
+| N2 préparation puis hors ligne forcé | 10/10 à chaque passage. Q7, Q6, Q4, Q1, Q10, Q9, Q2, Q8, Q5, Q3. |
+| N2 hors ligne forcé inversé | 10/10. Q3, Q5, Q8, Q2, Q9, Q10, Q1, Q4, Q6, Q7. |
+
+Aucun écart observé entre ces deux ordres. JaCoCo N2 hors R et BuildConfig, T-061 → T-063 sur les mêmes classes produit, lignes 279 → 459 sur 908, branches 93 → 193 sur 468, méthodes 70 → 106 sur 184. Les trois mesures T-063 concordent. Les 12 lignes N1 restantes touchent les exceptions, cas par défaut et TrackMetadata.hashCode (seule méthode non exercée). Les 19 branches concernent surtout les gardes de RelayService, les états, l’accès et le cache.
+
+Q8 et Q9 enregistrent les arguments des setters de MediaSession. Q10 exerce la vue et le retour des réglages sur JVM avec les droits simulés. Les observations ne couvrent ni Binder, ni la persistance Android, ni les écrans système réels, ni la totalité des diagnostics. SC-39 passe à compléter. Aucune disposition composée supplémentaire soldée, axes F et C inchangés. Validation du lot en attente.
 
 ### Historique des preuves au premier audit
 
@@ -110,13 +124,13 @@ Le catalogue validé comprend 42 familles mutualisées. Le niveau pilote sert au
 | Pilote | Conserver | Compléter | Créer | Total |
 |---|---:|---:|---:|---:|
 | N1 | 1 | 15 | 0 | 16 |
-| N2 | 1 | 3 | 1 | 5 |
+| N2 | 1 | 4 | 0 | 5 |
 | N3 | 0 | 8 | 1 | 9 |
 | N4 | 0 | 8 | 2 | 10 |
 | Inspection | 0 | 2 | 0 | 2 |
-| Total | 2 | 36 | 4 | 42 |
+| Total | 2 | 37 | 3 | 42 |
 
-Sur ces familles, 38 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 répartit ces 22 familles entre les six parcours validés MAT-A à MAT-F. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM du premier audit, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
+Sur ces familles, 39 ont un support existant à garder ou étendre. 22 impliquent N4, y compris les compléments (SC-01, SC-02, SC-03, SC-10, SC-17, SC-19, SC-20, SC-22, SC-23, SC-24, SC-25, SC-26, SC-29, SC-30, SC-31, SC-32, SC-33, SC-34, SC-35, SC-36, SC-37, SC-40). Tous les besoins matériels restent inscrits. Le §8 répartit ces 22 familles entre les six parcours validés MAT-A à MAT-F. Le nombre de parcours ne mesure ni les familles ni le nombre de sessions physiques. Les 55 méthodes JVM du premier audit, les expériences groupées T-055 et les 18 numéros R-001 à R-018 sont des unités différentes, sans addition.
 
 ## 3. Catalogue validé
 
@@ -186,7 +200,7 @@ Un lancement, Play seul, attendre PLAYING. Aucune Pause envoyée. Lancements, é
 
 Une commande du bon sens par demande. Publier état constaté, jamais anticipé, aucun écho. Comparer port, cible et publication avant/après. Compter aussi les appels tardifs. Audio et verrouillage en 31.
 
-- Appuis — R5 R12 Q2 Q4 P02 P03 P05 H6 V48 V51 R22 R25 R27 R30 R35 R38 R39 M27.
+- Appuis — R5 R12 Q2 Q4 P02 P03 P05 H6 V48 V51 R22 R25 R27 R30 R35 R38 R39 M27 Q6.
 - Dispositions — OBJ-001, OBJ-005, DEC-006, DEC-015, DEC-032, DEC-034, EF-010, EF-017, UC-002, UC-014, RG-007, RG-009, RG-010, RG-015, RG-029, RG-032, RG-043, CL-018, CA-002, CA-006, CA-018, CA-033, FAI-002, EF-V1-008, RG-V1-024, RG-V1-052, ENF-V1-001, CA-V1-016, FAI-V1-006.
 
 ### SC-04
@@ -195,7 +209,7 @@ Une commande du bon sens par demande. Publier état constaté, jamais anticipé,
 
 Attente bornée sans lancement ni conversion abusive. Conserver sens et token, pas de fausse lecture. Horloge et transitions Android, croiser les quatre actions et la perte d’accès.
 
-- Appuis — R2 R3 R4 R16 Q2 Q5 R24 R25 R26 R31.
+- Appuis — R2 R3 R4 R16 Q2 Q5 R24 R25 R26 R31 Q6 Q7.
 - Dispositions — DEC-007, DEC-015, DEC-033, RG-010, RG-011, RG-041, CL-015, CL-018, CA-006, CA-034, EF-V1-008, CA-V1-013.
 
 ### SC-05
@@ -204,7 +218,7 @@ Attente bornée sans lancement ni conversion abusive. Conserver sens et token, p
 
 Échec signalé, aucune autre cible, aucun rejeu, nouvelle commande seule recevable. Vérifier raison et bornes avant/à/après 30 s, journal et motif. Suspension V0 distincte du refus immédiat.
 
-- Appuis — R6 R12 R16 Q5 H13b H14 R23 R26 R34 R36.
+- Appuis — R6 R12 R16 Q5 H13b H14 R23 R26 R34 R36 Q7.
 - Dispositions — UC-003, RG-026, RG-028, RG-029, RG-041, RG-042, ETAT-004, CL-004, CL-005, CA-017, CA-018.
 
 ### SC-06
@@ -222,7 +236,7 @@ Attente bornée sans lancement ni conversion abusive. Conserver sens et token, p
 
 Pas de sélection arbitraire, conversion ou émission sur erreur ou ambiguïté. Autre package seul non admissible, distinguer absence confirmée. Inventaire, raison et journaux par token. Encadrer la commande par deux lectures. P06 seul insuffisant.
 
-- Appuis — R2 R15 M3 Q3 P06 FIL R24 R35 R40.
+- Appuis — R2 R15 M3 Q3 P06 FIL R24 R35 R40 Q6.
 - Dispositions — DEC-001, DEC-007, DEC-033, RG-011, RG-015, RG-026, RG-041, CL-016, CA-034, FAI-015, RG-V1-013, CL-V1-003, CA-V1-013.
 
 ### SC-08
@@ -231,7 +245,7 @@ Pas de sélection arbitraire, conversion ou émission sur erreur ou ambiguïté.
 
 Secours PAUSED après perte d’association, pas de transfert ni écrasement par A. Nouvelle demande requise. Comparer tokens, abonnements, états et trios. P07 prouve le remplacement côté cible, pas la réaction complète.
 
-- Appuis — R7 R8 R16 M4 M5 Q3 Q4 P07 H6 R32 R33 R37 R38 R39 R40.
+- Appuis — R7 R8 R16 M4 M5 Q3 Q4 P07 H6 R32 R33 R37 R38 R39 R40 Q6.
 - Dispositions — EF-017, UC-015, RG-043, RG-044, CL-017, CA-033, RG-V1-055, UC-V1-005, CL-V1-004, CA-V1-013.
 
 ### SC-09
@@ -240,7 +254,7 @@ Secours PAUSED après perte d’association, pas de transfert ni écrasement par
 
 Aucun démarrage, action annoncée seulement si admissible, zéro ou un envoi selon capacité. Fin sans attendre le titre, aucune bascule imposée. Observer masque du relais, port et journal. Varier les capacités pendant le cycle, y compris erreur et remise en état.
 
-- Appuis — R13 R14 R16 R19 R20 Q2 Q4 P03 R29 R31 R35 R37.
+- Appuis — R13 R14 R16 R19 R20 Q2 Q4 P03 R29 R31 R35 R37 Q6.
 - Dispositions — UC-004, RG-012, CL-011, EVO-V1-005, EVO-V1-006, EF-V1-006, EF-V1-007, RG-V1-041, RG-V1-042, RG-V1-043, RG-V1-045, RG-V1-050, RG-V1-055, RG-V1-056, UC-V1-008, UC-V1-009, CL-V1-005, CL-V1-006, CA-V1-010, CA-V1-011, CA-V1-012, CA-V1-013, CA-V1-015, FAI-V1-005.
 
 ### SC-10
@@ -267,7 +281,7 @@ Séquence exacte à chaque génération, silence jusqu’au terme justifié, pas
 
 Suivre la seule session Spotify, publier sur changement, sans modifier l’association ni produire de commande. Comparer abonnements, données et commandes en parallèle. P04 suit déjà un lancement.
 
-- Appuis — M1 M3 M5 M6 M9 M15 M10 M16 Q3 Q4 P04 V46 V39 M27 M28 M29 M32.
+- Appuis — M1 M3 M5 M6 M9 M15 M10 M16 Q3 Q4 P04 V46 V39 M27 M28 M29 M32 Q8.
 - Dispositions — DEC-040, EF-017, RG-031, EVO-002, CA-032, EVO-V1-003, EF-V1-003, EF-V1-010, RG-V1-013, RG-V1-015, RG-V1-016, RG-V1-017, RG-V1-018, RG-V1-022, RG-V1-023, RG-V1-024, RG-V1-046, RG-V1-047, RG-V1-054, UC-V1-002, UC-V1-003, UC-V1-004, CL-V1-003, ENF-V1-002, CA-V1-004, CA-V1-015, FAI-V1-002, FAI-V1-003.
 
 ### SC-13
@@ -276,7 +290,7 @@ Suivre la seule session Spotify, publier sur changement, sans modifier l’assoc
 
 Marqueurs exacts, durée positive en ms ou omise, aucun emprunt. Distinguer objet nul et trio tout inconnu. Vérifier chaque sortie publiée puis relue du cache. Les huit allers-retours JVM ne valident pas la construction Android des champs.
 
-- Appuis — M2 M6 M11 M12 M13 M14 M15 F2 Q4 P04 M26 M33.
+- Appuis — M2 M6 M11 M12 M13 M14 M15 F2 Q4 P04 M26 M33 Q8.
 - Dispositions — DEC-040, EVO-V1-003, EF-V1-004, RG-V1-007, RG-V1-014, RG-V1-016, RG-V1-026, RG-V1-028, RG-V1-037, RG-V1-038, RG-V1-039, RG-V1-040, RG-V1-047, CL-V1-001, CA-V1-006.
 
 ### SC-14
@@ -294,7 +308,7 @@ Un seul trio durable, remplacement cohérent, aucune réécriture à valeur iden
 
 Titre Media Routeur, artiste vide et durée absente sans cache. Pas de crash ni impact sur Play/Pause. Un trio inconnu valide reste distinct. Lire fichier et métadonnées publiques, puis tester commande et remplacement. Absence de publication JVM ne prouve pas le titre du relais.
 
-- Appuis — REPLI F3 F4 M3 M22 M25 M33 F5 F6.
+- Appuis — REPLI F3 F4 M3 M22 M25 M33 F5 F6 Q8.
 - Dispositions — EF-V1-005, RG-V1-006, RG-V1-007, RG-V1-034, CL-V1-002, CA-V1-009.
 
 ### SC-16
@@ -303,7 +317,7 @@ Titre Media Routeur, artiste vide et durée absente sans cache. Pas de crash ni 
 
 Ancien résultat rejeté, dernière valeur durable préservée, nouvelle écriture possible. Ni fuite du contenu ni effet sur commande. Files pilotées, diagnostics, journal. Vérifier erreurs Android accessibles sans altérer le produit.
 
-- Appuis — M9 M10 M16 M18 M19 M22 M23 M24 M25 F4 M27 M29 M30 M31 M32 M34.
+- Appuis — M9 M10 M16 M18 M19 M22 M23 M24 M25 F4 M27 M29 M30 M31 M32 M34 Q9.
 - Dispositions — EF-V1-010, RG-V1-033, RG-V1-054, CL-V1-003, CL-V1-004, CL-V1-007, CA-V1-015.
 
 ### SC-17
@@ -330,7 +344,7 @@ Attendre durabilité, garder intention antérieure sur erreur, bloquer commandes
 
 Explications, cible fixe, ON initial après succès seulement, quatre positions/couleurs/motifs cohérents. Aucun réglage de commande, Scan ou effacement. Vue et ressources, UI réelle, lisibilité physique. Modèle JVM et bouton du POC insuffisants.
 
-- Appuis — R9 R11 R12 Q1 P00 H3 H4 UI R43 R44 R45 R46.
+- Appuis — R9 R11 R12 Q1 P00 H3 H4 UI R43 R44 R45 R46 Q10.
 - Dispositions — DEC-001, DEC-009, DEC-012, DEC-013, DEC-021, DEC-022, DEC-023, EF-008, EF-009, UC-001, UC-010, RG-001, RG-022, RG-024, RG-030, CFG-001, CFG-002, CFG-003, ETAT-001, ETAT-002, ETAT-003, ETAT-004, ENF-010, CA-020, CA-026, FAI-008, RG-V1-036, ENF-V1-006.
 
 ### SC-20
@@ -339,7 +353,7 @@ Explications, cible fixe, ON initial après succès seulement, quatre positions/
 
 Détection et motif actionnable, intention préservée, arrêt du suivi non autorisé, cache conservé. Relecture à la reprise sans session double. Intent, onResume, état de service et UI système. Séparer listener et superposition, restaurer uniquement sur AVD autorisé.
 
-- Appuis — R11 H13a P00 R43.
+- Appuis — R11 H13a P00 R43 Q10.
 - Dispositions — DEC-011, DEC-022, RG-006, ETAT-003, CL-007, CA-018, CA-027, FAI-010, CL-V1-008.
 
 ### SC-21
@@ -348,7 +362,7 @@ Détection et motif actionnable, intention préservée, arrêt du suivi non auto
 
 Une session au plus, ordre activation, publication, suivi puis libération. Aucune réactivation en OFF, aucun callback tardif opérant. Vérifier service connecté, tokens et abonnements. Une ligne dumpsys seule ne prouve pas la reconnexion.
 
-- Appuis — R11 R8 M7 M8 P01 H11 H13a R41 R42 R43 R44 R46.
+- Appuis — R11 R8 M7 M8 P01 H11 H13a R41 R42 R43 R44 R46 Q10.
 - Dispositions — UC-005, UC-006, RG-002, ETAT-004, CA-008, UC-V1-006.
 
 ### SC-22
@@ -366,7 +380,7 @@ Ni lancement ni commande fabriquée, état conforme, aucun Play implicite. État
 
 Erreur si absence constatée, ON conservé, aucune correction interne ni autre cible. Rétablissement sur nouveau constat. Vue, événement package, inventaire et raison. Suspension seulement analogue. Mise à jour du client réel à documenter séparément.
 
-- Appuis — H17 H13b UI R43.
+- Appuis — H17 H13b UI R43 Q10.
 - Dispositions — RG-016, RG-017, RG-021, ETAT-003, CL-001, CL-002, CL-014, CA-016, CA-028.
 
 ### SC-24
@@ -402,7 +416,7 @@ Nom exact, même package et signature compatible, droits et réglages préservé
 
 Permissions utiles seules, cache local unique, aucun réseau propre, polling, export ou donnée média dans les logs produit. Revue statique puis collecte bornée et données témoins. Distinguer traces synthétiques du pilote et produit. Vérifier aussi absence de fausse confirmation.
 
-- Appuis — H17 P10 M10 Vbuild APK M30 M31 M32 M34.
+- Appuis — H17 P10 M10 Vbuild APK M30 M31 M32 M34 Q9.
 - Dispositions — DEC-025, RG-020, RG-031, ENF-008, ENF-009, ENF-013, ENF-015, CA-023, CA-031, CA-032, RG-V1-014, RG-V1-020, RG-V1-021, RG-V1-035, ENF-V1-002, ENF-V1-003, ENF-V1-004, ENF-V1-007, CA-V1-018.
 
 ### SC-28
@@ -506,11 +520,11 @@ Refuser cible ou APK inattendu, aucune action physique. Répétitions indépenda
 
 ### SC-39
 
-**Menu après erreur** · **N2 + N3 · Créer** — Reprise de l’Activity après retour des réglages ou disparition d’une erreur → contrôler chaque transition.
+**Menu après erreur** · **N2 + N3 · Compléter** — Reprise de l’Activity après retour des réglages ou disparition d’une erreur → contrôler chaque transition.
 
-Cible et intention distinctes du dernier constat, motif lisible, aucun état de lecture confondu avec disponibilité. Assertions automatisées sur texte, couleur, position et intents à créer. R-004 donne uniquement des instantanés.
+Cible et intention distinctes du dernier constat, motif lisible, aucun état de lecture confondu avec disponibilité. Q10 couvre texte, couleur, position et Intent sur JVM. Confirmer les transitions système au niveau requis. R-004 donne uniquement des instantanés.
 
-- Appuis — H4 H13a R43 R44 R46.
+- Appuis — H4 H13a R43 R44 R46 Q10.
 - Dispositions — DEC-023, DEC-042, EF-008, UC-009, UC-010, RG-017, RG-022, RG-023, RG-025, RG-028, RG-030, RG-032, ETAT-001, ENF-003, CA-017, CA-020, FAI-011.
 
 ### SC-40
@@ -537,7 +551,7 @@ Un seul enregistrement restitué exactement. Ni confusion entre trio inconnu et 
 
 Tâche immédiate puis paire dans l’ordre et jamais l’annulée. Liste des rappels avant et après échéance. Ne mesure ni charge ni Binder.
 
-- Appuis — Q5.
+- Appuis — Q5 Q7.
 - Dispositions — RG-041, RG-042.
 
 ## 4. Index inverse des tests et preuves
@@ -549,7 +563,7 @@ Chaque ligne d’une même série hérite de l’environnement, de la dernière 
 | Série | Dernière preuve repérée et représentativité |
 |---|---|
 | R, M, F | [T-062](../test-results/test062_n1_result.txt) · 46 R, 34 M, 6 F, réussis deux fois. [T-060](../test-results/test060_n1_result.txt) · 40 R, 25 M, 4 F, tous réussis deux fois. Historique antérieur sous Windows, JDK 21, Maven/Jupiter, V1.0. [T-055 régression](../test-results/test055_regression_result.txt), 50 succès, 0 échec, erreur ou ignoré. Preuve agrégée, [T-054](../test-results/test054_n1_result.txt) et [audit](AUDIT_V1_5_TESTS.md) corroborent les groupes. Les 50 noms des XML Surefire locaux hors Git correspondent aux 21 + 25 + 4 méthodes, sans attribution certaine de leur date à T-055. R simule environnement, service, port et horloge. M pilote sources et files, sans véritable raccordement du relais Android. F vérifie des fichiers temporaires réels, hors cycle de processus Android. |
-| Q | [T-061](../test-results/test061_n2_result.txt) · 5/5 aux trois passages sur la base du lot 1. Historique sous Windows, JDK 21, Gradle/Robolectric 4.18.1 API 35. Cinq méthodes nommées réussies deux fois dans T-055, en ordre normal puis inverse hors connexion. Antécédents T-053 sur produit `da93fa9`, POC `e550a33` selon rapport, [froid](../test-results/test053_cold_result.txt), [en ligne](../test-results/test053_online_result.txt), [hors ligne](../test-results/test053_offline_result.txt). T-054 après intégration, [normal](../test-results/test054_normal_result.txt), [hors ligne](../test-results/test054_offline_result.txt), [inverse](../test-results/test054_reverse_result.txt), [autre checkout](../test-results/test054_override_result.txt). Les rapports historiques citent leurs propres SHA. Les traces actuelles ont été centralisées par `a61a883`. |
+| Q | [T-063](../test-results/test063_n2_result.txt) · Q1 à Q10 réussis trois fois. [T-061](../test-results/test061_n2_result.txt) · 5/5 aux trois passages sur la base du lot 1. Historique sous Windows, JDK 21, Gradle/Robolectric 4.18.1 API 35. Cinq méthodes nommées réussies deux fois dans T-055, en ordre normal puis inverse hors connexion. Antécédents T-053 sur produit `da93fa9`, POC `e550a33` selon rapport, [froid](../test-results/test053_cold_result.txt), [en ligne](../test-results/test053_online_result.txt), [hors ligne](../test-results/test053_offline_result.txt). T-054 après intégration, [normal](../test-results/test054_normal_result.txt), [hors ligne](../test-results/test054_offline_result.txt), [inverse](../test-results/test054_reverse_result.txt), [autre checkout](../test-results/test054_override_result.txt). Les rapports historiques citent leurs propres SHA. Les traces actuelles ont été centralisées par `a61a883`. |
 | P52 | [Script T-052](../tools/test052_smoke.ps1) sur Windows, WHPX et MediaRouteur_API35, V1.0 reconstruite. Conclusion de l’audit d’environnement uniquement pour le smoke. |
 | P00 à P10 | T-055 du 14 décembre 2026, base annoncée `d9b1593`, preuves publiées par `5a3c355`. Windows, AVD Pixel 6 Android 15 Google Play x86_64 révision 9, V1.0 code 6. [Trace et Logcat](../test-results/test055_n3_result.txt) et [six refus](../test-results/test055_isolation_result.txt). P00 désigne la préparation. P01 à P10 reprennent les points du rapport, regroupés dans un parcours, sans dix résultats indépendants. |
 | H | [Bilan du 8 décembre](recette000_bilan.md), V0 code 1, archive de sources déclarée `2e278dd`, identité APK sous réserve. OnePlus CPH2465 OxygenOS 15, Fenix E, Garmin Connect 5.31.1, Spotify 9.2.4.2659 et Canal+ 5.73.0-42749. Les fichiers recette cités dans le bilan ne sont pas versionnés ici. H13a et H13b séparent les deux paires du même essai. |
@@ -665,11 +679,16 @@ Chaque ligne d’une même série hérite de l’environnement, de la dernière 
 
 | Clé | Source ou méthode | Précondition, contrôle et borne de preuve | Renvois |
 |---|---|---|---|
-| Q1 | [frameworkAndProductResources](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L72) | Démarrage → SDK 35, JVM 21, RelayApplication et ressource Media Routeur exacte. Pas de rendu écran. | RG-V1-001 · SC-19 SC-26 |
-| Q2 | [productionStateConversion](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L82) | PLAYING et actions, null puis buffering → phase, masques, position, horodatage et actions réémises, aucune action transitoire. | RG-V1-050 · SC-03 SC-04 SC-09 |
-| Q3 | [sessionDiscoveryThroughBothProductionAdapters](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L102) | Autre package, une, deux, zéro puis remplacement → deux listes d’événements et tokens comparés. Notifications synchrones simplifiées. | RG-V1-013 · SC-07 SC-08 SC-12 |
-| Q4 | [commandsAndControlledCallbacks](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L134) | Quatre dernières actions successives, injection état, titre, durée et destruction → événements attendus, ancien callback neutralisé. Aucun historique de transport. | CL-V1-004 · SC-03 SC-08 SC-09 SC-12 SC-13 |
-| Q5 | [schedulerUsesControlledClockAndCancellation](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L197) | Looper arrêté puis drain, +9 et +1 ms → immédiat puis deux tâches ordonnées, tâche annulée absente. | RG-042 · SC-04 SC-05 SC-42 |
+| Q1 | [frameworkAndProductResources](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L96) | Démarrage → SDK 35, JVM 21, RelayApplication et ressource Media Routeur exacte. Pas de rendu écran. | RG-V1-001 · SC-19 SC-26 |
+| Q2 | [productionStateConversion](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L106) | PLAYING et actions, null puis buffering → phase, masques, position, horodatage et actions réémises, aucune action transitoire. | RG-V1-050 · SC-03 SC-04 SC-09 |
+| Q3 | [sessionDiscoveryThroughBothProductionAdapters](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L126) | Autre package, une, deux, zéro puis remplacement → deux listes d’événements et tokens comparés. Notifications synchrones simplifiées. | RG-V1-013 · SC-07 SC-08 SC-12 |
+| Q4 | [commandsAndControlledCallbacks](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L158) | Quatre dernières actions successives, injection état, titre, durée et destruction → événements attendus, ancien callback neutralisé. Aucun historique de transport. | CL-V1-004 · SC-03 SC-08 SC-09 SC-12 SC-13 |
+| Q5 | [schedulerUsesControlledClockAndCancellation](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L221) | Looper arrêté puis drain, +9 et +1 ms → immédiat puis deux tâches ordonnées, tâche annulée absente. | RG-042 · SC-04 SC-05 SC-42 |
+| Q6 | [changingCapabilitiesAndReplacementDetachOldController](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L239) | Paquet tiers puis A, 16 couples état/masque, A+B, liste vidée puis B. Actions exposées après conversion et rejet des anciens rappels de A. La liste vide intermédiaire vient du Shadow. | RG-V1-050 · SC-03 SC-04 SC-07 SC-08 SC-09 |
+| Q7 | [cancellationAtBoundaryLeavesNoLateTask](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L291) | Annulation à 29 ms pour une échéance à 30 ms, nouvelle tâche seule à 30 et 60 ms logiques. | RG-042 · SC-04 SC-05 SC-42 |
+| Q8 | [publicTrioReplacesFallbackWithoutChangingPlayback](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L323) | Source sans objet, titre Media Routeur avec artiste et durée absents au secours, puis 45 objets dont un vide. Lecture SpotifyMetadataSource et arguments de FallbackSession, durée omise ou positive et état PAUSED inchangé. | CA-V1-006 · SC-12 SC-13 SC-15 |
+| Q9 | [metadataLifecycleFailureLogsNoPayloadAndAllowsRelease](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L374) | Exception du rappel de démarrage du suivi, avertissement MediaRouter sans charge témoin, publication de titre encore possible et libération. | RG-V1-020 · SC-16 SC-27 |
+| Q10 | [menuRefreshesOnReturnFromSettingsAndDetachesOldView](../tests/n2/src/test/java/com/androidmediarouter/app/infra/Robolectric053Test.java#L439) | MainActivity et RelayService, OFF puis ON, déconnexion, retour, deux autorisations et Intent, paquet absent puis réinstallé. Position, teintes, libellé et motif, boutons et ancienne vue après recréation. Stockage en mémoire. | CA-020 · SC-19 SC-20 SC-21 SC-23 SC-39 |
 
 ### N3 · smoke, pilote et orchestrateur
 
