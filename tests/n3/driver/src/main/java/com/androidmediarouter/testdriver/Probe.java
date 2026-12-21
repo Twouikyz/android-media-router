@@ -19,9 +19,12 @@ public final class Probe extends Instrumentation {
     private final StringBuilder trace = new StringBuilder();
     private volatile boolean metadataChanged, destroyed;
     private MediaController target;
+    private String scenario;
+    private int exchanges;
 
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
+        scenario = args.getString("scenario", "Witness");
         start();
     }
 
@@ -31,6 +34,7 @@ public final class Probe extends Instrumentation {
         try {
             getUiAutomation().adoptShellPermissionIdentity("android.permission.MEDIA_CONTENT_CONTROL");
             exercise();
+            trace.append("exchanges=").append(exchanges).append('\n');
             trace.append("N3_PASS");
             code = -1;
         } catch (Throwable error) {
@@ -68,6 +72,7 @@ public final class Probe extends Instrumentation {
         Bundle args = new Bundle();
         args.putInt("value", value);
         CompletableFuture<Bundle> response = new CompletableFuture<>();
+        long sent = SystemClock.elapsedRealtimeNanos();
         target.sendCommand(name, args, new ResultReceiver(main) {
             @Override protected void onReceiveResult(int code, Bundle data) {
                 if (code == 0) response.complete(data);
@@ -75,6 +80,8 @@ public final class Probe extends Instrumentation {
             }
         });
         Bundle data = response.get(3, TimeUnit.SECONDS);
+        Log.i("N3IPC", scenario + " " + (++exchanges) + " " + name + " " + sent
+                + " " + SystemClock.elapsedRealtimeNanos());
         String id = data.getString("stream");
         assertNotNull(id);
         if (stream == null) stream = id;
@@ -148,13 +155,28 @@ public final class Probe extends Instrumentation {
             @Override public void onMetadataChanged(MediaMetadata m) { metadataChanged = trio(m); }
         }, main);
         MediaController.TransportControls controls = relay.getTransportControls();
-        long start = before("cold pause");
-        controls.pause();
+        boolean play = "SC-01".equals(scenario);
+        assertTrue(play || "SC-02".equals(scenario) || "Witness".equals(scenario));
+        Log.i("N3Phase", scenario + " stimulus");
+        long start = before(play ? "cold play" : "cold pause");
+        if (play) controls.play();
+        else controls.pause();
         await("cold launch", () -> !sessions(SIM).isEmpty());
         target = unique(SIM);
         observe(start, "play", 0, false);
-        trace.append("08 pause -> play\n");
+        trace.append(scenario).append(" stream=").append(stream).append('\n');
         await("playing", () -> relay.getPlaybackState().getState() == STATE_PLAYING);
+        if (!"Witness".equals(scenario)) {
+            assertEquals(STATE_PLAYING, target.getPlaybackState().getState());
+            // Cover the confirmation deadline from receipt plus one IPC budget.
+            long received = Long.parseLong(accepted.get(0).split(":")[3]);
+            observe(received, null, 23000, true);
+            assertEquals(target.getSessionToken(), unique(SIM).getSessionToken());
+            assertEquals(relay.getSessionToken(), unique(APP).getSessionToken());
+            assertEquals(STATE_PLAYING, target.getPlaybackState().getState());
+            assertEquals(STATE_PLAYING, relay.getPlaybackState().getState());
+            return;
+        }
         int nonce = (int) SystemClock.elapsedRealtime();
         title = "Orbit" + nonce;
         configure("metadata", nonce);

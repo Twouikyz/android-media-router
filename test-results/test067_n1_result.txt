@@ -1,0 +1,27 @@
+﻿T-067 · 21 décembre 2026 · main 649f26e · SC-01 et SC-02 · contrôles hôte
+Arbre initial propre. Aucun changement produit, N1, N2 ou dépendances.
+Commandes PowerShell depuis la racine (sorties filtrées).
+$env:JAVA_HOME="$env:USERPROFILE\.jdks\openjdk-21.0.2"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:GRADLE_USER_HOME="$pwd\tests\.gradle"
+$mvn='L:\IntelliJ IDEA 2026.3.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd'
+& $mvn -B -ntp -o -f app/tests/pom.xml "-Dmaven.repo.local=$pwd\app\build\maven-repository" clean org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report | Select-String 'Tests run: 86|BUILD |ERROR'
+if ($LASTEXITCODE) {exit $LASTEXITCODE}
+powershell -NoProfile -File tests/n3/run.ps1 -Serial emulator-5556 -Refusals | Measure-Object
+if ($LASTEXITCODE) {exit $LASTEXITCODE}
+& tests/gradlew.bat -p tests --console=plain --offline :n3:driver:assembleDebug :n3:simulator:assembleDebug | Select-String 'BUILD |FAILED'
+exit $LASTEXITCODE
+
+Deux exécutions, avant et après isolation du cycle de vie dans Invoke-Profile.
+Les deux fois, sorties 0, BUILD SUCCESS, 86 tests, 0 échec, 0 erreur, 0 ignoré.
+Dernier passage
+MetadataCacheFileTest 6, MetadataTrackerTest 34, RelayTest 46.
+JaCoCo app/tests/target/site/jacoco/jacoco.xml, périmètre JVM identique à T-064
+Lignes 488 → 488 / 500, branches 282 → 282 / 301, méthodes 80 → 80 / 81.
+Refusals Count 18, soit une ligne VALID controls et 17 refus attendus.
+Aux 13 refus T-064 s’ajoutent arrêt absent, PID divergent, échanges inversés et échange manquant.
+Compilation pilote et simulateur BUILD SUCCESSFUL en 15 s puis 1 s.
+Avertissements de format XML SDK et niveau Java 8 obsolète au premier passage.
+Pas de nouvelle couverture N2 avant validation, 10 tests conservés.
+Aucun ADB, aucune preuve Android nouvelle. Contrôle positif et indépendance à confirmer
+sur AVD après jalons. N4 hors périmètre. Aucun crédit de recette.
